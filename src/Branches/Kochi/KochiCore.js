@@ -31,7 +31,7 @@ function KochiCore() {
     <>
       <LuxSection tone="light">
         <LuxSplit
-          image={mediaUrl("images/Interiors/kochi/kochi-interior-05.jpg")}
+          image={mediaUrl("images/Interiors/kochi/kochi-photo-02.jpg")}
           imageAlt="Practice lab at ThoughtFlows Kochi"
           eyebrow="Step by Step"
           title="Your Medical Coding"

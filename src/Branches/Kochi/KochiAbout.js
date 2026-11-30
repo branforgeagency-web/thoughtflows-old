@@ -8,7 +8,7 @@ function KochiAbout() {
     <>
       <LuxSection tone="light">
         <LuxSplit
-          image={mediaUrl("images/Interiors/kochi/kochi-interior-01.jpg")}
+          image={mediaUrl("images/Interiors/kochi/kochi-photo-05.jpg")}
           imageAlt="ThoughtFlows Kochi campus reception"
           eyebrow="Medical Coding in Kochi"
           title="Why Medical Coding is Gaining Popularity in"
@@ -53,19 +53,19 @@ function KochiAbout() {
             {
               title: "Recent Graduates",
               text: "Exploring healthcare career opportunities after completing your degree? Medical Coding is a great first step into the healthcare industry.",
-              image: mediaUrl("images/Interiors/kochi/kochi-interior-03.jpg"),
+              image: mediaUrl("images/Interiors/kochi/kochi-photo-02.jpg"),
               imageAlt: "Classroom at ThoughtFlows Kochi",
             },
             {
               title: "Working Professionals",
               text: "Considering a career transition into healthcare? Our training is designed to fit professionals looking to shift into a growing and stable industry.",
-              image: mediaUrl("images/Interiors/kochi/kochi-interior-07.jpg"),
+              image: mediaUrl("images/Interiors/kochi/kochi-photo-01.jpg"),
               imageAlt: "Workstations at ThoughtFlows Kochi",
             },
             {
               title: "Career Switchers",
               text: "Restarting after a career break? Medical Coding offers a clear, learnable path back into professional life with strong healthcare industry demand.",
-              image: mediaUrl("images/Interiors/kochi/kochi-interior-04.jpg"),
+              image: mediaUrl("images/Interiors/kochi/kochi-photo-04.jpg"),
               imageAlt: "Counselling and guidance at ThoughtFlows Kochi",
             },
           ]}

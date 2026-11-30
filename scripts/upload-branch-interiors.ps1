@@ -1,19 +1,21 @@
 <#
 .SYNOPSIS
-  Uploads the Ameerpet, Dilsukhnagar and Kochi interior photos
-  (src/images/Interiors/{ameerpet,dilsukhnagar,kochi}/*.jpg) to the
+  Uploads branch interior photos
+  (src/images/Interiors/<branch>/*.jpg) to the
   Amplify Storage S3 bucket under media/images/Interiors/...
 
 .EXAMPLE
   .\scripts\upload-branch-interiors.ps1 -DryRun
   .\scripts\upload-branch-interiors.ps1
   .\scripts\upload-branch-interiors.ps1 -Profile my-aws-profile
+  .\scripts\upload-branch-interiors.ps1 -Branches ameerpet,dilsukhnagar
 #>
 
 param(
   [string]$Bucket = "amplify-d16vhnu5amcbsu-ma-thoughtflowsstoragebucke-0tvgcluheq7z",
   [string]$Region = "ap-south-1",
   [string]$Profile = "",
+  [string[]]$Branches = @("kochi", "gvm", "hopes", "svm"),
   [switch]$DryRun
 )
 
@@ -25,7 +27,7 @@ if (-not $DryRun -and -not (Get-Command aws -ErrorAction SilentlyContinue)) {
 }
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$branches = @("ameerpet", "dilsukhnagar", "kochi")
+$branches = $Branches
 $failed = @()
 $count = 0
 
@@ -67,4 +69,4 @@ if ($failed.Count -gt 0) {
 }
 
 Write-Host "`nDone: $count branch interior photos processed." -ForegroundColor Green
-Write-Host "Check one: https://$Bucket.s3.$Region.amazonaws.com/media/images/Interiors/ameerpet/ameerpet-interior-01.jpg"
+Write-Host "Check one: https://$Bucket.s3.$Region.amazonaws.com/media/images/Interiors/gvm/gvm-photo-01.jpg"

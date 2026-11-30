@@ -8,7 +8,7 @@ import "./HopesGallery.css";
 const hopesPhotos = [
   {
     id: "hopes-reception-wave",
-    src: mediaUrl("images/Interiors/hopes/hopes-reception-wave-ceiling.jpg"),
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-06.jpg"),
     title: "Signature Reception & Wave Ceiling",
     tag: "Welcome Lobby",
     caption:
@@ -17,7 +17,7 @@ const hopesPhotos = [
   },
   {
     id: "hopes-corporate-boardroom",
-    src: mediaUrl("images/Interiors/hopes/hopes-corporate-boardroom-culture.jpg"),
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-02.jpg"),
     title: "Executive Boardroom & Culture Wall",
     tag: "Discussion & Interviews",
     caption:
@@ -26,7 +26,7 @@ const hopesPhotos = [
   },
   {
     id: "hopes-creative-classroom",
-    src: mediaUrl("images/Interiors/hopes/hopes-creative-batch-classroom.jpg"),
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-01.jpg"),
     title: "Creative Batch Studio & Lattice Ceiling",
     tag: "Interactive Classroom",
     caption:
@@ -34,15 +34,15 @@ const hopesPhotos = [
   },
   {
     id: "hopes-smart-classroom",
-    src: mediaUrl("images/Interiors/hopes/hopes-smart-classroom.jpg"),
-    title: "Dual-Tone Smart Coding Classroom",
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-05.jpg"),
+    title: "Cherry Blossom Coding Floor in Session",
     tag: "Batch Training",
     caption:
-      "Individual yellow and teal study stations in a bright, modern batch hall equipped for focused chart abstraction.",
+      "Students coding at partitioned workstations beneath the signature pink cherry blossom canopy.",
   },
   {
     id: "hopes-cafeteria",
-    src: mediaUrl("images/Interiors/hopes/hopes-cafeteria-pantry-lounge.jpg"),
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-08.jpg"),
     title: "Student Dining & Refreshment Cafe",
     tag: "Dining & Breakout",
     caption:
@@ -50,7 +50,7 @@ const hopesPhotos = [
   },
   {
     id: "hopes-director-office",
-    src: mediaUrl("images/Interiors/hopes/hopes-director-executive-office.jpg"),
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-09.jpg"),
     title: "Branch Director's Chamber",
     tag: "Executive Leadership",
     caption:
@@ -58,7 +58,7 @@ const hopesPhotos = [
   },
   {
     id: "hopes-cherry-blossom",
-    src: mediaUrl("images/Interiors/hopes/hopes-cherry-blossom-workstations.jpg"),
+    src: mediaUrl("images/Interiors/hopes/hopes-photo-04.jpg"),
     title: "Cherry Blossom Workstation Hub",
     tag: "Medical Coding Lab",
     caption:

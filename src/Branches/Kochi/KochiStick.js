@@ -6,7 +6,7 @@ function KochiStick() {
   return (
     <LuxSection tone="light">
       <LuxSplit
-        image={mediaUrl("images/Interiors/kochi/kochi-interior-06.jpg")}
+        image={mediaUrl("images/Interiors/kochi/kochi-photo-03.jpg")}
         imageAlt="ThoughtFlows Kochi campus lobby and learning spaces"
         eyebrow="Certification & Careers"
         title="CPC Certification Guidance &"

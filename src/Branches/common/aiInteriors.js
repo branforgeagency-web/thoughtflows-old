@@ -32,12 +32,16 @@ const IMG = {
 const real = (branch, n) =>
   mediaUrl(`images/Interiors/${branch}/${branch}-interior-${String(n).padStart(2, "0")}.jpg`);
 
+// New Kochi photos (media/images/Interiors/kochi/kochi-photo-NN.jpg)
+const kochiPhoto = (n) =>
+  mediaUrl(`images/Interiors/kochi/kochi-photo-${String(n).padStart(2, "0")}.jpg`);
+
 const AI_INTERIORS = {
   // [hero, Modern Classrooms, Reception & Lobby, Practical Training Lab, Learning Spaces]
   ameerpet:     [real("ameerpet", 2), real("ameerpet", 5), real("ameerpet", 1), real("ameerpet", 4), real("ameerpet", 6)],
   dilsukhnagar: [real("dilsukhnagar", 8), real("dilsukhnagar", 7), real("dilsukhnagar", 9), real("dilsukhnagar", 2), real("dilsukhnagar", 5)],
-  // Kochi labels: [hero, Modern Classrooms, Reception & Lobby, Practice Lab, Workstations]
-  kochi:        [real("kochi", 2), real("kochi", 3), real("kochi", 6), real("kochi", 5), real("kochi", 7)],
+  // Kochi labels: [hero, Modern Classrooms, Reception & Lobby, Practice Lab, Counselling Office]
+  kochi:        [kochiPhoto(2), kochiPhoto(4), kochiPhoto(3), kochiPhoto(1), kochiPhoto(5)],
   // Trivandrum labels: [hero, Modern Classrooms, Reception & Lobby, Practical Training Lab, Learning Spaces]
   trivandrum:   [real("trivandrum", 1), real("trivandrum", 2), real("trivandrum", 4), real("trivandrum", 3), real("trivandrum", 5)],
   pune:         [real("pune", 5), real("pune", 1), real("pune", 2), real("pune", 3), real("pune", 6)],
@@ -49,7 +53,7 @@ const AI_INTERIORS = {
   theni:        [IMG.theniTeach, IMG.office,     IMG.students, IMG.kochi,   IMG.crc],
   // Hyderabad region page: [hero, Practical Training, Modern Classrooms]
   hyderabad:    [real("ameerpet", 6), real("ameerpet", 4), real("dilsukhnagar", 7)],
-  kerala:       [real("trivandrum", 3), real("kochi", 5), real("trivandrum", 2)],
+  kerala:       [real("trivandrum", 3), kochiPhoto(1), real("trivandrum", 2)],
   maharashtra:  [real("pune", 3), real("pune", 2), real("pune", 1)],
 };
 

@@ -6,11 +6,11 @@ import { mediaUrl } from '../../config/media';
 import "../CoimbatoreBanner.css";
 import CbeArchHero from '../common/CbeArchHero';
 
-const heroImg = mediaUrl("images/Interiors/svm/svm-reception-welcome-lobby.jpg");
-const card1Img = mediaUrl("images/Interiors/svm/svm-batch-classroom-students.jpg");
-const card2Img = mediaUrl("images/Interiors/svm/svm-founders-floor-workstations.jpg");
-const card3Img = mediaUrl("images/Interiors/svm/svm-adiyogi-conference-room.jpg");
-const card4Img = mediaUrl("images/Interiors/svm/svm-clinical-anatomy-session.jpg");
+const heroImg = mediaUrl("images/Interiors/svm/svm-photo-04.jpg");
+const card1Img = mediaUrl("images/Interiors/svm/svm-photo-06.jpg");
+const card2Img = mediaUrl("images/Interiors/svm/svm-photo-03.jpg");
+const card3Img = mediaUrl("images/Interiors/svm/svm-photo-02.jpg");
+const card4Img = mediaUrl("images/Interiors/svm/svm-photo-08.jpg");
 
 const SaravanampattiBanner = () => {
   return (
