@@ -8,7 +8,7 @@ import "./SaravanampattiGallery.css";
 const svmPhotos = [
   {
     id: "svm-clinical-anatomy",
-    src: mediaUrl("images/Interiors/svm/svm-clinical-anatomy-session.jpg"),
+    src: mediaUrl("images/Interiors/svm/svm-photo-08.jpg"),
     title: "Clinical Chart Abstraction Seminar",
     tag: "Live Training",
     caption:
@@ -17,7 +17,7 @@ const svmPhotos = [
   },
   {
     id: "svm-batch-classroom",
-    src: mediaUrl("images/Interiors/svm/svm-batch-classroom-students.jpg"),
+    src: mediaUrl("images/Interiors/svm/svm-photo-06.jpg"),
     title: "CPC Batch Classroom in Session",
     tag: "Batch Learning",
     caption:
@@ -26,7 +26,7 @@ const svmPhotos = [
   },
   {
     id: "svm-founders-floor",
-    src: mediaUrl("images/Interiors/svm/svm-founders-floor-workstations.jpg"),
+    src: mediaUrl("images/Interiors/svm/svm-photo-03.jpg"),
     title: "Open Academic Floor & Study Hub",
     tag: "Mentorship Hub",
     caption:
@@ -35,7 +35,7 @@ const svmPhotos = [
   },
   {
     id: "svm-adiyogi-conference",
-    src: mediaUrl("images/Interiors/svm/svm-adiyogi-conference-room.jpg"),
+    src: mediaUrl("images/Interiors/svm/svm-photo-02.jpg"),
     title: "Adiyogi Glass-Suite Conference Room",
     tag: "Executive Suite",
     caption:
@@ -43,7 +43,7 @@ const svmPhotos = [
   },
   {
     id: "svm-welcome-lounge",
-    src: mediaUrl("images/Interiors/svm/svm-reception-welcome-lobby.jpg"),
+    src: mediaUrl("images/Interiors/svm/svm-photo-04.jpg"),
     title: "Admissions Reception Lounge",
     tag: "Welcome Lobby",
     caption:
@@ -51,7 +51,7 @@ const svmPhotos = [
   },
   {
     id: "svm-executive-office",
-    src: mediaUrl("images/Interiors/svm/svm-executive-directors-office.jpg"),
+    src: mediaUrl("images/Interiors/svm/svm-photo-07.jpg"),
     title: "Director's Chamber & Executive Office",
     tag: "Leadership",
     caption:
@@ -59,11 +59,11 @@ const svmPhotos = [
   },
   {
     id: "svm-reception-shrine",
-    src: mediaUrl("images/Interiors/svm/svm-reception-shrine.jpg"),
-    title: "Front Desk & Traditional Mandir Niche",
+    src: mediaUrl("images/Interiors/svm/svm-photo-05.jpg"),
+    title: "Faculty-Led Batch Session",
     tag: "Front Office",
     caption:
-      "Warm timber louver partition with an illuminated Ganesha shrine welcoming student arrivals.",
+      "Trainer-led medical coding session in the teal classroom with projector screen and motivational walls.",
   },
 ];
 

@@ -21,7 +21,7 @@ const KochiBanner = () => (
       { img: card1, label: "Modern Classrooms", alt: "Kochi branch classroom" },
       { img: card2, label: "Reception & Lobby", alt: "Kochi branch reception" },
       { img: card3, label: "Practice Lab", alt: "Kochi branch practice lab" },
-      { img: card4, label: "Workstations", alt: "Kochi branch workstations" },
+      { img: card4, label: "Counselling Office", alt: "Kochi branch counselling office" },
     ]}
     locationLabel="Kochi, Kerala"
     exploreTo="/kerala"

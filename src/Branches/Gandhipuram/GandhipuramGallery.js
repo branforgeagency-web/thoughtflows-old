@@ -8,7 +8,7 @@ import "./GandhipuramGallery.css";
 const gvmPhotos = [
   {
     id: "gvm-workstation-pods",
-    src: mediaUrl("images/Interiors/gvm/gvm-workstation-pods-active.jpg"),
+    src: mediaUrl("images/Interiors/gvm/gvm-photo-01.jpg"),
     title: "Collaborative Workstation Pods in Session",
     tag: "Live Operations Hub",
     caption:
@@ -17,7 +17,7 @@ const gvmPhotos = [
   },
   {
     id: "gvm-workstation-hall",
-    src: mediaUrl("images/Interiors/gvm/gvm-workstation-hall-perspective.jpg"),
+    src: mediaUrl("images/Interiors/gvm/gvm-photo-06.jpg"),
     title: "Spacious Coding Workstation Gallery",
     tag: "Workstation Hub",
     caption:
@@ -26,31 +26,23 @@ const gvmPhotos = [
   },
   {
     id: "gvm-pergola-cubicles",
-    src: mediaUrl("images/Interiors/gvm/gvm-pergola-study-cubicles.jpg"),
-    title: "Independent Pergola Study Cubicles",
+    src: mediaUrl("images/Interiors/gvm/gvm-photo-02.jpg"),
+    title: "Workstation Pods & Floral Canopy",
     tag: "Practice Pods",
     caption:
-      "Timber pergola study bays equipped with lantern illumination and etched glass partitions for focused coding practice.",
-  },
-  {
-    id: "gvm-training-classroom",
-    src: mediaUrl("images/Interiors/gvm/gvm-training-classroom.jpg"),
-    title: "Smart Coding Training Auditorium",
-    tag: "Batch Training",
-    caption:
-      "Fully lit, air-conditioned lecture auditorium with interactive digital projector and blue individual study desks.",
+      "Curved privacy pods for live chart abstraction under a yellow and white hanging floral canopy.",
   },
   {
     id: "gvm-classroom-perspective",
-    src: mediaUrl("images/Interiors/gvm/gvm-classroom-perspective.jpg"),
-    title: "Classroom & Heritage Art Partition",
+    src: mediaUrl("images/Interiors/gvm/gvm-photo-07.jpg"),
+    title: "Heritage Art Glass Partition & Pooja Niche",
     tag: "Classroom Design",
     caption:
-      "Modern batch learning space with inspirational typography and Coimbatore landmark line art.",
+      "Etched glass partition with Adiyogi and Coimbatore heritage art around an illuminated pooja niche.",
   },
   {
     id: "gvm-reception-corridor",
-    src: mediaUrl("images/Interiors/gvm/gvm-reception-corridor.jpg"),
+    src: mediaUrl("images/Interiors/gvm/gvm-photo-05.jpg"),
     title: "Entrance Lobby & Sacred Pooja Niche",
     tag: "Welcome Lobby",
     caption:
@@ -58,7 +50,7 @@ const gvmPhotos = [
   },
   {
     id: "gvm-bunker-cafe",
-    src: mediaUrl("images/Interiors/gvm/gvm-bunker-lounge.jpg"),
+    src: mediaUrl("images/Interiors/gvm/gvm-photo-04.jpg"),
     title: "The Bunker Room Breakout Cafe",
     tag: "Breakout Lounge",
     caption:

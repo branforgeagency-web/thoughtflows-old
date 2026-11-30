@@ -8,13 +8,13 @@ import './CoimbatoreLanding.css';
 import './CoimbatoreBanner.css';
 import { mediaUrl } from '../config/media';
 import CbeArchHero from './common/CbeArchHero';
-const hopesImg = mediaUrl("images/Interiors/hopes/hopes-reception-wave-ceiling.jpg");
-const saravanampattiImg = mediaUrl("images/Interiors/svm/svm-reception-welcome-lobby.jpg");
-const gandhipuramImg = mediaUrl("images/Interiors/gvm/gvm-reception-corridor.jpg");
-const handsOnImg = mediaUrl("images/Interiors/svm/svm-founders-floor-workstations.jpg");
-const cpcImg = mediaUrl("images/Interiors/gvm/gvm-training-classroom.jpg");
-const teachingImg = mediaUrl("images/Interiors/hopes/hopes-creative-batch-classroom.jpg");
-const placementBanner = mediaUrl("images/Interiors/hopes/hopes-corporate-boardroom-culture.jpg");
+const hopesImg = mediaUrl("images/Interiors/hopes/hopes-photo-06.jpg");
+const saravanampattiImg = mediaUrl("images/Interiors/svm/svm-photo-04.jpg");
+const gandhipuramImg = mediaUrl("images/Interiors/gvm/gvm-photo-05.jpg");
+const handsOnImg = mediaUrl("images/Interiors/svm/svm-photo-03.jpg");
+const cpcImg = mediaUrl("images/Interiors/gvm/gvm-photo-06.jpg");
+const teachingImg = mediaUrl("images/Interiors/hopes/hopes-photo-01.jpg");
+const placementBanner = mediaUrl("images/Interiors/hopes/hopes-photo-02.jpg");
 
 const CoimbatoreLanding = () => {
   const { setIsOpen } = useContext(PopupContext);

@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import { mediaUrl } from '../config/media';
 import './WelcomeCollage.css';
 // Real campus interiors (swap paths here to change the collage photos)
-const collageMain = mediaUrl('images/Interiors/hopes/hopes-smart-classroom.jpg');
-const collageSide = mediaUrl('images/Interiors/hopes/hopes-reception-wave-ceiling.jpg');
+const collageMain = mediaUrl('images/Interiors/hopes/hopes-photo-05.jpg');
+const collageSide = mediaUrl('images/Interiors/hopes/hopes-photo-06.jpg');
 const videoUrl = 'https://youtu.be/Ph1XztrKgms?si=hHUCdVWwRHZKzoqa';
 const videoThumb = 'https://i.ytimg.com/vi/Ph1XztrKgms/hqdefault.jpg';
 const grp20 = mediaUrl('images/Group20.png');

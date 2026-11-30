@@ -6,11 +6,11 @@ import { mediaUrl } from '../../config/media';
 import "../CoimbatoreBanner.css";
 import CbeArchHero from '../common/CbeArchHero';
 
-const heroImg = mediaUrl("images/Interiors/gvm/gvm-reception-corridor.jpg");
-const card1Img = mediaUrl("images/Interiors/gvm/gvm-training-classroom.jpg");
-const card2Img = mediaUrl("images/Interiors/gvm/gvm-workstation-pods-active.jpg");
-const card3Img = mediaUrl("images/Interiors/gvm/gvm-pergola-study-cubicles.jpg");
-const card4Img = mediaUrl("images/Interiors/gvm/gvm-bunker-lounge.jpg");
+const heroImg = mediaUrl("images/Interiors/gvm/gvm-photo-05.jpg");
+const card1Img = mediaUrl("images/Interiors/gvm/gvm-photo-06.jpg");
+const card2Img = mediaUrl("images/Interiors/gvm/gvm-photo-01.jpg");
+const card3Img = mediaUrl("images/Interiors/gvm/gvm-photo-02.jpg");
+const card4Img = mediaUrl("images/Interiors/gvm/gvm-photo-04.jpg");
 
 const GandhipuramBanner = () => {
   return (
@@ -41,8 +41,8 @@ const GandhipuramBanner = () => {
             transition={{ duration: 0.7, delay: 0.15 }}
           >
             <div className="cbe-lux-strip-card">
-              <img src={card1Img} alt="Gandhipuram Modern Classrooms" />
-              <span className="cbe-lux-strip-label"><MapPin size={13} /> Modern Classrooms</span>
+              <img src={card1Img} alt="Gandhipuram Coding Workstations" />
+              <span className="cbe-lux-strip-label"><MapPin size={13} /> Coding Workstations</span>
             </div>
             <div className="cbe-lux-strip-card">
               <img src={card2Img} alt="Gandhipuram Workstation Pods" />

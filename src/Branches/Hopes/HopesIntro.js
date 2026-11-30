@@ -2,8 +2,8 @@ import React from "react";
 import { Layers, CheckCircle2, BookOpen } from "lucide-react";
 import Reveal from "../Theni/Reveal";
 import { mediaUrl } from '../../config/media';
-const coderImg2 = mediaUrl("images/Interiors/hopes/hopes-smart-classroom.jpg");
-const coderImg = mediaUrl("images/Interiors/hopes/hopes-creative-batch-classroom.jpg");
+const coderImg2 = mediaUrl("images/Interiors/hopes/hopes-photo-05.jpg");
+const coderImg = mediaUrl("images/Interiors/hopes/hopes-photo-01.jpg");
 
 const HopesIntro = () => {
   return (
