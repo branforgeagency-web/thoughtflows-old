@@ -6,7 +6,7 @@ import { mediaUrl } from '../../config/media';
 import "../CoimbatoreBanner.css";
 import CbeArchHero from '../common/CbeArchHero';
 
-const heroImg = mediaUrl("images/Interiors/hopes/hopes-photo-04.jpg");
+const heroImg = mediaUrl("images/Interiors/hopes/hopes-photo-09.jpg");
 const card1Img = mediaUrl("images/Interiors/hopes/hopes-photo-01.jpg");
 const card2Img = mediaUrl("images/Interiors/hopes/hopes-photo-06.jpg");
 const card3Img = mediaUrl("images/Interiors/hopes/hopes-photo-05.jpg");
