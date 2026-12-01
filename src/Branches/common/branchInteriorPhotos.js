@@ -398,6 +398,52 @@ export const BRANCH_INTERIOR_PHOTOS = {
       tags: ["campus"],
     },
   ],
+
+  trichy: [
+    {
+      id: "trichy-reception-lobby",
+      src: "images/Interiors/trichy/trichy-interior-01.jpg",
+      title: "Reception & Welcome Lobby",
+      tag: "Reception",
+      caption: "Fluted teal reception counter with ThoughtFlows wall signage, timber slat partition, and hanging greenery.",
+      tags: ["campus"],
+      featured: true,
+    },
+    {
+      id: "trichy-smart-classroom",
+      src: "images/Interiors/trichy/trichy-interior-02.jpg",
+      title: "Smart Coding Classroom",
+      tag: "Classroom",
+      caption: "Air-conditioned classroom with bright teal study desks, wall-mounted TV display, and natural light.",
+      tags: ["workshops", "campus"],
+      featured: true,
+    },
+    {
+      id: "trichy-seminar-auditorium",
+      src: "images/Interiors/trichy/trichy-interior-03.jpg",
+      title: "Seminar & Training Auditorium",
+      tag: "Auditorium",
+      caption: "Spacious teal training auditorium with curved LED strip lighting, ceiling projector, and rows of study desks.",
+      tags: ["seminars", "workshops", "campus"],
+      featured: true,
+    },
+    {
+      id: "trichy-batch-study-hall",
+      src: "images/Interiors/trichy/trichy-interior-04.jpg",
+      title: "Batch Study & Learning Space",
+      tag: "Learning Space",
+      caption: "Dedicated batch classroom with motivational wall art, storage cabinets, and teal writing-pad desks.",
+      tags: ["workshops", "campus"],
+    },
+    {
+      id: "trichy-counselling-lounge",
+      src: "images/Interiors/trichy/trichy-interior-05.jpg",
+      title: "Counselling & Discussion Lounge",
+      tag: "Counselling Lounge",
+      caption: "Round glass discussion table with ergonomic seating, green turf accent wall, and career mentoring space.",
+      tags: ["campus"],
+    },
+  ],
 };
 
 /** Display names used in captions / headings. */
@@ -407,4 +453,5 @@ export const BRANCH_INTERIOR_NAMES = {
   kochi: "Kochi",
   pune: "Pune",
   trivandrum: "Trivandrum",
+  trichy: "Trichy",
 };

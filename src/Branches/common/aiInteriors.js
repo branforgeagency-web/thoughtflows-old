@@ -48,7 +48,7 @@ const AI_INTERIORS = {
   kolhapur:     [IMG.kolhapur,   IMG.pune,       IMG.about,   IMG.lab,      IMG.crc],
   tirupati:     [IMG.hydHero,    IMG.office,     IMG.students, IMG.course,  IMG.nurse],
   vizag:        [IMG.placement,  IMG.keralaHero, IMG.lab,     IMG.about,    IMG.crc],
-  trichy:       [IMG.office,     IMG.theniTeach, IMG.students, IMG.pune,    IMG.nurse],
+  trichy:       [real("trichy", 5), real("trichy", 2), real("trichy", 1), real("trichy", 4), real("trichy", 3)],
   salem:        [IMG.keralaHero, IMG.course,     IMG.lab,     IMG.about,    IMG.dilsukh],
   theni:        [IMG.theniTeach, IMG.office,     IMG.students, IMG.kochi,   IMG.crc],
   // Hyderabad region page: [hero, Practical Training, Modern Classrooms]
