@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import './ChristmasHeroDecor.css';
 import christmasTree from '../images/christmas-tree-red.webp';
+import snowBank from '../images/snow-bank.webp';
+import snowDrift from '../images/snow-drift.webp';
 
 /* =========================================================================
    Christmas / winter decoration layer for the HOMEPAGE HERO ONLY.
@@ -86,6 +88,11 @@ const GIFTS = [
     paper: ['#ffffff', '#e3e8ee', '#aeb8c4', '#ffffff'], ribbon: ['#ff8a92', '#c8192a', '#7a0c15'], delay: 1.3 },
 ];
 
+// lumps of snow along the lid's front edge [position across, radius × lid height]
+const SNOW_BUMPS = [[0.04, 0.42], [0.17, 0.5], [0.31, 0.44], [0.46, 0.52], [0.6, 0.46], [0.74, 0.5], [0.88, 0.44], [0.98, 0.38]];
+// little clumps hanging over the lid's front
+const SNOW_DRIPS = [[0.1, 0.28], [0.37, 0.24], [0.68, 0.3], [0.9, 0.22]];
+
 const pts = (arr) => arr.map((p) => p.map((n) => Math.round(n * 10) / 10).join(',')).join(' ');
 
 const GiftBox = ({ id, x, y, w, h, d, lid, paper, ribbon, delay }) => {
@@ -166,6 +173,19 @@ const GiftBox = ({ id, x, y, w, h, d, lid, paper, ribbon, delay }) => {
       <polygon points={pts([T(0.5 - ru, 0), T(0.5 - ru, 1), T(0.5 + ru, 1), T(0.5 + ru, 0)])} fill={ribbon[1]} />
       <polygon points={pts([T(0, 0.5 - rv), T(0, 0.5 + rv), T(1, 0.5 + rv), T(1, 0.5 - rv)])} fill={ribbon[1]} />
       <polygon points={pts([T(0.5 - ru * 0.35, 0), T(0.5 - ru * 0.35, 1), T(0.5 + ru * 0.2, 1), T(0.5 + ru * 0.2, 0)])} fill={ribbon[0]} opacity="0.55" />
+      {/* snow piled on the lid */}
+      <path
+        d={`M${T(0, 0)[0] - 1} ${T(0, 0)[1] + 1} L${T(0, 1)[0]} ${T(0, 1)[1]} L${T(1, 1)[0]} ${T(1, 1)[1]} L${T(1, 0)[0] + 1} ${T(1, 0)[1] + 1} Z`}
+        fill="url(#tfx-snowcap)"
+        opacity="0.96"
+      />
+      {SNOW_BUMPS.map(([u, r], i) => {
+        const [px, py] = T(u, 0.05);
+        return <circle key={i} cx={px} cy={py + 1} r={lid * r} fill="url(#tfx-snowcap)" />;
+      })}
+      {SNOW_DRIPS.map(([u, r], i) => (
+        <ellipse key={`d${i}`} cx={x - o + u * (w + 2 * o)} cy={top + lid * 0.35} rx={lid * r} ry={lid * r * 1.25} fill="url(#tfx-snowcap)" />
+      ))}
       {/* lid edge highlight */}
       <line x1={x - o} y1={top + 0.5} x2={x + w + o} y2={top + 0.5} stroke="#fff" strokeOpacity="0.35" strokeWidth="1" />
 
@@ -200,10 +220,20 @@ const buildGlints = (count) => {
   });
 };
 
+/* Glitter twinkles on the snowbank (% of the tree box) */
+const SNOW_GLINTS = [
+  { id: 0, left: 12, bottom: 22, size: 9, dur: 2.6, delay: -0.4 },
+  { id: 1, left: 38, bottom: 9, size: 7, dur: 3.1, delay: -1.7 },
+  { id: 2, left: 64, bottom: 14, size: 8, dur: 2.2, delay: -0.9 },
+  { id: 3, left: 96, bottom: 6, size: 7, dur: 3.4, delay: -2.3 },
+  { id: 4, left: 124, bottom: 4, size: 8, dur: 2.8, delay: -1.2 },
+  { id: 5, left: 4, bottom: 8, size: 6, dur: 2.4, delay: -2.8 },
+];
+
 /* ---------- Main decoration layer ---------- */
 const ChristmasHeroDecor = () => {
   const rootRef = useRef(null);
-  const flakes = useMemo(() => buildFlakes(90), []);
+  const flakes = useMemo(() => buildFlakes(140), []);
   const sparkles = useMemo(() => buildSparkles(22), []);
   const glints = useMemo(() => buildGlints(16), []);
 
@@ -252,32 +282,24 @@ const ChristmasHeroDecor = () => {
 
       {/* Distant powder snow (single GPU-translated layer) */}
       <div className="tf-xmas-powder" />
+      <div className="tf-xmas-powder tf-xmas-powder--near" />
 
       {/* Decorated Christmas tree — bottom-left corner */}
       <div className="tf-xmas-tree">
         <div className="tf-xmas-tree__frost" />
         <div className="tf-xmas-tree__glow" />
-        {/* Snowbank behind the tree */}
-        <svg className="tf-xmas-tree__bank" viewBox="0 0 600 220" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <linearGradient id="tfx-bank-back" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#eef5fb" />
-              <stop offset="100%" stopColor="#b9cde0" />
-            </linearGradient>
-            <linearGradient id="tfx-bank-front" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="60%" stopColor="#e6eff8" />
-              <stop offset="100%" stopColor="#c9d9e8" />
-            </linearGradient>
-          </defs>
-          <path d="M0 6 C50 0 100 14 160 34 C230 58 290 84 350 112 C430 150 510 188 600 220 L0 220Z" fill="url(#tfx-bank-back)" opacity="0.8" />
-          <path d="M0 70 C70 62 140 86 210 104 C290 126 360 146 430 172 C480 192 530 208 580 220 L0 220Z" fill="url(#tfx-bank-front)" />
-          <path d="M0 70 C70 62 140 86 210 104 C290 126 360 146 430 172 C480 192 530 208 580 220" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.9" />
-          <g fill="#ffffff" opacity="0.9">
-            <circle cx="60" cy="118" r="1.6" /><circle cx="140" cy="132" r="1.3" /><circle cx="230" cy="150" r="1.7" />
-            <circle cx="310" cy="164" r="1.2" /><circle cx="95" cy="170" r="1.4" /><circle cx="200" cy="190" r="1.2" />
-          </g>
-        </svg>
+        {/* Realistic snowbank behind the tree */}
+        <img src={snowBank} alt="" className="tf-xmas-tree__bank" draggable="false" decoding="async" />
+        {/* glitter catching the light on the snow */}
+        <div className="tf-xmas-tree__snowglints">
+          {SNOW_GLINTS.map((g) => (
+            <span
+              key={g.id}
+              className="tf-xmas-glint is-snow"
+              style={{ left: `${g.left}%`, bottom: `${g.bottom}%`, width: `${g.size}px`, height: `${g.size}px`, '--tfx-dur': `${g.dur}s`, '--tfx-delay': `${g.delay}s` }}
+            />
+          ))}
+        </div>
 
         {/* Star halo + light rays behind the tree-top star */}
         <div className="tf-xmas-tree__halo" />
@@ -306,6 +328,11 @@ const ChristmasHeroDecor = () => {
         {/* Gift boxes beside the trunk */}
         <svg className="tf-xmas-gifts" viewBox="0 0 250 150" focusable="false">
           <defs>
+            <radialGradient id="tfx-snowcap" cx="0.4" cy="0.3" r="0.8">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="70%" stopColor="#f1f5fa" />
+              <stop offset="100%" stopColor="#c8d4e2" />
+            </radialGradient>
             <filter id="tfx-gift-shadow" x="-30%" y="-100%" width="160%" height="300%">
               <feGaussianBlur stdDeviation="4" />
             </filter>
@@ -314,11 +341,8 @@ const ChristmasHeroDecor = () => {
           {GIFTS.map((g) => <GiftBox key={g.id} {...g} />)}
         </svg>
 
-        {/* Small drift in front of the trunk so the tree sits in the snow */}
-        <svg className="tf-xmas-tree__drift" viewBox="0 0 300 60" preserveAspectRatio="none" focusable="false">
-          <path d="M0 22 C40 10 80 18 120 26 C170 34 220 30 260 42 C280 48 292 54 300 60 L0 60Z" fill="url(#tfx-bank-front)" />
-          <path d="M0 22 C40 10 80 18 120 26 C170 34 220 30 260 42 C280 48 292 54 300 60" fill="none" stroke="#ffffff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        </svg>
+        {/* Soft drift in front of the trunk and gift boxes */}
+        <img src={snowDrift} alt="" className="tf-xmas-tree__drift" draggable="false" decoding="async" />
       </div>
 
       {/* Falling snow (whole layer drifts with the wind) */}

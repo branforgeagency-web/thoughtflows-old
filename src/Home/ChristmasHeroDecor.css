@@ -137,6 +137,19 @@
   animation: tf-xmas-powder 14s linear infinite;
 }
 
+/* nearer, larger powder layer */
+.cinematic-hero-wrapper .tf-xmas-powder--near {
+  opacity: 0.8;
+  background-image:
+    radial-gradient(2.2px 2.2px at 40px 50px, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 200px 160px, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 310px 90px, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 120px 280px, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(2px 2px at 260px 320px, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
+  background-size: 360px 360px;
+  animation-duration: 9s;
+}
+
 /* ---------- Decorated Christmas tree (bottom-left corner) ---------- */
 .cinematic-hero-wrapper .tf-xmas-tree {
   position: absolute;
@@ -153,6 +166,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: contain;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 22px rgba(255, 205, 120, 0.22));
   user-select: none;
@@ -229,19 +243,33 @@
 
 .cinematic-hero-wrapper .tf-xmas-tree__bank {
   position: absolute;
-  left: 0;
+  left: -2%;
   bottom: 0;
-  width: 175%;
-  height: 34%;
-  filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.18));
+  width: 235%;
+  max-width: none;   /* override Tailwind's img { max-width: 100% } */
+  height: 36%;
+  object-fit: fill;
+  user-select: none;
+  filter: drop-shadow(0 -3px 10px rgba(0, 0, 0, 0.25));
+}
+
+.cinematic-hero-wrapper .tf-xmas-tree__snowglints {
+  position: absolute;
+  inset: 0;
+}
+
+.cinematic-hero-wrapper .tf-xmas-glint.is-snow {
+  top: auto;
+  margin: 0;
+  filter: drop-shadow(0 0 3px rgba(220, 240, 255, 1)) drop-shadow(0 0 6px rgba(200, 225, 255, 0.8));
 }
 
 /* Gifts beside the trunk */
 .cinematic-hero-wrapper .tf-xmas-gifts {
   position: absolute;
   left: 70%;
-  bottom: 0;
-  width: 72%;
+  bottom: 2.5%;
+  width: 80%;
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
@@ -259,10 +287,13 @@
 
 .cinematic-hero-wrapper .tf-xmas-tree__drift {
   position: absolute;
-  left: 0;
+  left: -2%;
   bottom: 0;
-  width: 150%;
-  height: 7%;
+  width: 220%;
+  max-width: none;
+  height: 9.5%;
+  object-fit: fill;
+  user-select: none;
 }
 
 /* ---------- Falling snowflakes ---------- */
@@ -316,14 +347,14 @@
 
 /* Tablet */
 @media (max-width: 1023.98px) {
-  .cinematic-hero-wrapper .tf-xmas-flake:nth-child(n + 61) {
+  .cinematic-hero-wrapper .tf-xmas-flake:nth-child(n + 91) {
     display: none;
   }
 }
 
 /* Phones */
 @media (max-width: 575.98px) {
-  .cinematic-hero-wrapper .tf-xmas-flake:nth-child(n + 41) {
+  .cinematic-hero-wrapper .tf-xmas-flake:nth-child(n + 56) {
     display: none;
   }
 
@@ -337,11 +368,17 @@
 
   /* keep the snow and gifts clear of the tagline on phones */
   .cinematic-hero-wrapper .tf-xmas-tree__bank {
-    width: 115%;
+    width: 125%;
+    height: 40%;
   }
 
   .cinematic-hero-wrapper .tf-xmas-tree__drift {
-    width: 110%;
+    width: 118%;
+    height: 12%;
+  }
+
+  .cinematic-hero-wrapper .tf-xmas-tree__snowglints {
+    display: none;
   }
 
   .cinematic-hero-wrapper .tf-xmas-gifts {
