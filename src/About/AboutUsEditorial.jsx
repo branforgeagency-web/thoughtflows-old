@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { mediaUrl } from '../config/media';
-const mainPhoto = mediaUrl("images/AboutImg/about-workspace.jpg");
-const mentorPhoto = mediaUrl("images/AboutImg/about-office-interior.jpg");
+const mainPhoto = mediaUrl("images/Interiors/hopes/hopes-photo-06.jpg");
+const mentorPhoto = mediaUrl("images/Interiors/svm/svm-photo-06.jpg");
 const fallbackPhoto = mediaUrl("images/AboutImg/about-image.jpg");
 
 /**
@@ -111,7 +111,7 @@ const AboutUsEditorial = () => {
         <div className="tf-main-image-wrap">
           <img
             src={mainImgSrc}
-            alt="ThoughtFlows Medical Coding Academy workspace with team members working at desks"
+            alt="ThoughtFlows Medical Coding Academy branch reception with the ThoughtFlows logo"
             className="tf-main-image"
             loading="lazy"
             onError={() => setMainImgSrc(fallbackPhoto)}
@@ -125,7 +125,7 @@ const AboutUsEditorial = () => {
           <div className="tf-small-image-wrap">
             <img
               src={mentorImgSrc}
-              alt="Modern ThoughtFlows Medical Coding Academy office and counseling cabin interior"
+              alt="Students learning medical coding in a ThoughtFlows classroom"
               className="tf-small-image"
               loading="lazy"
               onError={() => setMentorImgSrc(fallbackPhoto)}
