@@ -1,0 +1,42 @@
+<!doctype html><html><head><style>body{margin:0;background:#2b3340;padding:60px}.tf-nav-pill{display:flex;align-items:center;background:rgba(255,255,255,.94);border-radius:50px;padding:8px 26px;box-shadow:0 8px 20px rgba(3,15,24,.18);width:900px;height:58px;font:600 13px sans-serif;color:#0b3a66}/* Santa hat on the navbar pill's top-left corner — desktop only */
+.tf-xmas-hat {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .tf-nav-pill {
+    position: relative;
+  }
+
+  .tf-xmas-hat {
+    display: block;
+    position: absolute;
+    left: -20px;
+    top: -30px;
+    width: 64px;
+    z-index: 5;
+    pointer-events: none;
+    transform: rotate(-24deg);
+    transform-origin: 30% 85%;
+    animation: tf-xmas-hat-swing 4.5s ease-in-out infinite;
+  }
+
+  .tf-xmas-hat svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@keyframes tf-xmas-hat-swing {
+  0%, 100% { transform: rotate(-24deg); }
+  50%      { transform: rotate(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-xmas-hat {
+    animation: none !important;
+  }
+}
+</style></head><body><div class="tf-nav-pill"><span class="tf-xmas-hat" aria-hidden="true"><svg viewBox="0 0 130 110" focusable="false"><defs><linearGradient id="tfh-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2414a"></stop><stop offset="45%" stop-color="#d01c27"></stop><stop offset="100%" stop-color="#7d0a12"></stop></linearGradient><linearGradient id="tfh-red-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8111b"></stop><stop offset="100%" stop-color="#5c060c"></stop></linearGradient><linearGradient id="tfh-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"></stop><stop offset="70%" stop-color="#eef2f6"></stop><stop offset="100%" stop-color="#c9d2dc"></stop></linearGradient><radialGradient id="tfh-pom" cx="0.38" cy="0.35" r="0.7"><stop offset="0%" stop-color="#ffffff"></stop><stop offset="70%" stop-color="#eef2f6"></stop><stop offset="100%" stop-color="#c3ccd6"></stop></radialGradient><filter id="tfh-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.3"></feDropShadow></filter></defs><g filter="url(#tfh-shadow)"><path d="M70 26 C88 14 106 16 114 34 C118 44 116 54 112 60 C108 48 100 40 88 38 Z" fill="url(#tfh-red-dark)"></path><path d="M14 82 C18 52 34 28 58 18 C78 10 100 14 112 30 C116 36 116 44 112 54 C104 40 92 34 80 36 C94 50 100 66 102 80 Z" fill="url(#tfh-red)"></path><path d="M40 76 C44 56 54 40 70 30" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round"></path><path d="M80 36 C90 46 96 58 98 76" fill="none" stroke="#5c060c" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"></path><rect x="4" y="70" width="108" height="26" rx="13" fill="url(#tfh-fur)"></rect><g fill="#ffffff"><circle cx="14" cy="74" r="6"></circle><circle cx="27" cy="71" r="6.5"></circle><circle cx="41" cy="72" r="6"></circle><circle cx="55" cy="70.5" r="6.5"></circle><circle cx="69" cy="72" r="6"></circle><circle cx="83" cy="71" r="6.5"></circle><circle cx="97" cy="72.5" r="6"></circle><circle cx="106" cy="76" r="5"></circle></g><g fill="#dfe5ec"><circle cx="12" cy="92" r="4.5"></circle><circle cx="26" cy="94" r="5"></circle><circle cx="41" cy="94.5" r="5"></circle><circle cx="56" cy="95" r="5"></circle><circle cx="71" cy="94.5" r="5"></circle><circle cx="86" cy="94" r="5"></circle><circle cx="100" cy="92" r="4.5"></circle></g><g class="tf-xmas-hat__pom"><circle cx="113" cy="62" r="12" fill="url(#tfh-pom)"></circle><g fill="#ffffff"><circle cx="104" cy="57" r="4"></circle><circle cx="110" cy="51" r="4"></circle><circle cx="118" cy="52" r="4"></circle><circle cx="123" cy="59" r="4"></circle><circle cx="122" cy="67" r="4"></circle></g></g></g></svg></span><b style="color:#1aa3b0;font-size:22px">THOUGHTFLOWS</b>&nbsp;&nbsp;&nbsp; HOME &nbsp; ABOUT US &nbsp; COURSES</div></body></html>

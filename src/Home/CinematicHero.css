@@ -115,6 +115,7 @@
 }
 
 .hero-footer-tagline {
+  margin-left: auto; /* keep it on the right now that the scroll button is gone */
   font-family: var(--tf-cinematic-font);
   font-size: clamp(10px, 0.88vw, 11.5px);
   font-weight: 500;

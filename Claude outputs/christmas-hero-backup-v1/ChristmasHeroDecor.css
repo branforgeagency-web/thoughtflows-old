@@ -1,0 +1,267 @@
+/* =========================================================================
+   CHRISTMAS / WINTER THEME — HOMEPAGE HERO ONLY
+   Every selector is scoped under .cinematic-hero-wrapper .tf-xmas and every
+   keyframe is prefixed tf-xmas-, so nothing here can reach the navbar, other
+   homepage sections, the footer or any other page.
+   ========================================================================= */
+
+.cinematic-hero-wrapper .tf-xmas {
+  --tf-xmas-top: 0px;               /* where the hero becomes visible under the navbar */
+  --tf-xmas-fall: calc(max(100vh, 560px) + 40px);
+  position: absolute;
+  inset: 0;
+  z-index: 3;                       /* above video (auto) + overlay (2), below footer row (10) */
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.cinematic-hero-wrapper .tf-xmas * {
+  pointer-events: none;
+}
+
+/* Desktop: the transparent navbar floats over the top of the hero */
+@media (min-width: 1024px) {
+  .cinematic-hero-wrapper .tf-xmas {
+    --tf-xmas-top: 82px;
+  }
+}
+
+/* ---------- Atmosphere ---------- */
+.cinematic-hero-wrapper .tf-xmas-frost {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 58%, rgba(196, 220, 245, 0.10) 82%, rgba(214, 232, 250, 0.18) 100%),
+    linear-gradient(180deg, rgba(30, 52, 86, 0.10) 0%, rgba(30, 52, 86, 0) 40%);
+}
+
+.cinematic-hero-wrapper .tf-xmas-glow {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: opacity;
+  animation: tf-xmas-glow 7s ease-in-out infinite alternate;
+}
+
+.cinematic-hero-wrapper .tf-xmas-glow--left,
+.cinematic-hero-wrapper .tf-xmas-glow--right {
+  top: calc(var(--tf-xmas-top) - 12vw);
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, rgba(255, 196, 110, 0.26) 0%, rgba(255, 170, 80, 0.10) 40%, rgba(255, 170, 80, 0) 70%);
+}
+
+.cinematic-hero-wrapper .tf-xmas-glow--left {
+  left: -14vw;
+}
+
+.cinematic-hero-wrapper .tf-xmas-glow--right {
+  right: -14vw;
+  animation-delay: -3.5s;
+}
+
+/* ---------- Distant powder snow (one transformed layer, seamless 360px loop) ---------- */
+.cinematic-hero-wrapper .tf-xmas-powder {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -360px;
+  height: calc(100% + 360px);
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20px 30px, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90px 120px, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 150px 60px, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 60px 160px, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 130px 170px, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+  background-size: 180px 180px;
+  will-change: transform;
+  animation: tf-xmas-powder 16s linear infinite;
+}
+
+/* ---------- Falling snowflakes ---------- */
+.cinematic-hero-wrapper .tf-xmas-snow {
+  position: absolute;
+  inset: 0;
+}
+
+.cinematic-hero-wrapper .tf-xmas-flake {
+  position: absolute;
+  top: -16px;
+  display: block;
+  will-change: transform;
+  animation: tf-xmas-fall var(--tfx-fall, 14s) linear var(--tfx-delay, 0s) infinite;
+}
+
+.cinematic-hero-wrapper .tf-xmas-flake__inner {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.95) 38%, rgba(235, 244, 255, 0) 72%);
+  will-change: transform;
+  animation: tf-xmas-sway var(--tfx-sway, 4s) ease-in-out var(--tfx-sway-delay, 0s) infinite alternate;
+}
+
+/* closest flakes: softer, slightly out of focus */
+.cinematic-hero-wrapper .tf-xmas-flake.is-soft .tf-xmas-flake__inner {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0) 75%);
+  transform: scale(1.4);
+}
+
+/* Ice-crystal flakes (mixed in with the round ones) */
+.cinematic-hero-wrapper .tf-xmas-flake.is-crystal .tf-xmas-flake__inner {
+  background: none;
+  border-radius: 0;
+  filter: drop-shadow(0 0 2px rgba(210, 235, 255, 0.85));
+}
+
+.cinematic-hero-wrapper .tf-xmas-crystal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><g stroke='white' stroke-width='5' stroke-linecap='round' fill='none'><g id='a'><path d='M0 0V-44'/><path d='M0 -16L-11 -27M0 -16L11 -27'/><path d='M0 -30L-8 -38M0 -30L8 -38'/></g><use href='%23a' transform='rotate(60)'/><use href='%23a' transform='rotate(120)'/><use href='%23a' transform='rotate(180)'/><use href='%23a' transform='rotate(240)'/><use href='%23a' transform='rotate(300)'/></g><circle r='5' fill='white'/></svg>") center / contain no-repeat;
+  will-change: transform;
+  animation: tf-xmas-spin var(--tfx-spin, 10s) linear infinite;
+  animation-direction: var(--tfx-spin-dir, normal);
+}
+
+/* ---------- Decorated Christmas tree (bottom-left corner) ---------- */
+/* Sits flush on the bottom edge of the banner */
+.cinematic-hero-wrapper .tf-xmas-tree {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: clamp(200px, 38vh, 400px);
+  max-height: calc(100% - var(--tf-xmas-top) - 40px);
+  aspect-ratio: 422 / 640;
+}
+
+.cinematic-hero-wrapper .tf-xmas-tree__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+  user-select: none;
+}
+
+.cinematic-hero-wrapper .tf-xmas-tree__glow {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: -10%;
+  bottom: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 200, 110, 0.32) 0%, rgba(255, 180, 90, 0.10) 45%, rgba(255, 180, 90, 0) 70%);
+  mix-blend-mode: screen;
+  will-change: opacity;
+  animation: tf-xmas-glow 4.5s ease-in-out infinite alternate;
+}
+
+/* Snow overlay behind / around the tree */
+.cinematic-hero-wrapper .tf-xmas-tree__frost {
+  position: absolute;
+  left: -60%;
+  bottom: -40%;
+  width: 260%;
+  height: 150%;
+  background: radial-gradient(closest-side, rgba(232, 242, 252, 0.34) 0%, rgba(220, 234, 248, 0.14) 45%, rgba(220, 234, 248, 0) 100%);
+}
+
+.cinematic-hero-wrapper .tf-xmas-tree__bank {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 150%;
+  height: 36%;
+  filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.18));
+}
+
+.cinematic-hero-wrapper .tf-xmas-tree__drift {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 125%;
+  height: 7%;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: fewer flakes */
+@media (max-width: 859.98px) {
+  .cinematic-hero-wrapper .tf-xmas-flake:nth-child(n + 41) {
+    display: none;
+  }
+}
+
+/* Phones: fewer flakes */
+@media (max-width: 575.98px) {
+  .cinematic-hero-wrapper .tf-xmas-flake:nth-child(n + 29) {
+    display: none;
+  }
+
+  .cinematic-hero-wrapper .tf-xmas-tree {
+    height: clamp(160px, 26vh, 220px);
+  }
+
+  /* keep the snowbank clear of the tagline on phones */
+  .cinematic-hero-wrapper .tf-xmas-tree__bank {
+    width: 125%;
+  }
+
+  .cinematic-hero-wrapper .tf-xmas-glow--left,
+  .cinematic-hero-wrapper .tf-xmas-glow--right {
+    width: 70vw;
+    height: 70vw;
+    top: -24vw;
+  }
+}
+
+/* Pause everything while the hero is scrolled out of view */
+.cinematic-hero-wrapper .tf-xmas.is-paused,
+.cinematic-hero-wrapper .tf-xmas.is-paused * ,
+.cinematic-hero-wrapper .tf-xmas.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Respect reduced-motion: keep the decoration, stop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero-wrapper .tf-xmas *,
+  .cinematic-hero-wrapper .tf-xmas *::after {
+    animation: none !important;
+  }
+
+  .cinematic-hero-wrapper .tf-xmas-snow,
+  .cinematic-hero-wrapper .tf-xmas-powder {
+    display: none;
+  }
+}
+
+/* ---------- Keyframes (all prefixed, hero-only) ---------- */
+@keyframes tf-xmas-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, var(--tf-xmas-fall), 0); }
+}
+
+@keyframes tf-xmas-sway {
+  from { transform: translate3d(calc(var(--tfx-drift, 20px) * -1), 0, 0); }
+  to   { transform: translate3d(var(--tfx-drift, 20px), 0, 0); }
+}
+
+@keyframes tf-xmas-powder {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 360px, 0); }
+}
+
+@keyframes tf-xmas-glow {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
+
+@keyframes tf-xmas-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
