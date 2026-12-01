@@ -1,0 +1,42 @@
+/* Santa hat on the navbar pill's top-left corner — desktop only */
+.tf-xmas-hat {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .tf-nav-pill {
+    position: relative;
+  }
+
+  .tf-xmas-hat {
+    display: block;
+    position: absolute;
+    left: -16px;
+    top: -30px;
+    width: 80px;
+    z-index: 5;
+    pointer-events: none;
+    transform: rotate(-20deg);
+    transform-origin: 25% 85%;
+    animation: tf-xmas-hat-swing 4.5s ease-in-out infinite;
+  }
+
+  .tf-xmas-hat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+  }
+}
+
+@keyframes tf-xmas-hat-swing {
+  0%, 100% { transform: rotate(-20deg); }
+  50%      { transform: rotate(-14deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-xmas-hat {
+    animation: none !important;
+  }
+}

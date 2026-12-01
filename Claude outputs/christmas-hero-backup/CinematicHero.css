@@ -1,0 +1,125 @@
+/* =========================================================================
+   HERO SECTION (background video, overlay & footer row)
+   =========================================================================*/
+
+:root {
+  --tf-cinematic-bg: #060709;
+  --tf-cinematic-white: #ffffff;
+  --tf-cinematic-muted: #5d636f;
+  --tf-cinematic-ease: cubic-bezier(0.8, 0, 0.3, 1);
+  --tf-cinematic-font: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base Hero Container */
+.cinematic-hero-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--tf-cinematic-bg);
+  font-family: var(--tf-cinematic-font);
+  user-select: none;
+}
+
+/* =========================================================================
+   HERO UNDERLAYER (Video, Image, Dark Overlays, Center Card, Nav & Footer)
+   ========================================================================= */
+
+.hero-underlayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Background video */
+.hero-media-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* Fade the video in once it is actually playing (no placeholder image) */
+.hero-media-video.is-ready {
+  opacity: 1;
+}
+
+/* Subtle dark gradient overlay: darker at top/bottom for high legibility */
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 9, 0.72) 0%,
+    rgba(6, 7, 9, 0.18) 35%,
+    rgba(6, 7, 9, 0.22) 65%,
+    rgba(6, 7, 9, 0.78) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Footer Row */
+.hero-footer-row {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(20px, 3.5vw, 36px) clamp(24px, 5.5vw, 68px);
+  padding-bottom: max(clamp(20px, 3.5vw, 36px), env(safe-area-inset-bottom));
+}
+
+.hero-scroll-btn {
+  font-family: var(--tf-cinematic-font);
+  font-size: clamp(10.5px, 0.9vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s ease;
+}
+
+.hero-scroll-btn:hover {
+  color: #ffffff;
+}
+
+.hero-scroll-btn::after {
+  content: '↓';
+  font-size: 13px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.hero-scroll-btn:hover::after {
+  transform: translateY(2px);
+}
+
+.hero-footer-tagline {
+  font-family: var(--tf-cinematic-font);
+  font-size: clamp(10px, 0.88vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.68);
+  text-transform: uppercase;
+  text-align: right;
+}

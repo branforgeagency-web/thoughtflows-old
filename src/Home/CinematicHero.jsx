@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './CinematicHero.css';
 import { mediaUrl } from '../config/media';
+import ChristmasHeroDecor from './ChristmasHeroDecor';
 const homevideo = mediaUrl('images/hero-video.mp4');
 
 const CinematicHero = () => {
@@ -22,17 +23,6 @@ const CinematicHero = () => {
     const video = videoRef.current;
     if (video && !video.paused && video.readyState >= 3) setVideoReady(true);
   }, []);
-
-  const handleScrollDown = () => {
-    const nextSection =
-      document.getElementById('popular-courses') ||
-      document.querySelector('.popular-courses');
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="cinematic-hero-wrapper" role="region" aria-label="Hero Section">
@@ -59,16 +49,11 @@ const CinematicHero = () => {
         {/* Dark Gradient Overlay */}
         <div className="hero-gradient-overlay" aria-hidden="true" />
 
+        {/* Christmas / winter decoration layer (hero only, decorative) */}
+        <ChristmasHeroDecor />
+
         {/* Bottom Minimal Footer Row */}
         <div className="hero-footer-row">
-          <button
-            type="button"
-            className="hero-scroll-btn"
-            onClick={handleScrollDown}
-            aria-label="Scroll to explore"
-          >
-            SCROLL DOWN
-          </button>
           <div className="hero-footer-tagline">
             NO.1 MEDICAL CODING TRAINING
           </div>
