@@ -1,7 +1,7 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useContext } from "react";
 import { MapPin, Laptop, Phone } from "lucide-react";
 import Reveal from "../Theni/Reveal";
+import { PopupContext } from "../../context/PopupContext";
 
 const MAP_SRC =
   "https://maps.google.com/maps?q=" +
@@ -9,6 +9,7 @@ const MAP_SRC =
   "&z=15&output=embed";
 
 const HopesBranchInfo = () => {
+  const { setIsOpen } = useContext(PopupContext);
   return (
     <section className="hopes-section" id="hopes-branch">
       <div className="hopes-wrap">
@@ -99,9 +100,9 @@ const HopesBranchInfo = () => {
           </p>
 
           <div style={{ marginTop: 24 }}>
-            <Link to="/contact" className="hopes-btn light">
+            <button type="button" onClick={() => setIsOpen(true)} className="hopes-btn light">
               Book a Free Demo →
-            </Link>
+            </button>
           </div>
         </Reveal>
       </div>

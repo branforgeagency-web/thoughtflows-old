@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { PopupContext } from '../context/PopupContext';
 import './SideMenuBar.css';
 
 const SideMenuBar = ({ isOpen, onClose }) => {
+  const { setIsOpen } = useContext(PopupContext);
   const [expandedSection, setExpandedSection] = useState('branches'); // 'branches' or 'courses'
   const [openHubs, setOpenHubs] = useState({
     coimbatore: true, // Opened by default so user immediately sees Coimbatore hub + Hopes, Gandhipuram, SVM!
@@ -494,13 +496,16 @@ const SideMenuBar = ({ isOpen, onClose }) => {
 
         {/* Footer CTA */}
         <div className="side-menu-footer">
-          <Link
-            to="/contact"
+          <button
+            type="button"
             className="side-apply-btn"
-            onClick={handleLinkClick}
+            onClick={() => {
+              handleLinkClick();
+              setIsOpen(true);
+            }}
           >
             Enroll Now / Free Demo
-          </Link>
+          </button>
           <div className="side-menu-contact-info">
             <div>
               <span>Helpline: </span>
