@@ -75,6 +75,7 @@ import HyderabadLanding from './Branches/HyderabadLanding';
 import MaharashtraLanding from './Branches/MaharashtraLanding';
 import TeamHierarchy from './Ourteam/TeamHierarchy';
 import { PopupProvider } from './context/PopupContext';
+import RegisterPopupForm from './Forms/RegisterPopupForm';
 import FloatingIcons from './FloatingIcons';
 import Placements from './Placements/Placements';
 import YearlyPlacementList from './Placements/YearlyPlacementList';
@@ -227,6 +228,7 @@ function AppContent() {
       </Routes>
       </div>
       {!hideHeaderFooter && <Footer />}
+      <RegisterPopupForm />
     </>
   );
 }

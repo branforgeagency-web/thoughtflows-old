@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect, useRef, useId, useCallback } from 'react';
 import { PopupContext } from '../context/PopupContext';
 import emailjs from '@emailjs/browser';
 import { logEnquiry } from '../utils/enquiryLog';
@@ -11,6 +11,8 @@ const RegisterBanner = mediaUrl('images/ai-medical-coding-banner.png');
 
 const RegisterPopupForm = () => {
     const { isOpen, setIsOpen } = useContext(PopupContext);
+    const dialogRef = useRef(null);
+    const titleId = useId();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
@@ -25,18 +27,72 @@ const RegisterPopupForm = () => {
         message: ''
     });
 
-    if (!isOpen) return null;
-
-    const handleClose = (e) => {
-        if (e) e.preventDefault();
-        setIsOpen(false);
+    const resetFormState = useCallback(() => {
         setTimeout(() => {
             setIsSuccess(false);
+            setErrorMsg('');
             setFormData({
                 name: '', email: '', phone: '', age: '',
                 qualification: '', location: '', course: '', message: ''
             });
-        }, 500);
+        }, 300);
+    }, []);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        if (isOpen && !dialog.open) {
+            dialog.showModal();
+        } else if (!isOpen && dialog.open) {
+            dialog.close();
+        }
+    }, [isOpen]);
+
+    // Fallback light-dismiss for browsers without native <dialog closedby="any">
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return undefined;
+
+        const isOutside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+
+        let pressedOutside = false;
+        const onPointerDown = (e) => {
+            pressedOutside = isOutside(e);
+        };
+        const onPointerUp = (e) => {
+            if (pressedOutside && isOutside(e)) {
+                dialog.close();
+            }
+            pressedOutside = false;
+        };
+
+        dialog.addEventListener('pointerdown', onPointerDown);
+        dialog.addEventListener('pointerup', onPointerUp);
+        return () => {
+            dialog.removeEventListener('pointerdown', onPointerDown);
+            dialog.removeEventListener('pointerup', onPointerUp);
+        };
+    }, []);
+
+    const handleDialogClose = () => {
+        if (isOpen) {
+            setIsOpen(false);
+        }
+        resetFormState();
+    };
+
+    const handleClose = (e) => {
+        if (e) e.preventDefault();
+        const dialog = dialogRef.current;
+        if (dialog?.open) {
+            dialog.close();
+        } else {
+            setIsOpen(false);
+            resetFormState();
+        }
     };
 
     const handleInputChange = (e) => {
@@ -121,8 +177,14 @@ ${formData.message || 'N/A'}`;
     };
 
     return (
-        <div className="register-popup-overlay" onClick={handleClose}>
-            <div className="register-popup-container" onClick={e => e.stopPropagation()}>
+        <dialog
+            ref={dialogRef}
+            className="register-popup-dialog"
+            closedby="any"
+            aria-labelledby={titleId}
+            onClose={handleDialogClose}
+        >
+            <div className="register-popup-container">
                 <button className="popup-close-btn" onClick={handleClose} type="button" aria-label="Close modal">
                     <i className="fa fa-times"></i>
                 </button>
@@ -135,7 +197,7 @@ ${formData.message || 'N/A'}`;
 
                         <div className="popup-content-wrapper">
                             <div className="popup-header">
-                                <h2>Start Your Medical Coding Career Today</h2>
+                                <h1 id={titleId}>Start Your Medical Coding Career Today</h1>
                                 <p className="popup-subtitle">Book your free demo class — seats are limited.</p>
                             </div>
 
@@ -143,32 +205,32 @@ ${formData.message || 'N/A'}`;
                                 <div className="row g-3">
                                     <div className="col-md-6">
                                         <div className="input-group">
-                                            <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Name" />
+                                            <input type="text" name="name" autoComplete="name" autoFocus value={formData.name} onChange={handleInputChange} required placeholder="Name" aria-label="Name" />
                                         </div>
                                     </div>
                                     <div className="col-md-6">
                                         <div className="input-group">
-                                            <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="Email" />
+                                            <input type="email" name="email" autoComplete="email" autoCorrect="off" autoCapitalize="none" spellCheck={false} value={formData.email} onChange={handleInputChange} required placeholder="Email" aria-label="Email" />
                                         </div>
                                     </div>
                                     <div className="col-md-6">
                                         <div className="input-group">
-                                            <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="Phone Number" />
+                                            <input type="tel" name="phone" autoComplete="tel" inputMode="tel" value={formData.phone} onChange={handleInputChange} required placeholder="Phone Number" aria-label="Phone Number" />
                                         </div>
                                     </div>
                                     <div className="col-md-6">
                                         <div className="input-group">
-                                            <input type="text" name="age" value={formData.age} onChange={handleInputChange} placeholder="Age" />
+                                            <input type="text" name="age" inputMode="numeric" value={formData.age} onChange={handleInputChange} placeholder="Age" aria-label="Age" />
                                         </div>
                                     </div>
                                     <div className="col-md-6">
                                         <div className="input-group">
-                                            <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} placeholder="Qualification" />
+                                            <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} placeholder="Qualification" aria-label="Qualification" />
                                         </div>
                                     </div>
                                     <div className="col-md-6">
                                         <div className="input-group">
-                                            <select name="location" value={formData.location} onChange={handleInputChange} required>
+                                            <select name="location" value={formData.location} onChange={handleInputChange} required aria-label="Select Location">
                                                 <option value="" disabled>Select Location</option>
                                                 <option value="Saravanampatti, Coimbatore">Saravanampatti, Coimbatore</option>
                                                 <option value="Hopes, Coimbatore">Hopes, Coimbatore</option>
@@ -190,7 +252,7 @@ ${formData.message || 'N/A'}`;
                                     </div>
                                     <div className="col-12">
                                         <div className="input-group">
-                                            <select name="course" value={formData.course} onChange={handleInputChange} required>
+                                            <select name="course" value={formData.course} onChange={handleInputChange} required aria-label="Select Course">
                                                 <option value="">Select Course</option>
                                                 {coursesList.map((group) => (
                                                     <optgroup key={group.category} label={group.category}>
@@ -219,19 +281,19 @@ ${formData.message || 'N/A'}`;
                         </div>
                     </>
                 ) : (
-                    <div className="success-content">
+                    <div className="success-content" role="status" aria-live="polite">
                         <div className="success-icon">
                             <i className="fa fa-check"></i>
                         </div>
-                        <h2>Submission Successful!</h2>
+                        <h1 id={titleId}>Submission Successful!</h1>
                         <p>We've received your request. Our team will contact you shortly to schedule your free demo class.</p>
-                        <button className="submit-btn w-100 mt-4" onClick={handleClose}>
+                        <button type="button" className="submit-btn w-100 mt-4" onClick={handleClose}>
                             Awesome!
                         </button>
                     </div>
                 )}
             </div>
-        </div>
+        </dialog>
     );
 };
 

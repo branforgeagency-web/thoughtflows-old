@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
+import { PopupContext } from "../context/PopupContext";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -35,6 +36,7 @@ const curriculumSkillsImg = mediaUrl("images/Blog/best-medical-coding-course-ind
 const careerOpportunitiesImg = mediaUrl("images/Blog/best-medical-coding-course-india/career-opportunities.jpg");
 
 export default function Blog12() {
+  const { setIsOpen } = useContext(PopupContext);
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
@@ -1337,12 +1339,13 @@ export default function Blog12() {
                   >
                     Explore CPC Training Program
                   </Link>
-                  <Link
-                    to="/contact"
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(true)}
                     className="inline-block bg-teal-600 hover:bg-teal-500 text-white font-bold px-6 py-3 rounded-lg transition-colors shadow-md text-sm md:text-base"
                   >
                     Book Free Demo Class
-                  </Link>
+                  </button>
                 </div>
               </div>
             </div>

@@ -13,7 +13,6 @@ import Meta from "../Meta";
 import Companies from "./Companies";
 import { PopupContext } from "../context/PopupContext";
 import { motion } from "framer-motion";
-import RegisterPopupForm from "../Forms/RegisterPopupForm";
 
 const POPUP_SEEN_KEY = "tf_register_popup_seen";
 
@@ -139,7 +138,6 @@ const Home = () => {
           <StudentReviews />
         </motion.div>
       </div>
-      <RegisterPopupForm />
     </>
   );
 };

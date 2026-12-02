@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useContext } from "react";
+import { PopupContext } from "../context/PopupContext";
 
 const PRODUCT_IMAGE =
   "https://images.pexels.com/photos/14438270/pexels-photo-14438270.jpeg?auto=compress&cs=tinysrgb&w=1800";
@@ -82,6 +83,7 @@ const VelouraSkincareHero: React.FC<VelouraSkincareHeroProps> = ({
 }) => {
   const rootRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<number | null>(null);
+  const { setIsOpen } = useContext(PopupContext);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (!rootRef.current) return;
@@ -940,7 +942,7 @@ const VelouraSkincareHero: React.FC<VelouraSkincareHeroProps> = ({
         onClick={(e) => {
           if (exploreText === "Free Demo" || exploreHref === "/contact") {
             e.preventDefault();
-            window.location.href = "/contact";
+            setIsOpen(true);
             return;
           }
           if (onExploreClick) {
