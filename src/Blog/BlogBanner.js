@@ -321,7 +321,7 @@ export default function BlogBanner() {
 
       <img
         src={backdropPhoto}
-        alt=""
+        alt="ThoughtFlows Academy Ameerpet colour-glass work pods and discussion lounge"
         aria-hidden="true"
         className="tf-blog-mint__bg-img"
         loading="eager"
