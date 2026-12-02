@@ -289,7 +289,7 @@ const ChristmasHeroDecor = () => {
         <div className="tf-xmas-tree__frost" />
         <div className="tf-xmas-tree__glow" />
         {/* Realistic snowbank behind the tree */}
-        <img src={snowBank} alt="" className="tf-xmas-tree__bank" draggable="false" decoding="async" />
+        <img src={snowBank} alt="Winter snow bank decoration" className="tf-xmas-tree__bank" draggable="false" decoding="async" />
         {/* glitter catching the light on the snow */}
         <div className="tf-xmas-tree__snowglints">
           {SNOW_GLINTS.map((g) => (
@@ -305,7 +305,7 @@ const ChristmasHeroDecor = () => {
         <div className="tf-xmas-tree__halo" />
         <div className="tf-xmas-tree__rays" />
 
-        <img src={christmasTree} alt="" className="tf-xmas-tree__img" draggable="false" loading="eager" decoding="async" />
+        <img src={christmasTree} alt="Festive decorated Christmas tree" className="tf-xmas-tree__img" draggable="false" loading="eager" decoding="async" />
 
         {/* Twinkling glints over the tree lights (tree colours untouched) */}
         <div className="tf-xmas-tree__glints">
@@ -342,7 +342,7 @@ const ChristmasHeroDecor = () => {
         </svg>
 
         {/* Soft drift in front of the trunk and gift boxes */}
-        <img src={snowDrift} alt="" className="tf-xmas-tree__drift" draggable="false" decoding="async" />
+        <img src={snowDrift} alt="Winter snow drift decoration" className="tf-xmas-tree__drift" draggable="false" decoding="async" />
       </div>
 
       {/* Falling snow (whole layer drifts with the wind) */}
