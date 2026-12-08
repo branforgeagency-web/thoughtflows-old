@@ -729,3 +729,212 @@ dialog.register-popup-dialog::backdrop {
     .xmas-offer-card { width: 76px; }
     .xmas-offer-foot { font-size: 0.34rem; padding: 1px 3px; }
 }
+
+/* =========================================================
+   NEW YEAR CELEBRATION ANIMATIONS (paired with Christmas)
+   ========================================================= */
+
+/* Subtle diagonal golden sheen across the banner */
+.ny-banner-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.ny-banner-sheen::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -45%;
+    width: 38%;
+    height: 140%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 236, 179, 0.22) 45%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 236, 179, 0.22) 55%,
+        transparent 100%
+    );
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+}
+
+/* Warm pulsing candle glow over the lantern */
+.ny-lantern-glow {
+    position: absolute;
+    right: 17%;
+    bottom: 6%;
+    width: 14%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 224, 130, 0.55) 0%,
+        rgba(255, 179, 64, 0.24) 45%,
+        transparent 72%
+    );
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.45;
+}
+
+/* Soft New Year firework bursts in upper banner edges */
+.ny-fireworks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.ny-burst {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.25);
+    background:
+        radial-gradient(circle, rgba(255, 245, 200, 0.85) 0 4%, transparent 6%),
+        radial-gradient(circle at 50% 10%, rgba(255, 215, 100, 0.9) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 82% 24%, rgba(255, 120, 120, 0.85) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 90% 54%, rgba(255, 228, 132, 0.9) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 76% 82%, rgba(255, 245, 200, 0.85) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 46% 90%, rgba(255, 200, 87, 0.9) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 18% 76%, rgba(255, 130, 130, 0.85) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 10% 44%, rgba(255, 228, 132, 0.9) 0 2.5px, transparent 3px),
+        radial-gradient(circle at 24% 18%, rgba(255, 245, 200, 0.85) 0 2.5px, transparent 3px);
+}
+
+.ny-burst--1 { top: 4%; left: 23%; }
+.ny-burst--2 { top: 6%; right: 24%; width: 68px; height: 68px; }
+.ny-burst--3 { top: 18%; left: 66%; width: 58px; height: 58px; }
+
+/* Golden twinkling New Year stars */
+.ny-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.ny-sparkles span {
+    position: absolute;
+    color: #ffe89e;
+    text-shadow: 0 0 8px rgba(255, 215, 100, 0.95);
+    line-height: 1;
+    user-select: none;
+    opacity: 0.75;
+}
+
+.ny-sparkles span:nth-child(1) { top: 14%; left: 10%; font-size: 13px; }
+.ny-sparkles span:nth-child(2) { top: 26%; left: 21%; font-size: 10px; }
+.ny-sparkles span:nth-child(3) { top: 12%; left: 48%; font-size: 11px; }
+.ny-sparkles span:nth-child(4) { top: 16%; right: 20%; font-size: 14px; }
+.ny-sparkles span:nth-child(5) { top: 34%; right: 8%; font-size: 11px; }
+.ny-sparkles span:nth-child(6) { bottom: 18%; left: 16%; font-size: 12px; }
+
+/* Golden New Year confetti flecks drifting across the popup */
+.ny-confetti {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 19;
+    border-radius: inherit;
+}
+
+.ny-confetti span {
+    position: absolute;
+    top: -12px;
+    width: 6px;
+    height: 10px;
+    border-radius: 2px;
+    opacity: 0;
+}
+
+.ny-confetti span:nth-child(1) { left: 9%;  background: #f5c84c; }
+.ny-confetti span:nth-child(2) { left: 20%; background: #e53935; width: 5px; height: 8px; }
+.ny-confetti span:nth-child(3) { left: 32%; background: #ffe082; }
+.ny-confetti span:nth-child(4) { left: 44%; background: #2e7d32; width: 5px; height: 8px; }
+.ny-confetti span:nth-child(5) { left: 55%; background: #f5c84c; }
+.ny-confetti span:nth-child(6) { left: 66%; background: #ff8a65; width: 5px; height: 9px; }
+.ny-confetti span:nth-child(7) { left: 77%; background: #ffe082; }
+.ny-confetti span:nth-child(8) { left: 90%; background: #d32f2f; width: 5px; height: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ny-banner-sheen::before {
+        animation: nyBannerSheen 7.5s ease-in-out infinite;
+    }
+    .ny-lantern-glow {
+        animation: nyLanternPulse 3.2s ease-in-out infinite;
+    }
+    .ny-burst--1 {
+        animation: nyFireworkBurst 5.2s ease-out infinite;
+    }
+    .ny-burst--2 {
+        animation: nyFireworkBurst 5.8s ease-out 1.8s infinite;
+    }
+    .ny-burst--3 {
+        animation: nyFireworkBurst 6.4s ease-out 3.4s infinite;
+    }
+    .ny-sparkles span:nth-child(1) { animation: nySparkleTwinkle 3.2s ease-in-out 0s infinite; }
+    .ny-sparkles span:nth-child(2) { animation: nySparkleTwinkle 2.8s ease-in-out 0.7s infinite; }
+    .ny-sparkles span:nth-child(3) { animation: nySparkleTwinkle 3.6s ease-in-out 1.4s infinite; }
+    .ny-sparkles span:nth-child(4) { animation: nySparkleTwinkle 3.0s ease-in-out 0.4s infinite; }
+    .ny-sparkles span:nth-child(5) { animation: nySparkleTwinkle 3.4s ease-in-out 1.9s infinite; }
+    .ny-sparkles span:nth-child(6) { animation: nySparkleTwinkle 2.9s ease-in-out 1.1s infinite; }
+
+    .ny-confetti span:nth-child(1) { animation: nyConfettiFall 10.5s linear 0.5s infinite; }
+    .ny-confetti span:nth-child(2) { animation: nyConfettiFall 12s linear 2.5s infinite; }
+    .ny-confetti span:nth-child(3) { animation: nyConfettiFall 9.5s linear 4s infinite; }
+    .ny-confetti span:nth-child(4) { animation: nyConfettiFall 13s linear 1.2s infinite; }
+    .ny-confetti span:nth-child(5) { animation: nyConfettiFall 11s linear 5.5s infinite; }
+    .ny-confetti span:nth-child(6) { animation: nyConfettiFall 10s linear 3s infinite; }
+    .ny-confetti span:nth-child(7) { animation: nyConfettiFall 12.5s linear 6.2s infinite; }
+    .ny-confetti span:nth-child(8) { animation: nyConfettiFall 11.5s linear 1.8s infinite; }
+
+    .xmas .xmas-greeting {
+        animation: nyGreetingGlow 3.6s ease-in-out infinite;
+    }
+}
+
+@keyframes nyBannerSheen {
+    0%, 65% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+    78%     { opacity: 1; }
+    92%     { transform: translateX(380%) skewX(-18deg); opacity: 0; }
+    100%    { transform: translateX(380%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes nyLanternPulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.35; }
+    50%      { transform: scale(1.14); opacity: 0.72; }
+}
+
+@keyframes nyFireworkBurst {
+    0%   { transform: scale(0.2) rotate(0deg); opacity: 0; }
+    18%  { opacity: 0.95; }
+    65%  { transform: scale(1.12) rotate(18deg); opacity: 0.75; }
+    85%, 100% { transform: scale(1.28) rotate(24deg); opacity: 0; }
+}
+
+@keyframes nySparkleTwinkle {
+    0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.35; }
+    50%      { transform: scale(1.22) rotate(20deg); opacity: 1; }
+}
+
+@keyframes nyConfettiFall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.85; }
+    50%  { transform: translate3d(-18px, 380px, 0) rotate(180deg); opacity: 0.8; }
+    90%  { opacity: 0.65; }
+    100% { transform: translate3d(14px, 780px, 0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes nyGreetingGlow {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50%      { transform: scale(1.03); opacity: 1; }
+}

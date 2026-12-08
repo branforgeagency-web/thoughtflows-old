@@ -189,6 +189,9 @@ ${formData.message || 'N/A'}`;
                 <div className="xmas-snow" aria-hidden="true">
                     <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span>
                 </div>
+                <div className="ny-confetti" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
                 <button className="popup-close-btn" onClick={handleClose} type="button" aria-label="Close modal">
                     <i className="fa fa-times"></i>
                 </button>
@@ -196,7 +199,17 @@ ${formData.message || 'N/A'}`;
                 {!isSuccess ? (
                     <>
                         <div className="popup-banner">
-                            <img src={RegisterBanner} alt="Merry Christmas from ThoughtFlows" className="img-fluid" />
+                            <img src={RegisterBanner} alt="Merry Christmas and Happy New Year from ThoughtFlows" className="img-fluid" />
+                            <div className="ny-banner-sheen" aria-hidden="true"></div>
+                            <div className="ny-lantern-glow" aria-hidden="true"></div>
+                            <div className="ny-fireworks" aria-hidden="true">
+                                <span className="ny-burst ny-burst--1"></span>
+                                <span className="ny-burst ny-burst--2"></span>
+                                <span className="ny-burst ny-burst--3"></span>
+                            </div>
+                            <div className="ny-sparkles" aria-hidden="true">
+                                <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                            </div>
                             <div className="xmas-offer-tag" role="note" aria-label="Christmas and New Year offer: spot discount of 2,000 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end.">
                                 <span className="xmas-offer-string" aria-hidden="true"></span>
                                 <div className="xmas-offer-card">
@@ -213,9 +226,9 @@ ${formData.message || 'N/A'}`;
 
                         <div className="popup-content-wrapper">
                             <div className="popup-header">
-                                <span className="xmas-greeting">🎄 Season's Greetings 🎄</span>
+                                <span className="xmas-greeting">🎄 Merry Christmas &amp; Happy New Year ✨</span>
                                 <h1 id={titleId}>Start Your Medical Coding Career Today</h1>
-                                <p className="popup-subtitle">Unwrap a new career this Christmas — book your free demo class, seats are limited.</p>
+                                <p className="popup-subtitle">Unwrap a new career this Christmas &amp; New Year — book your free demo class, seats are limited.</p>
                             </div>
 
                             <form className="popup-form" onSubmit={handleSubmit}>
