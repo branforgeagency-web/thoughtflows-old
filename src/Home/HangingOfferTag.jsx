@@ -293,14 +293,14 @@ const HangingOfferTag = () => {
         type="button"
         ref={cardRef}
         className="tfo-card"
-        aria-label="Christmas and New Year offer: spot discount of 2,000 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end. Open the enquiry form."
+        aria-label="Christmas and New Year offer: spot discount of 2,027 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end. Open the enquiry form."
         onKeyDown={onKey}
       >
         <span className="tf-xmas-offer__card">
           <span className="tf-xmas-offer__hole" />
           <span className="tf-xmas-offer__label">Christmas &amp;<br />New Year Offer</span>
           <span className="tf-xmas-offer__sub">Spot Discount</span>
-          <span className="tf-xmas-offer__amount">₹2,000</span>
+          <span className="tf-xmas-offer__amount">₹2,027</span>
           <span className="tf-xmas-offer__sub">on All Courses</span>
           <span className="tf-xmas-offer__refer">Refer a Friend &amp; Earn <b>₹750</b></span>
           <span className="tf-xmas-offer__foot">Join by Month End</span>

@@ -210,13 +210,13 @@ ${formData.message || 'N/A'}`;
                             <div className="ny-sparkles" aria-hidden="true">
                                 <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
                             </div>
-                            <div className="xmas-offer-tag" role="note" aria-label="Christmas and New Year offer: spot discount of 2,000 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end.">
+                            <div className="xmas-offer-tag" role="note" aria-label="Christmas and New Year offer: spot discount of 2,027 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end.">
                                 <span className="xmas-offer-string" aria-hidden="true"></span>
                                 <div className="xmas-offer-card">
                                     <span className="xmas-offer-hole" aria-hidden="true"></span>
                                     <span className="xmas-offer-label">Christmas &amp;<br />New Year</span>
                                     <span className="xmas-offer-sub">Spot Discount</span>
-                                    <span className="xmas-offer-amount">₹2,000</span>
+                                    <span className="xmas-offer-amount">₹2,027</span>
                                     <span className="xmas-offer-sub">on All Courses</span>
                                     <span className="xmas-offer-refer">Refer &amp; Earn <b>₹750</b></span>
                                     <span className="xmas-offer-foot">Join by Month End</span>
