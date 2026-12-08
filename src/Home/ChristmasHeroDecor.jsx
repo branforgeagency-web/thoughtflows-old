@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useContext, useEffect, useMemo, useRef } from 'react';
 import './ChristmasHeroDecor.css';
+import HangingOfferTag from './HangingOfferTag';
+import { PopupContext } from '../context/PopupContext';
 import christmasTree from '../images/christmas-tree-red.webp';
 import snowBank from '../images/snow-bank.webp';
 import snowDrift from '../images/snow-drift.webp';
@@ -95,7 +97,7 @@ const SNOW_DRIPS = [[0.1, 0.28], [0.37, 0.24], [0.68, 0.3], [0.9, 0.22]];
 
 const pts = (arr) => arr.map((p) => p.map((n) => Math.round(n * 10) / 10).join(',')).join(' ');
 
-const GiftBox = ({ id, x, y, w, h, d, lid, paper, ribbon, delay }) => {
+const GiftBox = ({ id, x, y, w, h, d, lid, paper, ribbon, delay, onOpen }) => {
   const o = 3;                      // lid overhang
   const dx = d;                     // depth offset (to the right / up)
   const dy = -d * 0.55;
@@ -115,6 +117,8 @@ const GiftBox = ({ id, x, y, w, h, d, lid, paper, ribbon, delay }) => {
   const k = rw;
 
   return (
+    <g className="tf-xmas-gift-hit" onClick={onOpen}>
+    <title>Open the gift to register</title>
     <g className="tf-xmas-gift" style={{ animationDelay: `${delay}s` }}>
       <defs>
         <linearGradient id={g('front')} x1="0" y1="0" x2="1" y2="1">
@@ -200,6 +204,7 @@ const GiftBox = ({ id, x, y, w, h, d, lid, paper, ribbon, delay }) => {
         <ellipse cx="0" cy="0" rx={k * 0.42} ry={k * 0.36} fill={`url(#${g('loop')})`} stroke={ribbon[2]} strokeOpacity="0.4" strokeWidth="0.8" />
       </g>
     </g>
+    </g>
   );
 };
 
@@ -233,6 +238,9 @@ const SNOW_GLINTS = [
 /* ---------- Main decoration layer ---------- */
 const ChristmasHeroDecor = () => {
   const rootRef = useRef(null);
+  const popup = useContext(PopupContext);
+  // clicking a gift box opens the register / enquiry popup
+  const openRegister = () => { if (popup && popup.setIsOpen) popup.setIsOpen(true); };
   const flakes = useMemo(() => buildFlakes(140), []);
   const sparkles = useMemo(() => buildSparkles(22), []);
   const glints = useMemo(() => buildGlints(16), []);
@@ -252,6 +260,9 @@ const ChristmasHeroDecor = () => {
   if (!SHOW_CHRISTMAS_DECOR) return null;
 
   return (
+    <>
+    {/* Draggable ₹2K offer tag (outside the aria-hidden layer so it stays a usable button) */}
+    <HangingOfferTag />
     <div ref={rootRef} className="tf-xmas" aria-hidden="true">
       {/* Winter atmosphere */}
       <div className="tf-xmas-frost" />
@@ -338,7 +349,7 @@ const ChristmasHeroDecor = () => {
             </filter>
           </defs>
           <ellipse cx="128" cy="143" rx="118" ry="7" fill="rgba(0,0,0,0.45)" filter="url(#tfx-gift-shadow)" />
-          {GIFTS.map((g) => <GiftBox key={g.id} {...g} />)}
+          {GIFTS.map((g) => <GiftBox key={g.id} {...g} onOpen={openRegister} />)}
         </svg>
 
         {/* Soft drift in front of the trunk and gift boxes */}
@@ -376,6 +387,7 @@ const ChristmasHeroDecor = () => {
         ))}
       </div>
     </div>
+    </>
   );
 };
 

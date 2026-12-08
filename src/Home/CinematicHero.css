@@ -124,3 +124,8 @@
   text-transform: uppercase;
   text-align: right;
 }
+
+/* Let clicks pass through the empty part of the footer row (so the Christmas
+   gift boxes underneath stay clickable); its own content stays interactive. */
+.hero-footer-row { pointer-events: none; }
+.hero-footer-row > * { pointer-events: auto; }

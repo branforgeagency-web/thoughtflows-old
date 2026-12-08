@@ -6,7 +6,8 @@ import './RegisterPopup.css';
 import { coursesList } from '../coursesList';
 import { isValidPhone, normalizePhone, PHONE_ERROR } from '../utils/phone';
 import { mediaUrl } from '../config/media';
-const RegisterBanner = mediaUrl('images/ai-medical-coding-banner.png');
+// Christmas banner (old: mediaUrl('images/ai-medical-coding-banner.png'))
+const RegisterBanner = mediaUrl('/images/christmas-popup-banner.jpg');
 
 
 const RegisterPopupForm = () => {
@@ -184,7 +185,10 @@ ${formData.message || 'N/A'}`;
             aria-labelledby={titleId}
             onClose={handleDialogClose}
         >
-            <div className="register-popup-container">
+            <div className="register-popup-container xmas">
+                <div className="xmas-snow" aria-hidden="true">
+                    <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span>
+                </div>
                 <button className="popup-close-btn" onClick={handleClose} type="button" aria-label="Close modal">
                     <i className="fa fa-times"></i>
                 </button>
@@ -192,13 +196,26 @@ ${formData.message || 'N/A'}`;
                 {!isSuccess ? (
                     <>
                         <div className="popup-banner">
-                            <img src={RegisterBanner} alt="Register Banner" className="img-fluid" />
+                            <img src={RegisterBanner} alt="Merry Christmas from ThoughtFlows" className="img-fluid" />
+                            <div className="xmas-offer-tag" role="note" aria-label="Christmas and New Year offer: spot discount of 2,000 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end.">
+                                <span className="xmas-offer-string" aria-hidden="true"></span>
+                                <div className="xmas-offer-card">
+                                    <span className="xmas-offer-hole" aria-hidden="true"></span>
+                                    <span className="xmas-offer-label">Christmas &amp;<br />New Year</span>
+                                    <span className="xmas-offer-sub">Spot Discount</span>
+                                    <span className="xmas-offer-amount">₹2,000</span>
+                                    <span className="xmas-offer-sub">on All Courses</span>
+                                    <span className="xmas-offer-refer">Refer &amp; Earn <b>₹750</b></span>
+                                    <span className="xmas-offer-foot">Join by Month End</span>
+                                </div>
+                            </div>
                         </div>
 
                         <div className="popup-content-wrapper">
                             <div className="popup-header">
+                                <span className="xmas-greeting">🎄 Season's Greetings 🎄</span>
                                 <h1 id={titleId}>Start Your Medical Coding Career Today</h1>
-                                <p className="popup-subtitle">Book your free demo class — seats are limited.</p>
+                                <p className="popup-subtitle">Unwrap a new career this Christmas — book your free demo class, seats are limited.</p>
                             </div>
 
                             <form className="popup-form" onSubmit={handleSubmit}>
@@ -269,13 +286,13 @@ ${formData.message || 'N/A'}`;
 
                                 {errorMsg && <p role="alert" style={{ color: '#d93025', fontSize: 14, margin: '8px 0 0' }}>{errorMsg}</p>}
                                 <button type="submit" className="submit-btn" disabled={isSubmitting}>
-                                    {isSubmitting ? 'Submitting...' : 'Book a Free Demo Class!'}
+                                    {isSubmitting ? 'Submitting...' : '🎁 Book a Free Demo Class!'}
                                 </button>
 
                                 <div className="form-features">
-                                    <span>● Free Demo Class</span>
-                                    <span>● Placement Support</span>
-                                    <span>● Limited Seats</span>
+                                    <span>❄ Free Demo Class</span>
+                                    <span>❄ Placement Support</span>
+                                    <span>❄ Limited Seats</span>
                                 </div>
                             </form>
                         </div>
