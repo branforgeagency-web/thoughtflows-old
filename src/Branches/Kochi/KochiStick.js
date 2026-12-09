@@ -1,6 +1,7 @@
 import React from "react";
+import { MapPin } from "lucide-react";
 import { mediaUrl } from "../../config/media";
-import { LuxSection, LuxSplit, LuxHead } from "../common/LuxSections";
+import { LuxSection, LuxSplit } from "../common/LuxSections";
 
 function KochiStick() {
   return (
@@ -8,32 +9,30 @@ function KochiStick() {
       <LuxSplit
         image={mediaUrl("images/Interiors/kochi/kochi-photo-03.jpg")}
         imageAlt="ThoughtFlows Kochi campus lobby and learning spaces"
-        eyebrow="Certification & Careers"
-        title="CPC Certification Guidance &"
-        accent="Placement Support"
+        eyebrow="Learning Modes"
+        title="Classroom or Online"
+        accent="Medical Coding Training?"
       >
+        <p>
+          Everyone learns in their own way, and has different time commitments. Because of this, we offer both in-class and online courses for you to choose from.
+        </p>
         <div className="lux-stack">
           <div className="lux-stack-item">
-            <h3>CPC Certification Guidance</h3>
+            <h3>Medical Coding Classes in Kochi</h3>
             <p>
-              Professional certification is an important milestone for many aspiring Medical Coders. Our CPC certification guidance is designed to help students prepare effectively through structured learning, coding practice sessions, mock assessments, exam preparation support, and mentor guidance. Certification preparation helps learners strengthen their coding knowledge and improve their confidence as they pursue career opportunities in the Medical Coding field.
+              The Kochi branch at Edappally offers classroom training, where you learn directly from an instructor and work through coding exercises together. You can get help from the trainer and learn alongside other students. If you prefer this kind of structured setting, our classroom medical coding course in Kochi is the ideal choice.
+            </p>
+            <p style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 12 }}>
+              <MapPin size={18} color="#097d8a" style={{ flexShrink: 0, marginTop: 3 }} />
+              <span>
+                <strong style={{ color: "#0b2239" }}>Location:</strong> 4 th floor, Vee Vee Tower, road, near Bhima Jewels, NH Bye Pass, Edappally, Kochi, Ernakulam, Keralam 682024
+              </span>
             </p>
           </div>
           <div className="lux-stack-item">
-            <h3>Placement Support to Help You Start Your Career</h3>
+            <h3>Online Medical Coding Training</h3>
             <p>
-              For many students, enrolling in a Medical Coding course is ultimately about building a successful career. Along with training, ThoughtFlows provides placement support designed to help students prepare for employment opportunities within the healthcare industry. Our support includes:
-            </p>
-            <ul style={{ margin: "12px 0 12px 20px", lineHeight: 1.8, color: "#5b6b7b", fontSize: 15.5 }}>
-              <li>Resume Preparation Guidance</li>
-              <li>Interview Readiness Sessions</li>
-              <li>Industry Awareness Training</li>
-              <li>Communication Skill Development</li>
-              <li>Career Guidance Support</li>
-              <li>Recruitment Opportunity Updates</li>
-            </ul>
-            <p>
-              Our goal is to help students become professionally prepared and confident when pursuing career opportunities.
+              Can't attend classes in person? Join our live online medical coding classes from anywhere with an internet connection. Trainers teach every session live, so you can ask questions, join discussions and practise alongside other students. New batches start regularly, so you can enrol in the next one that suits you.
             </p>
           </div>
         </div>

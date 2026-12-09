@@ -9,8 +9,9 @@ const KochiBanner = () => (
   <BranchLuxBanner
     location="Kerala – Kochi Branch"
     titleLead="Medical Coding Course"
-    accent="Kochi"
-    subTitle="with Placement Support"
+    accent="Kochi, Kerala"
+    subTitle="with Global Placement Support"
+    tagline="Learn. Practice. Get Certified."
     heroImage={heroImg}
     heroAlt="ThoughtFlows Medical Coding Academy Kochi branch interior"
     badgeTitle="Kochi Branch"

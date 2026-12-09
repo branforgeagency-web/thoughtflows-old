@@ -4,17 +4,17 @@ import { LuxBatchBand } from "../common/LuxSections";
 function KochiFlex() {
   return (
     <LuxBatchBand
-      eyebrow="Why ThoughtFlows"
-      title="Why ThoughtFlows is a Top Medical Coding Institute in"
-      accent="Kerala"
+      eyebrow="Batch Timings"
+      title="Batch Timings That"
+      accent="Fit Your Life"
       paragraphs={[
-        "Students searching for the best Medical Coding institute in Kerala often compare factors such as training quality, certification guidance, practical learning opportunities, trainer expertise, and career support before making their decision.",
-        "At ThoughtFlows, we focus on helping students build strong Medical Coding knowledge through structured learning, practical exposure, CPC certification guidance, and placement-focused support. Our goal is not just to provide training, but to help learners develop the skills and confidence needed for long-term career growth in the healthcare industry.",
+        "Life is busy, so our medical coding training in Kochi offers flexible batch timings at our Edappally branch, for students and working professionals across Ernakulam and Kerala.",
+        "Affordable Fees & EMI Options: Quality training at an affordable fee, with easy EMI options available. Contact us for the current fee structure.",
       ]}
       chips={[
-        "Structured learning & practical exposure",
-        "CPC certification guidance",
-        "Placement-focused support",
+        "Morning Batches — For full-time learners looking for dedicated daytime training",
+        "Evening Batches — For working professionals who want to learn after office hours",
+        "Weekend Batches — For anyone with busy weekday commitments",
       ]}
     />
   );

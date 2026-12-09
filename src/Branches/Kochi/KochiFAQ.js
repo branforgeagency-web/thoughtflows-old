@@ -53,36 +53,36 @@ const KochiFAQ = () => {
 
   const faqs = [
     {
-      question: "How much are Medical Coding course fees in Kerala?",
-      answer: "Medical Coding course fees in Kerala generally range between ₹23,000 and ₹45,000, depending on factors such as course duration, training format, certification guidance, and additional support services. Students should evaluate the overall quality of training, practical learning opportunities, and career support before making a decision."
+      question: "What will I learn in the medical coding training at ThoughtFlows Kochi?",
+      answer: "You'll start with medical terminology, anatomy and coding guidelines, then move on to coding with ICD-10-CM, CPT and HCPCS. You'll also get specialty coding training and hands-on practice with coding software on real-world medical charts, along with live chart coding and mock exams. By the end of the course, you'll be ready to take the CPC exam and start your career."
     },
     {
-      question: "Is Medical Coding suitable for freshers?",
-      answer: "Yes. Many students begin their Medical Coding journey as freshers. Training programs are designed to help learners understand concepts from the fundamentals before progressing to advanced topics."
+      question: "Can non-science graduates join the course in Kochi?",
+      answer: "Yes. Graduates from any stream can join, including arts, commerce, engineering and science. We teach anatomy and medical terminology from scratch, so you don't need any healthcare background."
     },
     {
-      question: "Can working professionals switch to Medical Coding?",
-      answer: "Yes. Many professionals choose Medical Coding as a healthcare-focused career transition option. Proper training and skill development can help individuals build the knowledge required for the field."
+      question: "Is medical coding a good career option in Kerala?",
+      answer: "Yes. It's a stable, non-clinical healthcare career with growing opportunities in Kochi, across Kerala, India and abroad. With experience, coders can advance to roles such as coding auditor, quality analyst, CDI specialist and RCM team lead."
     },
     {
-      question: "I have a career gap. Can I still learn Medical Coding?",
-      answer: "Yes. Many learners join Medical Coding training after a career break. Learning commitment, practical knowledge, communication skills, and interview preparation play an important role in career development."
+      question: "Is CPC certification required to get a medical coding job?",
+      answer: "CPC certification isn't mandatory for every job, but AAPC's CPC credential is recognised worldwide and greatly improves your chances of getting hired and earning a higher salary. Every student in our medical coding course in Kochi gets complete CPC exam preparation, with regular mock exams."
     },
     {
-      question: "Can non-life science graduates learn Medical Coding?",
-      answer: "Yes, absolutely. Non-life science graduates can also learn Medical Coding. Basic medical concepts, anatomy, physiology, and coding guidelines are taught during the training, making it possible for candidates from any educational background to build a successful career in Medical Coding. With proper training and CPC certification, they can access excellent job opportunities in India as well as abroad."
+      question: "What batch timings are available for the medical coding course in Kochi?",
+      answer: "We offer morning, evening and weekend batches at our Edappally branch, so both freshers and working professionals can learn at a time that fits their schedule."
     },
     {
-      question: "What should I look for when choosing a Medical Coding institute in Kerala?",
-      answer: "Students should evaluate curriculum quality, practical learning opportunities, certification guidance, trainer expertise, student support, placement assistance, and overall career development opportunities before making a decision."
+      question: "Does ThoughtFlows provide placement support in Kochi?",
+      answer: "Yes. Students of our medical coding course in Kochi get full placement support, including resume building, interview preparation and dedicated HR guidance. With 30,000+ students already placed, we connect learners with healthcare and RCM companies in Kochi, across Kerala, the rest of India and abroad."
     },
     {
-      question: "How do I choose the best Medical Coding training institute in Kochi?",
-      answer: "Look for an institute that provides structured training, practical learning, certification guidance, placement support, experienced trainers, and a strong focus on student career development."
+      question: "Are online classes available for students outside Kochi?",
+      answer: "Yes. Students from anywhere in Kerala, India or abroad can join our live online medical coding classes. Online learners get the same trainer interaction, live chart practice, CPC exam preparation and placement support as classroom students at our Edappally branch."
     },
     {
-      question: "Is Medical Coding available through online training in Kerala?",
-      answer: "Yes, Medical Coding training is available through online mode in Kerala. We provide live interactive sessions, allowing students to learn from anywhere with the guidance of experienced trainers. Online classes offer the same quality of training, doubt-clearing support, and placement assistance, making it convenient for both students and working professionals."
+      question: "Where is the ThoughtFlows Kochi branch located?",
+      answer: "Our Kochi branch is at 4 th floor, Vee Vee Tower, road, near Bhima Jewels, NH Bye Pass, Edappally, Kochi, Ernakulam, Keralam 682024. Call or WhatsApp +91 90480 23242 or email info@thoughtflows.in to book a free career guidance session or visit the branch."
     }
   ];
 

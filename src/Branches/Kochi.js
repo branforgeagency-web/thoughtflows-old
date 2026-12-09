@@ -14,6 +14,7 @@ import BranchVisitUs from './common/BranchVisitUs';
 import { LuxScope } from './common/LuxSections';
 import KochiTestimonial from './Kochi/KochiTestimonial';
 import KochiFAQ from './Kochi/KochiFAQ';
+import './Kochi/KochiTheme.css';
 
 function Kochi() {
   useEffect(() => {
@@ -21,9 +22,10 @@ function Kochi() {
   }, [])
   return (
     <>
-      <Meta title="Medical Coding Course in Kochi | ThoughtFlows Academy" description="ThoughtFlows Medical Coding Academy in Kochi — expert-led medical coding course in Kochi with practical training and placement assistance." canonical="https://www.thoughtflows.in/Medical-Coding-Academy-Kochi" />
+      <Meta title="Medical Coding Course in Kochi | ThoughtFlows Academy" description="Medical coding course in Kochi, Kerala with global placement support. Learn ICD-10-CM, CPT and HCPCS, prepare for CPC certification and train at our Edappally branch or online." canonical="https://www.thoughtflows.in/Medical-Coding-Academy-Kochi" />
 
       <KochiBanner />
+      <div className="kochi-theme">
       <LuxScope>
         <KochiAbout />
         <KochiChoice />
@@ -37,6 +39,7 @@ function Kochi() {
         <KochiFAQ />
         <KochiTestimonial />
       </LuxScope>
+      </div>
     </>
   );
 }
