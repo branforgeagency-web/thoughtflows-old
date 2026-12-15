@@ -22,6 +22,8 @@ const SaravanampattiBanner = () => {
         subTitle="CPC & CCS Training, Coimbatore"
         badgeTitle="Saravanampatti Branch"
         badgeText="ThoughtFlows · Coimbatore"
+        phone="088075 10359"
+        phoneHref="tel:+918807510359"
         image={heroImg}
         imageAlt="ThoughtFlows Saravanampatti branch reception lobby"
       />

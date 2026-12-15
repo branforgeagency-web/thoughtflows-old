@@ -41,7 +41,7 @@ const SaravanampattiBranchInfo = () => {
                 <div className="saravanampatti-icon"><Phone size={24} /></div>
                 <div>
                   <h3>Contact &amp; Admissions</h3>
-                  <p>Phone: 093845 76852</p>
+                  <p>Phone: 088075 10359</p>
                   <p>Email: thoughtflowsinfo@gmail.com</p>
                 </div>
               </div>

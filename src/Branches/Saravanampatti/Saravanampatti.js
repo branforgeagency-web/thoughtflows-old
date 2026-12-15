@@ -25,7 +25,7 @@ const schema = {
   url: PAGE_URL,
   description:
     'Medical coding training academy in Saravanampatti, Coimbatore offering CPC certification preparation, online and offline classes, and placement assistance.',
-  telephone: '+91-9384576852',
+  telephone: '+91-8807510359',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'No-171/2A, 1st Promenade, Tower, Sathy Rd, Saravanampatti',

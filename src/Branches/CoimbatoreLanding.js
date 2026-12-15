@@ -60,7 +60,7 @@ const CoimbatoreLanding = () => {
       profileText: "This branch mostly fills with two groups. Students from the arts and science colleges clustered along this belt — Hindusthan, SNS, Dr. NGP, KPR, Sri Krishna. And people already working in the IT and BPO offices nearby who want a healthcare-side career with fixed shifts. Evening and weekend batches run strongest here for that reason.",
       liveAround: "Saravanampatti, Kalapatti, Vilankurichi, Thudiyalur, Chinnavedampatti, Ganapathy, Keeranatham, Annur or Karamadai side.",
       address: "No-171/2A, 1st Promenade, Tower, Sathy Rd, Saravanampatti, Coimbatore, Tamil Nadu 641035",
-      phone: "093845 76852",
+      phone: "088075 10359",
       path: "/medical-coding-institute-saravanampatti-coimbatore",
       mapUrl: "https://maps.google.com/?q=ThoughtFlows+Saravanampatti+Coimbatore",
       img: saravanampattiImg
@@ -282,7 +282,7 @@ const CoimbatoreLanding = () => {
           Free demo sessions run at all three Coimbatore branches — Saravanampatti, Hopes and Gandhipuram. Pick a branch, pick a day, and see the training for yourself.
         </p>
         <div className="cbe-cta-numbers">
-          Saravanampatti 093845 76852 · Hopes 093845 76852 · Gandhipuram 093845 76852 · WhatsApp 093845 76852
+          Saravanampatti 088075 10359 · Hopes 093845 76852 · Gandhipuram 093845 76852 · WhatsApp 093845 76852
         </div>
       </div>
       <div className="cbe-cta-actions">
