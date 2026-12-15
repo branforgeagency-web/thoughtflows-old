@@ -1,0 +1,58 @@
+/* =====================================================================
+   CIRCC landing page — extends the RCM "rcx" design system (RCM.css)
+   Only the extra pieces the CIRCC content needs live here.
+   ===================================================================== */
+
+/* Enquire CTA strip */
+.ccx-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin-top: 48px; padding: 24px 28px; border-radius: 22px;
+  background: linear-gradient(120deg, #062447 0%, var(--teal) 100%);
+  color: #fff; box-shadow: 0 26px 50px -30px rgba(9,125,138,.7);
+}
+.ccx-cta p { color: rgba(255,255,255,.9); font-size: 16px; }
+.ccx .ccx-cta .ccx-cta-title { color: #fff; font-size: 22px; margin-bottom: 4px; }
+.ccx-cta .rcx-btn { flex-shrink: 0; }
+
+/* Receipt header row (two-column table heading) */
+.ccx-receipt-head { font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--teal); border-bottom: 1px dashed #cbd5e1 !important; }
+.ccx-overview { margin-bottom: 0; }
+
+/* Two clipboards side by side */
+.ccx-two-boards { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 40px; }
+.ccx-after-list { margin-top: 16px; font-weight: 600; color: var(--ink); }
+
+/* Certification comparison table */
+.ccx-table-wrap { overflow-x: auto; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 30px 50px -34px rgba(15,23,42,.35); }
+.ccx-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.ccx-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--teal); background: var(--ice); padding: 16px 22px; }
+.ccx-table td { padding: 18px 22px; border-top: 1px solid #e3f1f3; font-size: 15.5px; color: var(--ink); vertical-align: top; }
+.ccx-table tr.is-highlight td { background: #fffaf0; }
+.ccx-cert-pill { display: inline-block; font-weight: 800; color: #fff; background: var(--teal); border-radius: 10px; padding: 4px 12px; font-size: 14px; }
+.ccx-table tr.is-highlight .ccx-cert-pill { background: var(--amber); color: #1f1300; }
+
+.ccx-right { margin: 48px 0 28px; }
+.ccx-right-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 14px; }
+.ccx-right-grid .rcx-reason { background: #fff; border: 1px solid #f1e4c6; border-radius: 20px; padding: 20px; }
+.ccx-right-grid .rcx-reason p { font-size: 14.5px; }
+
+/* Who needs / preparation */
+.ccx-list-intro { margin-top: 12px; font-weight: 600; color: var(--ink); }
+.ccx-prep { margin-top: 56px; }
+.ccx-note { margin-top: 16px !important; margin-bottom: 0 !important; padding: 14px 16px; border-radius: 14px; background: #fffaf0; border: 1.5px dashed var(--amber); color: var(--ink); font-size: 15px; }
+
+/* Folders: 3 items */
+.ccx-folders-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Careers */
+.ccx-para { margin-top: 12px !important; }
+.ccx .ccx-sub { margin-top: 26px; margin-bottom: 6px; font-size: 21px; }
+
+@media (max-width: 960px) {
+  .ccx-two-boards { grid-template-columns: 1fr; }
+  .ccx-right-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ccx-cta { flex-direction: column; align-items: flex-start; }
+  .ccx-folders-3 { grid-template-columns: 1fr; }
+}

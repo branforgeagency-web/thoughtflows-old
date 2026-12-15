@@ -27,7 +27,8 @@ export const coursesList = [
             "IP DRG",
             "HCC (Hierarchical Condition Category)",
             "IVR (Interventional Radiology)",
-            "CDI (Clinical Documentation Improvement)"
+            "CDI (Clinical Documentation Improvement)",
+            "RCM (Revenue Cycle Management)"
         ]
     },
     {

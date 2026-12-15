@@ -179,7 +179,8 @@ const Header = () => {
       '/cpc', '/cic', '/coc', '/cpma', '/crc', '/cpb', '/cedc', '/cemc',
       '/cdeo', '/cdei', '/cppm', '/surgery', '/ed', '/em', '/radiology',
       '/anesesthesia', '/ip-drg', '/hcc', '/ivr', '/ccs', '/ccs-p', '/rhia',
-      '/rhit', '/ccc', '/him', '/cdi'
+      '/rhit', '/ccc', '/him', '/cdi', '/revenue-cycle-management-course',
+      '/revenue-cycle-management-course/', '/circc', '/chcb'
     ];
     return coursePaths.includes(location.pathname.toLowerCase());
   };
@@ -240,6 +241,9 @@ const Header = () => {
           { label: "HCC", path: "/hcc" },
           { label: "IVR", path: "/ivr" },
           { label: "CDI", path: "/cdi" },
+          { label: "RCM", path: "/revenue-cycle-management-course" },
+          { label: "CIRCC", path: "/circc" },
+          { label: "CHC-B", path: "/chcb" },
         ],
       },
       {

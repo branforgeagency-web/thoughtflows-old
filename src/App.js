@@ -64,6 +64,9 @@ import CPPM from './Courses/CPPM';
 import HCC from './Courses/HCC';
 import IVR from './Courses/IVR';
 import CDI from './Courses/CDI';
+import RCM from './Courses/RCM';
+import CIRCC from './Courses/CIRCC';
+import CHCB from './Courses/CHCB';
 import Hyderabad2 from './Branches/Hyderabad2';
 import Salem from "./Branches/Salem";
 import Kolhapur from './Branches/Kolhapur';
@@ -219,6 +222,10 @@ function AppContent() {
         <Route path='/hcc' element={<HCC />} />
         <Route path='/ivr' element={<IVR />} />
         <Route path='/cdi' element={<CDI />} />
+        <Route path='/revenue-cycle-management-course' element={<RCM />} />
+        <Route path='/revenue-cycle-management-course/' element={<RCM />} />
+        <Route path='/circc' element={<CIRCC />} />
+        <Route path='/chcb' element={<CHCB />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/placements" element={<Placements />} />
         <Route path="/placements/:year" element={<YearlyPlacementList />} />

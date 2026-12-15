@@ -822,6 +822,30 @@
     "condition": null
   },
   {
+    "source": "/circc",
+    "target": "/circc/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/circc/",
+    "target": "/circc/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/chcb",
+    "target": "/chcb/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/chcb/",
+    "target": "/chcb/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
     "source": "/Professional-Medical-Coding-Dilsukhnagar",
     "target": "/Professional-Medical-Coding-Dilsukhnagar/index.html",
     "status": "200",

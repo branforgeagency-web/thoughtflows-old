@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+
+.rcm-page {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif !important;
+  color: #334155;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.rcm-page p,
+.rcm-page span,
+.rcm-page a,
+.rcm-page button,
+.rcm-page li,
+.rcm-page td,
+.rcm-page th,
+.rcm-page div,
+.rcm-page strong,
+.rcm-page b {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif !important;
+}
+
+.rcm-page h1,
+.rcm-page h2,
+.rcm-page h3,
+.rcm-page h4,
+.rcm-page .rcm-h1,
+.rcm-page .rcm-h2,
+.rcm-page .rcm-h3 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+.rcm-page .font-semibold {
+  font-weight: 600 !important;
+}
+
+.rcm-page .font-bold,
+.rcm-page b,
+.rcm-page strong {
+  font-weight: 600 !important;
+}
+
+.rcm-page .rcm-h1 {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.rcm-page .rcm-h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+}
+
+.rcm-page .rcm-h3 {
+  font-weight: 600 !important;
+  line-height: 1.3;
+}
+
+/* Top ice-teal backdrop for hero + intro (matching branch pages) */
+.rcm-top-backdrop {
+  background: linear-gradient(180deg, #eaf8fa 0%, #f6fafb 65%, #ffffff 100%);
+  padding-top: 96px;
+}
+
+/* Rounded Hero Banner */
+.rcm-banner-wrap {
+  width: calc(100% - 24px);
+  max-width: 1320px;
+  margin: 0 auto;
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+  min-height: 440px;
+  background-color: #062447;
+  box-shadow: 0 28px 60px -20px rgba(6, 36, 71, 0.35);
+}
+
+.rcm-banner-overlay {
+  background: linear-gradient(
+    90deg,
+    #062447 0%,
+    rgba(9, 125, 138, 0.92) 48%,
+    rgba(19, 168, 184, 0.58) 75%,
+    rgba(19, 168, 184, 0.25) 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .rcm-banner-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 36, 71, 0.95) 0%,
+      rgba(9, 125, 138, 0.9) 65%,
+      rgba(9, 125, 138, 0.8) 100%
+    );
+  }
+}
+
+.rcm-specs-divider {
+  border-left: 1px solid #7ee3ec;
+}
+
+/* Section overlapping rounded tops */
+.rcm-section-radius {
+  border-radius: 50px 50px 0 0;
+  margin-top: -50px;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .rcm-section-radius {
+    border-radius: 32px 32px 0 0;
+    margin-top: -32px;
+  }
+}
+
+/* Rotating circular badge */
+@keyframes rcmRotateCircle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.rcm-rotating-badge {
+  animation: rcmRotateCircle 20s linear infinite;
+}
+
+/* Embedded photo radii */
+.rcm-photo-37 {
+  border-radius: 37px;
+  overflow: hidden;
+}
+
+.rcm-photo-60 {
+  border-radius: 60px;
+  overflow: hidden;
+}
+
+/* Module summary card */
+.rcm-module-grid-card {
+  background: #ffffff;
+  border-radius: 27px;
+  padding: 22px 24px;
+  min-height: 155px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  cursor: pointer;
+  text-align: left;
+  border: 0;
+  width: 100%;
+}
+
+.rcm-module-grid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.rcm-dot-teal {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #13a8b8;
+  display: inline-block;
+}
+
+.rcm-dot-amber {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #f59e0b;
+  display: inline-block;
+}
+
+/* Flush Accordion */
+.rcm-accordion-row {
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.rcm-accordion-row:first-child {
+  border-top: 1px solid #cbd5e1;
+}
+
+/* Transition notch */
+.rcm-notch-wrap {
+  position: relative;
+  z-index: 20;
+  margin-bottom: -44px;
+}
+
+.rcm-notch-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 9999px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(9, 125, 138, 0.16);
+}
+
+/* Related offer card */
+.rcm-offer-card {
+  background-color: #097D8A;
+  border-radius: 29px;
+  padding: 28px 26px 26px;
+  position: relative;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.rcm-offer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(9, 125, 138, 0.28);
+}
+
+.rcm-offer-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+  background: #ffffff;
+  border-bottom-left-radius: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rcm-offer-arrow-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #097D8A;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease;
+}
+
+.rcm-offer-card:hover .rcm-offer-arrow-circle {
+  transform: rotate(45deg);
+}
+
+/* Comparison table */
+.rcm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rcm-table th {
+  background-color: #062447;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 15px 18px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.rcm-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.rcm-table tr:nth-child(even) td {
+  background-color: #f6fafb;
+}
