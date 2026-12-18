@@ -28,6 +28,7 @@ import Blog11 from "./Blog/Blog11";
 import Blog12 from "./Blog/Blog12";
 import Blog13 from "./Blog/Blog13";
 import Blog14 from "./Blog/Blog14";
+import Blog15 from "./Blog/Blog15";
 import CIC from './Courses/CIC';
 import COC from './Courses/COC';
 import CPMA from './Courses/CPMA';
@@ -65,6 +66,7 @@ import HCC from './Courses/HCC';
 import IVR from './Courses/IVR';
 import CDI from './Courses/CDI';
 import RCM from './Courses/RCM';
+import RCMSaudiArabia from './Courses/RCMSaudiArabia';
 import CIRCC from './Courses/CIRCC';
 import CHCB from './Courses/CHCB';
 import Hyderabad2 from './Branches/Hyderabad2';
@@ -138,6 +140,8 @@ function AppContent() {
         <Route path="/blog/medical-coding-course-in-tamilnadu" element={<Blog13 />} />
         <Route path="/blog/aapc-ceus" element={<Blog14 />} />
         <Route path="/blog/aapc-ceus/" element={<Blog14 />} />
+        <Route path="/medical-coding-franchise-india" element={<Blog15 />} />
+        <Route path="/medical-coding-franchise-india/" element={<Blog15 />} />
         <Route path="/aapc-ceus" element={<Blog14 />} />
         <Route path="/aapc-ceus/" element={<Blog14 />} />
         <Route path="/contact" element={<Contact />} />
@@ -224,6 +228,8 @@ function AppContent() {
         <Route path='/cdi' element={<CDI />} />
         <Route path='/revenue-cycle-management-course' element={<RCM />} />
         <Route path='/revenue-cycle-management-course/' element={<RCM />} />
+        <Route path='/rcm-training-in-saudi-arabia' element={<RCMSaudiArabia />} />
+        <Route path='/rcm-training-in-saudi-arabia/' element={<RCMSaudiArabia />} />
         <Route path='/circc' element={<CIRCC />} />
         <Route path='/chcb' element={<CHCB />} />
         <Route path="/gallery" element={<Gallery />} />

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFacebookF, faTwitter, faInstagram, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
 import { Link } from 'react-router-dom';
 import { mediaUrl } from '../config/media';
+import franchiseBannerImg from '../images/franchise/franchise-hero-support.jpg';
 const blogImage = mediaUrl('images/Blog/blog.jpg');
 const postImage1 = mediaUrl('images/Blog/medical-banner-with-doctor-working-laptop.jpg');
 const postImage2 = mediaUrl('images/Blog/medical-banner-with-doctor-wearing-goggles.jpg');
@@ -143,6 +144,15 @@ function BlogRef1() {
       image: postImage14,
       id: "aapc-ceus",
     },
+    {
+      date: "December 18, 2026",
+      title: "Your City, Your Academy, Our Support: Explore ThoughtFlows Medical Coding Franchise Opportunities",
+      Comments: "0",
+      info: "Explore ThoughtFlows Medical Coding Academy FOFO and FOCO franchise opportunities across India—backed by 15 branches, 120+ courses, 35,000+ CPC successes and 30,000+ placements.",
+      image: franchiseBannerImg,
+      id: "medical-coding-franchise-india",
+      path: "/medical-coding-franchise-india",
+    },
   ];
 
 
@@ -163,7 +173,7 @@ const PostCard = ({ post }) => {
         <p className="text-gray-600 text-sm mt-2">{post.info}</p>
         <div className="mt-4 flex justify-between items-center">
           {/* <span className="text-gray-500 text-xs">Comments: {post.Comments}</span> */}
-          <Link to={`/blog/${post.id}`}>
+          <Link to={post.path || `/blog/${post.id}`}>
                 <button style={{ fontFamily: "'DM Sans', Arial, Helvetica, sans-serif",borderRadius:"4px" }}>Continue Reading</button>
               </Link>
         </div>

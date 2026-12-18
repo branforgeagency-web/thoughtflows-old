@@ -28,7 +28,9 @@ export const coursesList = [
             "HCC (Hierarchical Condition Category)",
             "IVR (Interventional Radiology)",
             "CDI (Clinical Documentation Improvement)",
-            "RCM (Revenue Cycle Management)"
+            "RCM (Revenue Cycle Management)",
+            "RCM Training in Saudi Arabia",
+            "CHC-B (Certified Hospital Coder – Brazil)"
         ]
     },
     {

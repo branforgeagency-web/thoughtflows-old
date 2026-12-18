@@ -1,138 +1,529 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import {
+  Stethoscope,
+  Building2,
+  Activity,
+  ShieldCheck,
+  HeartPulse,
+  Receipt,
+  Siren,
+  ClipboardList,
+  FileCheck2,
+  FileSpreadsheet,
+  Briefcase,
+  Scissors,
+  Zap,
+  UserCheck,
+  Scan,
+  Syringe,
+  Layers,
+  TrendingUp,
+  Crosshair,
+  FileText,
+  CircleDollarSign,
+  Globe,
+  Heart,
+  Award,
+  BadgeCheck,
+  ClipboardCheck,
+  Database,
+  Laptop,
+  BookOpen,
+  FolderKanban,
+  ChevronRight,
+} from "lucide-react";
 import "./App.css";
 import SideMenuBar from "./Home/SideMenuBar";
+import { CityLandmarkIcon } from "./CityLandmarkIcon";
 import { mediaUrl } from './config/media';
 const logo = mediaUrl("images/image2.png"); // Original logo (restored)
 // import logo from "./images/ThoughtFlow Christmas Version 4 Revised Collection.png"; // Christmas logo (temporarily removed)
 
+const courseIconMap = {
+  "/cpc": { Icon: Stethoscope, color: "#06b6d4" },
+  "/cic": { Icon: Building2, color: "#0ea5e9" },
+  "/coc": { Icon: Activity, color: "#14b8a6" },
+  "/cpma": { Icon: ShieldCheck, color: "#6366f1" },
+  "/crc": { Icon: HeartPulse, color: "#ec4899" },
+  "/cpb": { Icon: Receipt, color: "#f59e0b" },
+  "/cedc": { Icon: Siren, color: "#ef4444" },
+  "/cemc": { Icon: ClipboardList, color: "#8b5cf6" },
+  "/cdeo": { Icon: FileCheck2, color: "#10b981" },
+  "/cdei": { Icon: FileSpreadsheet, color: "#3b82f6" },
+  "/cppm": { Icon: Briefcase, color: "#0284c7" },
+  "/surgery": { Icon: Scissors, color: "#ef4444" },
+  "/ed": { Icon: Zap, color: "#f97316" },
+  "/em": { Icon: UserCheck, color: "#06b6d4" },
+  "/radiology": { Icon: Scan, color: "#6366f1" },
+  "/anesesthesia": { Icon: Syringe, color: "#14b8a6" },
+  "/ip-drg": { Icon: Layers, color: "#3b82f6" },
+  "/hcc": { Icon: TrendingUp, color: "#10b981" },
+  "/ivr": { Icon: Crosshair, color: "#8b5cf6" },
+  "/cdi": { Icon: FileText, color: "#0ea5e9" },
+  "/revenue-cycle-management-course": { Icon: CircleDollarSign, color: "#f59e0b" },
+  "/rcm-training-in-saudi-arabia": { Icon: Globe, color: "#097D8A" },
+  "/circc": { Icon: Heart, color: "#e11d48" },
+  "/chcb": { Icon: Award, color: "#d97706" },
+  "/ccs": { Icon: BadgeCheck, color: "#6366f1" },
+  "/ccs-p": { Icon: ClipboardCheck, color: "#8b5cf6" },
+  "/rhia": { Icon: Database, color: "#4f46e5" },
+  "/rhit": { Icon: Laptop, color: "#7c3aed" },
+  "/ccc": { Icon: BookOpen, color: "#10b981" },
+  "/him": { Icon: FolderKanban, color: "#059669" },
+};
+
 const DropdownMenu = ({ isBranchPage }) => {
-  const menuItems = {
-    Branches: {
-      Coimbatore: [
+  const location = useLocation();
+  const branchGroups = [
+    {
+      label: "COIMBATORE",
+      hubPath: "/medical-coding-training-coimbatore",
+      items: [
         { name: "Hopes", path: "/medical-coding-classes-hopes-coimbatore" },
         { name: "Saravanampatti", path: "/medical-coding-institute-saravanampatti-coimbatore" },
         { name: "Gandhipuram", path: "/medical-coding-course-gandhipuram-coimbatore" },
       ],
-      Kerala: [
+    },
+    {
+      label: "KERALA",
+      hubPath: "/kerala",
+      items: [
         { name: "Kochi", path: "/Medical-Coding-Academy-Kochi" },
-        { name: "Trivandrum", path: "/Advanced-Medical-Coding-Tiruvandrum" },
+        { name: "Thiruvananthapuram", path: "/Advanced-Medical-Coding-Tiruvandrum" },
       ],
-      Hyderabad: [
+    },
+    {
+      label: "HYDERABAD",
+      hubPath: "/hyderabad",
+      items: [
         { name: "Ameerpet", path: "/Trusted-Medical-Coding-Ameerpet" },
         { name: "Dilsukhnagar", path: "/Professional-Medical-Coding-Dilsukhnagar" },
       ],
-      Maharashtra: [
+    },
+    {
+      label: "MAHARASHTRA",
+      hubPath: "/maharashtra",
+      items: [
         { name: "Pune", path: "/medical-coding-course-pune" },
         { name: "Kolhapur", path: "/Medical-Coding-Training-Kolhapur" },
       ],
-      Trichy: [{ name: "Trichy", path: "/Career-Focused-Medical-Coding-Trichy" }],
-      Salem: [{ name: "Salem", path: "/Future-Ready-Medical-Coding-Salem" }],
-      Theni: [{ name: "Theni", path: "/medical-coding-course-theni" }],
-      Vizag: [{ name: "Vizag", path: "/Innovative-Medical-Coding-Vizag" }],
-      Tirupati: [{ name: "Tirupati", path: "/Expert-Medical-Coding-Tirupathi" }],
     },
-  };
-
-  const branchHubPaths = {
-    Coimbatore: "/medical-coding-training-coimbatore",
-    Kerala: "/kerala",
-    Hyderabad: "/hyderabad",
-    Maharashtra: "/maharashtra",
-  };
+    {
+      label: "OTHER LOCATIONS",
+      items: [
+        { name: "Tirupati", path: "/Expert-Medical-Coding-Tirupathi" },
+        { name: "Trichy", path: "/Career-Focused-Medical-Coding-Trichy" },
+        { name: "Salem", path: "/Future-Ready-Medical-Coding-Salem" },
+        { name: "Theni", path: "/medical-coding-course-theni" },
+        { name: "Vizag", path: "/Innovative-Medical-Coding-Vizag" },
+      ],
+    },
+  ];
 
   const [openMainMenu, setOpenMainMenu] = useState(null);
-  const [openSubMenu, setOpenSubMenu] = useState(null);
+  const [selectedRegion, setSelectedRegion] = useState("Coimbatore");
+  const closeTimerRef = React.useRef(null);
 
-  // Branches with no dropdown
-  const noDropdown = ["Trichy", "Salem", "Theni", "Vizag", "Tirupati"];
+  const regionCatalog = [
+    {
+      id: "Coimbatore",
+      label: "Coimbatore",
+      state: "Tamil Nadu",
+      hubPath: "/medical-coding-training-coimbatore",
+      branches: [
+        { name: "Hopes", note: "College Road · Flagship Campus", path: "/medical-coding-classes-hopes-coimbatore" },
+        { name: "Saravanampatti", note: "IT Corridor · Tech Park Proximity", path: "/medical-coding-institute-saravanampatti-coimbatore" },
+        { name: "Gandhipuram", note: "City Centre · Central Bus Stand Access", path: "/medical-coding-course-gandhipuram-coimbatore" },
+      ],
+    },
+    {
+      id: "Kerala",
+      label: "Kerala",
+      state: "Kerala",
+      hubPath: "/kerala",
+      branches: [
+        { name: "Kochi", note: "Ernakulam · Metro & Rail Access", path: "/Medical-Coding-Academy-Kochi" },
+        { name: "Thiruvananthapuram", note: "Capital City · Classroom & Placement Hub", path: "/Advanced-Medical-Coding-Tiruvandrum" },
+      ],
+    },
+    {
+      id: "Hyderabad",
+      label: "Hyderabad",
+      state: "Telangana",
+      hubPath: "/hyderabad",
+      branches: [
+        { name: "Ameerpet", note: "Training Hub · Metro Connectivity", path: "/Trusted-Medical-Coding-Ameerpet" },
+        { name: "Dilsukhnagar", note: "South Hyderabad · Career Centre", path: "/Professional-Medical-Coding-Dilsukhnagar" },
+      ],
+    },
+    {
+      id: "Maharashtra",
+      label: "Maharashtra",
+      state: "Maharashtra",
+      hubPath: "/maharashtra",
+      branches: [
+        { name: "Pune", note: "IT & Healthcare Hub · Classroom", path: "/medical-coding-course-pune" },
+        { name: "Kolhapur", note: "Regional Training Centre", path: "/Medical-Coding-Training-Kolhapur" },
+      ],
+    },
+    {
+      id: "Other",
+      label: "Other Cities",
+      state: "TN & AP",
+      branches: [
+        { name: "Tirupati", note: "Andhra Pradesh Campus", path: "/Expert-Medical-Coding-Tirupathi" },
+        { name: "Trichy", note: "Central Tamil Nadu Campus", path: "/Career-Focused-Medical-Coding-Trichy" },
+        { name: "Salem", note: "Western Tamil Nadu Campus", path: "/Future-Ready-Medical-Coding-Salem" },
+        { name: "Theni", note: "South Tamil Nadu Campus", path: "/medical-coding-course-theni" },
+        { name: "Vizag", note: "Coastal Andhra Campus", path: "/Innovative-Medical-Coding-Vizag" },
+      ],
+    },
+  ];
+
+  const activeRegion = regionCatalog.find((r) => r.id === selectedRegion) || regionCatalog[0];
+
+  const handleOpen = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setOpenMainMenu("Branches");
+  };
+
+  const handleCloseDelayed = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setOpenMainMenu(null);
+    }, 180);
+  };
 
   return (
     <div className="relative inline-block">
       <div
         className={`cursor-pointer md:!text-cyan-500 py-2 relative transition-all duration-300 hover:text-cyan-400 ${isBranchPage() ? 'after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-cyan-500 after:transition-all after:duration-300' : 'hover:after:content-[""] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-cyan-400 hover:after:transition-all hover:after:duration-300'
           }`}
-        onMouseEnter={() => setOpenMainMenu("Branches")}
-        onMouseLeave={() => {
-          setOpenMainMenu(null);
-          setOpenSubMenu(null);
-        }}
+        onMouseEnter={handleOpen}
+        onMouseLeave={handleCloseDelayed}
+        onClick={() => setOpenMainMenu((prev) => (prev === "Branches" ? null : "Branches"))}
       >
         Branches
         {openMainMenu === "Branches" && (
-          <div className="absolute left-0 mt-2 w-64 shadow-lg rounded-md" style={{ backgroundColor: "#ffffff", backgroundImage: "linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #fce7f3 100%)" }}>
-            {Object.keys(menuItems.Branches).map((branch) => {
-              const isNoDropdown = noDropdown.includes(branch);
-
-              return (
+          <div
+            onMouseEnter={handleOpen}
+            onMouseLeave={handleCloseDelayed}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "fixed",
+              top: "64px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "min(1040px, 95vw)",
+              paddingTop: "12px",
+              zIndex: 1000,
+              cursor: "default",
+            }}
+          >
+          <div
+            style={{
+              maxHeight: "calc(100vh - 96px)",
+              overflowY: "auto",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "18px",
+              boxShadow: "0 24px 60px rgba(15, 23, 42, 0.16)",
+              textAlign: "left",
+              fontFamily: "'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+              display: "grid",
+              gridTemplateColumns: "240px minmax(0, 1fr)",
+              overflow: "hidden",
+            }}
+          >
+            {/* Left Region Selector */}
+            <div
+              style={{
+                backgroundColor: "#f8fafc",
+                borderRight: "1px solid #e2e8f0",
+                padding: "18px 14px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
                 <div
-                  key={branch}
-                  className="relative group px-4 py-2 hover:bg-gray-200"
-                  style={{ fontWeight: "500", color: "#000" }}
-                  onMouseEnter={() => !isNoDropdown && setOpenSubMenu(branch)}
-                  onMouseLeave={() => !isNoDropdown && setOpenSubMenu(null)}
+                  style={{
+                    fontSize: "0.68rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#64748b",
+                    padding: "0 10px 10px",
+                  }}
                 >
-                  {isNoDropdown ? (
-                    // Direct link (no dropdown)
-                    <Link
-                      to={menuItems.Branches[branch][0].path}
-                      className="block text-black"
-                      style={{ color: "#578fca", fontWeight: "400" }}
-                      onClick={() => {
-                        setOpenMainMenu(null);
-                        setOpenSubMenu(null);
-                      }}
-                    >
-                      {branch}
-                    </Link>
-                  ) : (
-                    <>
-                      <div className="flex justify-between items-center">
-                        <Link
-                          to={branchHubPaths[branch] || "#"}
-                          className="flex-1 text-black hover:text-cyan-600 transition-colors"
-                          style={{ color: "#000", fontWeight: "500", textDecoration: "none" }}
-                          onClick={() => {
-                            setOpenMainMenu(null);
-                            setOpenSubMenu(null);
+                  Select Region
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                  {regionCatalog.map((reg) => {
+                    const isActive = reg.id === activeRegion.id;
+                    const itemStyle = {
+                      width: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "10px 12px",
+                      borderRadius: "10px",
+                      border: 0,
+                      borderLeft: isActive ? "3px solid #097D8A" : "3px solid transparent",
+                      backgroundColor: isActive ? "#ffffff" : "transparent",
+                      boxShadow: isActive ? "0 2px 8px rgba(15, 23, 42, 0.06)" : "none",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      textDecoration: "none",
+                      textTransform: "none",
+                      transition: "all 0.15s ease",
+                    };
+                    const inner = (
+                      <>
+                        <div>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "5px",
+                              fontSize: "0.87rem",
+                              fontWeight: isActive ? 700 : 600,
+                              color: isActive ? "#097D8A" : "#1e293b",
+                            }}
+                          >
+                            <span>{reg.label}</span>
+                            {reg.hubPath && (
+                              <ChevronRight size={13} style={{ color: isActive ? "#097D8A" : "#94a3b8" }} />
+                            )}
+                          </div>
+                          <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "1px" }}>
+                            {reg.hubPath ? `${reg.state} · Main Page` : reg.state}
+                          </div>
+                        </div>
+                        <span
+                          style={{
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            padding: "2px 8px",
+                            borderRadius: "999px",
+                            backgroundColor: isActive ? "#e6f7f9" : "#e2e8f0",
+                            color: isActive ? "#097D8A" : "#475569",
                           }}
                         >
-                          {branch}
-                        </Link>
-                        <span 
-                          className="ml-2 cursor-pointer text-gray-500 font-bold px-1 hover:text-cyan-600"
-                          onClick={() => setOpenSubMenu(openSubMenu === branch ? null : branch)}
-                          title={`View ${branch} locations`}
-                        >
-                          {">"}
+                          {reg.branches.length}
                         </span>
-                      </div>
+                      </>
+                    );
 
-                      {openSubMenu === branch && (
-                        <div className="absolute left-full top-0 w-64 shadow-lg rounded-md" style={{ backgroundColor: "#ffffff", backgroundImage: "linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #fce7f3 100%)" }}>
-                          {menuItems.Branches[branch].map((subBranch) => (
-                            <Link
-                              key={subBranch.name}
-                              to={subBranch.path}
-                              className="block px-4 py-2 hover:bg-gray-200 text-black"
-                              style={{ color: "#578fca", fontWeight: "400" }}
-                              onClick={() => {
-                                setOpenMainMenu(null);
-                                setOpenSubMenu(null);
-                              }}
-                            >
-                              {subBranch.name}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </>
+                    return reg.hubPath ? (
+                      <Link
+                        key={reg.id}
+                        to={reg.hubPath}
+                        onMouseEnter={() => setSelectedRegion(reg.id)}
+                        onClick={() => setOpenMainMenu(null)}
+                        style={itemStyle}
+                      >
+                        {inner}
+                      </Link>
+                    ) : (
+                      <button
+                        key={reg.id}
+                        type="button"
+                        onMouseEnter={() => setSelectedRegion(reg.id)}
+                        onClick={() => setSelectedRegion(reg.id)}
+                        style={itemStyle}
+                      >
+                        {inner}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div style={{ padding: "12px 10px 0", borderTop: "1px solid #e2e8f0", marginTop: "12px" }}>
+                <Link
+                  to="/contact"
+                  onClick={() => setOpenMainMenu(null)}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "5px",
+                    fontSize: "0.78rem",
+                    fontWeight: 700,
+                    color: "#097D8A",
+                    textDecoration: "none",
+                    textTransform: "none",
+                  }}
+                >
+                  <span>Need help choosing?</span>
+                  <ChevronRight size={14} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Active Region Branch Cards */}
+            <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "16px" }}>
+              <div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "10px",
+                    marginBottom: "14px",
+                    paddingBottom: "10px",
+                    borderBottom: "1px solid #f1f5f9",
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: "1rem", fontWeight: 700, color: "#0f172a" }}>
+                      {activeRegion.label} Centres
+                    </div>
+                    <div style={{ fontSize: "0.76rem", color: "#64748b", marginTop: "2px", textTransform: "none" }}>
+                      Hover a region on the left or click a campus below to explore
+                    </div>
+                  </div>
+                  {activeRegion.hubPath && (
+                    <Link
+                      to={activeRegion.hubPath}
+                      onClick={() => setOpenMainMenu(null)}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        padding: "6px 12px",
+                        borderRadius: "8px",
+                        backgroundColor: "#f0fdfa",
+                        border: "1px solid #99f6e4",
+                        color: "#097D8A",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textDecoration: "none",
+                        textTransform: "none",
+                      }}
+                    >
+                      <span>View {activeRegion.label} Hub</span>
+                      <ChevronRight size={14} />
+                    </Link>
                   )}
                 </div>
-              );
-            })}
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                    gap: "10px",
+                  }}
+                >
+                  {activeRegion.branches.map((branch) => {
+                    const isCurrent = location.pathname.toLowerCase() === branch.path.toLowerCase();
+                    return (
+                      <Link
+                        key={branch.path}
+                        to={branch.path}
+                        onClick={() => setOpenMainMenu(null)}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "12px",
+                          padding: "12px 14px",
+                          borderRadius: "12px",
+                          backgroundColor: isCurrent ? "#f0fdfa" : "#f8fafc",
+                          border: isCurrent ? "1px solid #097D8A" : "1px solid #e2e8f0",
+                          textDecoration: "none",
+                          textTransform: "none",
+                          transition: "all 0.15s ease",
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = "#ffffff";
+                          e.currentTarget.style.borderColor = "#097D8A";
+                          e.currentTarget.style.boxShadow = "0 6px 18px rgba(9, 125, 138, 0.10)";
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = isCurrent ? "#f0fdfa" : "#f8fafc";
+                          e.currentTarget.style.borderColor = isCurrent ? "#097D8A" : "#e2e8f0";
+                          e.currentTarget.style.boxShadow = "none";
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: "40px",
+                            height: "40px",
+                            borderRadius: "11px",
+                            backgroundColor: "#ffffff",
+                            border: "1px solid #e2e8f0",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0,
+                          }}
+                        >
+                          <CityLandmarkIcon path={branch.path} />
+                        </span>
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div
+                            style={{
+                              fontSize: "0.88rem",
+                              fontWeight: 700,
+                              color: isCurrent ? "#097D8A" : "#0f172a",
+                              lineHeight: 1.25,
+                            }}
+                          >
+                            {branch.name}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: "0.73rem",
+                              color: "#64748b",
+                              marginTop: "2px",
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                            }}
+                          >
+                            {branch.note}
+                          </div>
+                        </div>
+                        <ChevronRight size={15} style={{ color: "#94a3b8", flexShrink: 0 }} />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  paddingTop: "12px",
+                  borderTop: "1px solid #f1f5f9",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  fontSize: "0.76rem",
+                  color: "#64748b",
+                }}
+              >
+                <span>Classroom &amp; Live Online batches across all 15 centres</span>
+                <Link
+                  to="/contact"
+                  onClick={() => setOpenMainMenu(null)}
+                  style={{
+                    color: "#097D8A",
+                    fontWeight: 700,
+                    textDecoration: "none",
+                    textTransform: "none",
+                  }}
+                >
+                  Book Free Demo →
+                </Link>
+              </div>
+            </div>
+          </div>
           </div>
         )}
       </div>
@@ -180,7 +571,8 @@ const Header = () => {
       '/cdeo', '/cdei', '/cppm', '/surgery', '/ed', '/em', '/radiology',
       '/anesesthesia', '/ip-drg', '/hcc', '/ivr', '/ccs', '/ccs-p', '/rhia',
       '/rhit', '/ccc', '/him', '/cdi', '/revenue-cycle-management-course',
-      '/revenue-cycle-management-course/', '/circc', '/chcb'
+      '/revenue-cycle-management-course/', '/rcm-training-in-saudi-arabia',
+      '/rcm-training-in-saudi-arabia/', '/circc', '/chcb'
     ];
     return coursePaths.includes(location.pathname.toLowerCase());
   };
@@ -242,6 +634,7 @@ const Header = () => {
           { label: "IVR", path: "/ivr" },
           { label: "CDI", path: "/cdi" },
           { label: "RCM", path: "/revenue-cycle-management-course" },
+          { label: "RCM (Saudi Arabia)", path: "/rcm-training-in-saudi-arabia" },
           { label: "CIRCC", path: "/circc" },
           { label: "CHC-B", path: "/chcb" },
         ],
@@ -663,97 +1056,290 @@ const Header = () => {
             </div>
 
             {/* Submenu */}
-            {open.open && (
+            {open.open && open.submenu === "courses" && (
               <div
                 style={{
                   position: "absolute",
-                  top: "80%",
-                  left: "auto",
-                  display: "flex",
-                  justifyContent: "center",
+                  top: "92%",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: "min(960px, 94vw)",
+                  maxHeight: "calc(100vh - 96px)",
+                  overflowY: "auto",
                   backgroundColor: "#ffffff",
-                  backgroundImage: "linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #fce7f3 100%)",
-                  color: "black",
-                  width: open.submenu === "branches" ? "50%" : "50%",
-                  gap: "10%",
-                  padding: "20px",
-                  borderTop: "1px solid #ddd",
-                  boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.1)",
-                  fontSize: "0.9rem",
-                  borderRadius: "0 0 8px 8px",
+                  border: "1px solid #e2e8f0",
+                  borderRadius: "16px",
+                  boxShadow: "0 20px 50px rgba(15, 23, 42, 0.14)",
+                  padding: "26px 30px 18px",
+                  zIndex: 1000,
                 }}
               >
-                {submenu[open.submenu]?.map((item, index) => (
-                  <div
-                    key={index}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1.2fr 1.45fr 0.75fr 0.65fr",
+                    gap: "24px",
+                    alignItems: "start",
+                  }}
+                >
+                  {submenu.courses.map((group, gi) => {
+                    const useTwoCols = group.courseMenu.length > 6;
+                    return (
+                      <div key={gi}>
+                        <div
+                          style={{
+                            fontSize: "0.85rem",
+                            fontWeight: 700,
+                            color: "#0f172a",
+                            marginBottom: "14px",
+                            letterSpacing: "0.02em",
+                          }}
+                        >
+                          {group.label}
+                        </div>
+                        <div
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: useTwoCols ? "repeat(2, minmax(0, 1fr))" : "1fr",
+                            gap: "6px 12px",
+                          }}
+                        >
+                          {group.courseMenu.map((course, ci) => {
+                            const meta = courseIconMap[course.path] || { Icon: BookOpen, color: "#097D8A" };
+                            const IconComp = meta.Icon;
+                            const isCurrent = location.pathname.toLowerCase() === course.path.toLowerCase();
+                            const isWide = useTwoCols && course.label.length > 14;
+                            return (
+                              <Link
+                                key={ci}
+                                to={course.path}
+                                style={{
+                                  gridColumn: isWide ? "1 / -1" : "auto",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: "9px",
+                                  padding: "6px 8px",
+                                  borderRadius: "8px",
+                                  fontSize: "0.84rem",
+                                  fontWeight: isCurrent ? 700 : 500,
+                                  color: isCurrent ? "#097D8A" : "#334155",
+                                  backgroundColor: isCurrent ? "#f0fdfa" : "transparent",
+                                  textDecoration: "none",
+                                  transition: "background-color 0.15s ease, color 0.15s ease",
+                                  whiteSpace: "nowrap",
+                                }}
+                                onMouseEnter={(e) => {
+                                  e.currentTarget.style.backgroundColor = "#f1f5f9";
+                                  e.currentTarget.style.color = "#0f172a";
+                                }}
+                                onMouseLeave={(e) => {
+                                  e.currentTarget.style.backgroundColor = isCurrent ? "#f0fdfa" : "transparent";
+                                  e.currentTarget.style.color = isCurrent ? "#097D8A" : "#334155";
+                                }}
+                              >
+                                <IconComp
+                                  size={15}
+                                  style={{ color: meta.color, flexShrink: 0 }}
+                                  aria-hidden="true"
+                                />
+                                <span>{course.label}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Clean Bottom Footer Bar */}
+                <div
+                  style={{
+                    marginTop: "20px",
+                    paddingTop: "14px",
+                    borderTop: "1px solid #e2e8f0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "12px",
+                    fontSize: "0.8rem",
+                    color: "#475569",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <Stethoscope size={13} style={{ color: "#06b6d4" }} /> AAPC
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <HeartPulse size={13} style={{ color: "#ec4899" }} /> Specialty
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <BadgeCheck size={13} style={{ color: "#6366f1" }} /> AHIMA
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <BookOpen size={13} style={{ color: "#10b981" }} /> HIMAA
+                    </span>
+                  </div>
+                  <Link
+                    to="/contact"
                     style={{
-                      margin: "10px",
-                      textAlign: "center",
-                      minWidth: "120px"
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "4px",
+                      color: "#097D8A",
+                      fontWeight: 700,
+                      fontSize: "0.84rem",
+                      textDecoration: "none",
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: "1rem",
-                        fontWeight: "500",
-                        marginBottom: "15px",
-                        color: "#1f2937",
-                        borderBottom: "2px solid #06b6d4",
-                        paddingBottom: "5px"
-                      }}
-                    >
-                      {item.label}
-                    </div>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                      {item.courseMenu &&
-                        item.courseMenu.map((branch, i) => (
-                          <div
-                            key={i}
-                            style={{
-                              padding: "8px 0",
-                              fontSize: "0.85rem",
-                              borderBottom: "1px solid #f1f5f9"
-                            }}
-                          >
+                    <span>Enquire about courses</span>
+                    <ChevronRight size={15} />
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {open.open && open.submenu === "branches" && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "92%",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: "min(1040px, 95vw)",
+                  maxHeight: "calc(100vh - 96px)",
+                  overflowY: "auto",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e2e8f0",
+                  borderRadius: "16px",
+                  boxShadow: "0 20px 50px rgba(15, 23, 42, 0.14)",
+                  padding: "26px 32px 18px",
+                  zIndex: 1000,
+                  textAlign: "left",
+                }}
+              >
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1.05fr 1.45fr 1.05fr 0.9fr 0.95fr",
+                    gap: "24px",
+                    alignItems: "start",
+                  }}
+                >
+                  {submenu.branches.map((group, gi) => (
+                    <div key={gi}>
+                      {group.hubPath ? (
+                        <Link
+                          to={group.hubPath}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "4px",
+                            fontSize: "0.84rem",
+                            fontWeight: 700,
+                            color: "#0f172a",
+                            marginBottom: "14px",
+                            letterSpacing: "0.02em",
+                            textDecoration: "none",
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.color = "#097D8A";
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.color = "#0f172a";
+                          }}
+                        >
+                          <span>{group.label}</span>
+                          <ChevronRight size={14} style={{ color: "#097D8A" }} />
+                        </Link>
+                      ) : (
+                        <div
+                          style={{
+                            fontSize: "0.84rem",
+                            fontWeight: 700,
+                            color: "#0f172a",
+                            marginBottom: "14px",
+                            letterSpacing: "0.02em",
+                          }}
+                        >
+                          {group.label}
+                        </div>
+                      )}
+                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        {group.courseMenu.map((branch, bi) => {
+                          const isCurrent = location.pathname.toLowerCase() === branch.path.toLowerCase();
+                          return (
                             <Link
+                              key={bi}
                               to={branch.path}
                               style={{
-                                color: "#505050",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "9px",
+                                padding: "6px 8px",
+                                borderRadius: "8px",
+                                fontSize: "0.84rem",
+                                fontWeight: isCurrent ? 700 : 500,
+                                color: isCurrent ? "#097D8A" : "#334155",
+                                backgroundColor: isCurrent ? "#f0fdfa" : "transparent",
                                 textDecoration: "none",
-                                position: "relative",
-                                transition: "color 0.3s ease",
-                                display: "block",
-                                padding: "4px 8px",
-                                borderRadius: "4px",
-                                fontWeight: "500"
+                                transition: "background-color 0.15s ease, color 0.15s ease",
+                                whiteSpace: "nowrap",
                               }}
                               onMouseEnter={(e) => {
-                                e.target.style.color = "#06b6d4";
-                                const underline = e.target.querySelector('.course-underline');
-                                if (underline) underline.style.width = '100%';
+                                e.currentTarget.style.backgroundColor = "#f1f5f9";
+                                e.currentTarget.style.color = "#0f172a";
                               }}
                               onMouseLeave={(e) => {
-                                e.target.style.color = "#505050";
-                                const underline = e.target.querySelector('.course-underline');
-                                if (underline) underline.style.width = '0%';
+                                e.currentTarget.style.backgroundColor = isCurrent ? "#f0fdfa" : "transparent";
+                                e.currentTarget.style.color = isCurrent ? "#097D8A" : "#334155";
                               }}
                             >
-                              {branch.label}
-                              <div className="course-underline" style={{
-                                position: 'absolute',
-                                bottom: '-2px',
-                                left: '0',
-                                width: '0%',
-                                height: '1px',
-                                backgroundColor: '#06b6d4',
-                                transition: 'width 0.3s ease'
-                              }}></div>
+                              <CityLandmarkIcon path={branch.path} />
+                              <span>{branch.label}</span>
                             </Link>
-                          </div>
-                        ))}
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+
+                {/* Clean Bottom Footer Bar */}
+                <div
+                  style={{
+                    marginTop: "20px",
+                    paddingTop: "14px",
+                    borderTop: "1px solid #e2e8f0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "12px",
+                    fontSize: "0.8rem",
+                    color: "#475569",
+                  }}
+                >
+                  <span>
+                    <strong style={{ color: "#0f172a" }}>15 Centres Across India</strong> · Classroom &amp; Live Online Training
+                  </span>
+                  <Link
+                    to="/contact"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "4px",
+                      color: "#097D8A",
+                      fontWeight: 700,
+                      fontSize: "0.84rem",
+                      textDecoration: "none",
+                    }}
+                  >
+                    <span>Find nearest branch</span>
+                    <ChevronRight size={15} />
+                  </Link>
+                </div>
               </div>
             )}
           </div>
