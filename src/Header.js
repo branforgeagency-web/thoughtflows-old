@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { ChevronDown } from "lucide-react";
 import "./App.css";
 import SideMenuBar from "./Home/SideMenuBar";
+import { CoursesMegaMenu, MobileCoursesAccordion } from "./components/CoursesMegaMenu";
 import { mediaUrl } from './config/media';
 const logo = mediaUrl("images/image2.png"); // Original logo (restored)
 // import logo from "./images/ThoughtFlow Christmas Version 4 Revised Collection.png"; // Christmas logo (temporarily removed)
@@ -148,6 +149,36 @@ const Header = () => {
   const [submenuOpen, setSubmenuOpen] = useState(""); // Track which submenu is open
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1024);
   const [sideMenuOpen, setSideMenuOpen] = useState(false);
+  const navContainerRef = useRef(null);
+  const coursesTriggerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openCoursesMenu = useCallback(() => {
+    clearCloseTimer();
+    setOpen({ submenu: "courses", open: true });
+  }, [clearCloseTimer]);
+
+  const closeMenus = useCallback((restoreFocus = false) => {
+    clearCloseTimer();
+    setOpen({ submenu: "", open: false });
+    if (restoreFocus) {
+      coursesTriggerRef.current?.focus();
+    }
+  }, [clearCloseTimer]);
+
+  const scheduleCloseMenus = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setOpen({ submenu: "", open: false });
+    }, 140);
+  }, [clearCloseTimer]);
 
   const location = useLocation();
   const isHome = location.pathname === '/';
@@ -212,59 +243,22 @@ const Header = () => {
     };
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, [clearCloseTimer]);
+
+  useEffect(() => {
+    if (!open.open) return undefined;
+    const handlePointerDownOutside = (event) => {
+      if (navContainerRef.current && !navContainerRef.current.contains(event.target)) {
+        closeMenus(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDownOutside);
+    return () => document.removeEventListener("mousedown", handlePointerDownOutside);
+  }, [open.open, closeMenus]);
+
   const submenu = {
-    courses: [
-      {
-        label: "AAPC",
-        courseMenu: [
-          { label: "CPC", path: "/cpc" },
-          { label: "CIC", path: "/cic" },
-          { label: "COC", path: "/coc" },
-          { label: "CPMA", path: "/cpma" },
-          { label: "CRC", path: "/crc" },
-          { label: "CPB", path: "/cpb" },
-          { label: "CEDC", path: "/cedc" },
-          { label: "CEMC", path: "/cemc" },
-          { label: "CDEO", path: "/cdeo" },
-          { label: "CDEI", path: "/cdei" },
-          { label: "CPPM", path: "/cppm" },
-        ],
-      },
-      {
-        label: "SPECIALTY TRAINING",
-        courseMenu: [
-          { label: "SURGERY", path: "/surgery" },
-          { label: "ED", path: "/ed" },
-          { label: "EM", path: "/em" },
-          { label: "RADIOLOGY", path: "/radiology" },
-          { label: "ANESTHESIA", path: "/anesesthesia" },
-          { label: "IP DRG", path: "/ip-drg" },
-          { label: "HCC", path: "/hcc" },
-          { label: "IVR", path: "/ivr" },
-          { label: "CDI", path: "/cdi" },
-          { label: "RCM", path: "/revenue-cycle-management-course" },
-          { label: "RCM (Saudi Arabia)", path: "/rcm-training-in-saudi-arabia" },
-          { label: "CIRCC", path: "/circc" },
-          { label: "CHC-B", path: "/chcb" },
-        ],
-      },
-      {
-        label: "AHIMA",
-        courseMenu: [
-          { label: "CCS", path: "/ccs" },
-          { label: "CCS-P", path: "/ccs-p" },
-          { label: "RHIA", path: "/rhia" },
-          { label: "RHIT", path: "/rhit" },
-        ],
-      },
-      {
-        label: "HIMAA",
-        courseMenu: [
-          { label: "CCC", path: "/ccc" },
-          { label: "HIM", path: "/him" },
-        ],
-      },
-    ],
     branches: [
       {
         label: "COIMBATORE",
@@ -319,9 +313,11 @@ const Header = () => {
 
           {/* Navigation Menu */}
           <div
+            ref={navContainerRef}
             className="App"
-            onMouseLeave={() => setOpen({ submenu: "", open: false })}
-            style={{ width: "100%", display: "flex" }}
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleCloseMenus}
+            style={{ width: "100%", display: "flex", position: "relative" }}
           >
             <div
               style={{
@@ -402,74 +398,36 @@ const Header = () => {
                   </div>
                 </li>
                 <li>
-                  <div
-                    style={{ fontWeight: "500", cursor: "pointer" }}
-                    onMouseEnter={() =>
-                      !isMobile && setOpen({ submenu: "courses", open: true })
-                    }
-                    onClick={() =>
-                      isMobile &&
-                      setSubmenuOpen(submenuOpen === "courses" ? "" : "courses")
-                    }
-                    className={`py-2 whitespace-nowrap text-cyan-500 relative transition-all duration-300 hover:text-cyan-400 ${isCoursePage() ? 'after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-cyan-500 after:transition-all after:duration-300' : 'hover:after:content-[""] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-cyan-400 hover:after:transition-all hover:after:duration-300'
+                  <button
+                    ref={coursesTriggerRef}
+                    type="button"
+                    aria-expanded={isMobile ? submenuOpen === "courses" : open.open && open.submenu === "courses"}
+                    aria-controls={isMobile ? "mobile-courses-accordion" : "courses-mega-menu"}
+                    onMouseEnter={() => !isMobile && openCoursesMenu()}
+                    onClick={() => {
+                      if (isMobile) {
+                        setSubmenuOpen(submenuOpen === "courses" ? "" : "courses");
+                      } else if (open.open && open.submenu === "courses") {
+                        closeMenus(false);
+                      } else {
+                        openCoursesMenu();
+                      }
+                    }}
+                    className={`tf-courses-trigger whitespace-nowrap ${isCoursePage() ? 'after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-cyan-500 after:transition-all after:duration-300' : 'hover:after:content-[""] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-cyan-400 hover:after:transition-all hover:after:duration-300'
                       }`}
                   >
-                    Courses
-                  </div>
+                    <span>Courses</span>
+                    <ChevronDown className="tf-courses-trigger-chevron" aria-hidden="true" />
+                  </button>
                   {submenuOpen === "courses" && (
-                    <div className="mobile-submenu border-gray-300 shadow rounded">
-                      {submenu.courses.map((item, index) => (
-                        <div key={index} style={{
-                          display: "block",
-                          width: "100%",
-                          borderBottom: index < submenu.courses.length - 1 ? "1px solid #e5f7f8" : "none",
-                          paddingBottom: "8px",
-                          marginBottom: "0"
-                        }}>
-                          <div style={{
-                            fontWeight: 700,
-                            padding: "12px 16px 6px",
-                            fontSize: "13px",
-                            color: "#097D8A",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.08em",
-                            borderLeft: "3px solid #097D8A",
-                            marginLeft: "8px",
-                            marginBottom: "4px"
-                          }}>
-                            {item.label}
-                          </div>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "0px", alignItems: "flex-start", paddingLeft: "16px" }}>
-                            {item.courseMenu.map((course, i) => (
-                              <Link
-                                style={{
-                                  color: "#06b6d4",
-                                  display: "block",
-                                  width: "100%",
-                                  padding: "7px 12px",
-                                  textDecoration: "none",
-                                  fontSize: "14px",
-                                  fontWeight: "500",
-                                  borderRadius: "6px",
-                                  transition: "background 0.2s, color 0.2s"
-                                }}
-                                key={i}
-                                to={course.path}
-                                onClick={() => {
-                                  setMobileMenuOpen(false);
-                                  setSubmenuOpen("");
-                                }}
-                                onMouseEnter={(e) => { e.currentTarget.style.background = "#f0fdfe"; e.currentTarget.style.color = "#0891b2"; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#06b6d4"; }}
-                              >
-                                {course.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
+                    <div id="mobile-courses-accordion" className="mobile-submenu border-gray-300 shadow rounded">
+                      <MobileCoursesAccordion
+                        onNavigate={() => {
+                          setMobileMenuOpen(false);
+                          setSubmenuOpen("");
+                        }}
+                      />
                     </div>
-
                   )}
                 </li>
                 <li className="multiple-dropdown">
@@ -664,8 +622,17 @@ const Header = () => {
               </div>
             </div>
 
-            {/* Submenu */}
-            {open.open && (
+            {/* Courses Mega Menu (Desktop & Tablet) */}
+            {!isMobile && (
+              <CoursesMegaMenu
+                isOpen={open.open && open.submenu === "courses"}
+                onClose={closeMenus}
+                menuId="courses-mega-menu"
+              />
+            )}
+
+            {/* Branches Submenu */}
+            {open.open && open.submenu === "branches" && (
               <div
                 style={{
                   position: "absolute",
