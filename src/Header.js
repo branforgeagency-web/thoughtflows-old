@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
+import FranchiseCircleBadge from "./Home/FranchiseCircleBadge";
 import { ChevronDown } from "lucide-react";
 import "./App.css";
 import SideMenuBar from "./Home/SideMenuBar";
@@ -619,6 +620,11 @@ const Header = () => {
                 <Link to="/contact" className="tf-apply-btn">
                   Apply Now
                 </Link>
+                {location.pathname === "/" && (
+                  <div className="absolute top-[calc(100%+26px)] left-1/2 -translate-x-1/2 z-50">
+                    <FranchiseCircleBadge />
+                  </div>
+                )}
               </div>
             </div>
 

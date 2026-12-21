@@ -11,6 +11,7 @@ import Coaching from "./Coaching";
 import StudentReviews from "./StudentReviews";
 import Meta from "../Meta";
 import Companies from "./Companies";
+import FranchiseCircleBadge from "./FranchiseCircleBadge";
 import { PopupContext } from "../context/PopupContext";
 import { motion } from "framer-motion";
 
@@ -138,6 +139,7 @@ const Home = () => {
           <StudentReviews />
         </motion.div>
       </div>
+      <FranchiseCircleBadge className="lg:hidden fixed top-20 right-4 z-40" />
     </>
   );
 };

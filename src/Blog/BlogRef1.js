@@ -4,6 +4,7 @@ import { faFacebookF, faTwitter, faInstagram, faLinkedinIn } from '@fortawesome/
 import { Link } from 'react-router-dom';
 import { mediaUrl } from '../config/media';
 import franchiseBannerImg from '../images/franchise/franchise-hero-support.jpg';
+import chennaiBannerImg from '../images/Blog/best-medical-coding-course-in-chennai/hero-banner.jpg';
 const blogImage = mediaUrl('images/Blog/blog.jpg');
 const postImage1 = mediaUrl('images/Blog/medical-banner-with-doctor-working-laptop.jpg');
 const postImage2 = mediaUrl('images/Blog/medical-banner-with-doctor-wearing-goggles.jpg');
@@ -152,6 +153,15 @@ function BlogRef1() {
       image: franchiseBannerImg,
       id: "medical-coding-franchise-india",
       path: "/medical-coding-franchise-india",
+    },
+    {
+      date: "December 21, 2026",
+      title: "Best Medical Coding Course in Chennai: How to Choose the Right Academy for Your Career?",
+      Comments: "0",
+      info: "Searching for the Best Medical Coding course in Chennai? Join ThoughtFlows online medical coding training with CPC preparation, live chart coding practice and placement support.",
+      image: chennaiBannerImg,
+      id: "best-medical-coding-course-in-chennai",
+      path: "/best-medical-coding-course-in-chennai",
     },
   ];
 

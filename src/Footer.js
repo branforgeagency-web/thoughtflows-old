@@ -174,7 +174,7 @@ const Footer = () => {
                         </ul>
                     </Col>
 
-                    <Col lg={1} className="text-start mb-4 mb-lg-0">
+                    <Col lg={2} className="text-start mb-4 mb-lg-0">
                         <p className="fs-5 fw-bold">Speciality</p>
                         <hr className="text-left" style={{ width: '60px', borderColor: '#FFFFFF' }} />
                         <ul className="list-unstyled">
@@ -209,7 +209,7 @@ const Footer = () => {
                                 <Link to="/revenue-cycle-management-course" className="text-decoration-none text-light relative transition-all duration-300 hover:text-white hover:after:content-[''] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-white hover:after:transition-all hover:after:duration-300">RCM</Link>
                             </li>
                             <li className="mb-3">
-                                <Link to="/rcm-training-in-saudi-arabia" className="text-decoration-none text-light relative transition-all duration-300 hover:text-white hover:after:content-[''] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-white hover:after:transition-all hover:after:duration-300">RCM (Saudi Arabia)</Link>
+                                <Link to="/rcm-training-in-saudi-arabia" className="text-decoration-none text-light relative transition-all duration-300 hover:text-white whitespace-nowrap hover:after:content-[''] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-white hover:after:transition-all hover:after:duration-300">RCM (Saudi Arabia)</Link>
                             </li>
                             <li className="mb-3">
                                 <Link to="/circc" className="text-decoration-none text-light relative transition-all duration-300 hover:text-white hover:after:content-[''] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:w-full hover:after:h-0.5 hover:after:bg-white hover:after:transition-all hover:after:duration-300">CIRCC</Link>

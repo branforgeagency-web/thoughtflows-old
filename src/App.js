@@ -29,6 +29,7 @@ import Blog12 from "./Blog/Blog12";
 import Blog13 from "./Blog/Blog13";
 import Blog14 from "./Blog/Blog14";
 import Blog15 from "./Blog/Blog15";
+import Blog16 from "./Blog/Blog16";
 import CIC from './Courses/CIC';
 import COC from './Courses/COC';
 import CPMA from './Courses/CPMA';
@@ -93,7 +94,8 @@ function AppContent() {
     location.pathname.startsWith('/fy-2027') ||
     location.pathname.startsWith('/best-medical-coding-course-in-india') ||
     location.pathname.startsWith('/medical-coding-course-in-tamilnadu') ||
-    location.pathname.startsWith('/aapc-ceus');
+    location.pathname.startsWith('/aapc-ceus') ||
+    location.pathname.startsWith('/best-medical-coding-course-in-chennai');
   const hideHeaderFooter = false;
 
   // Reset scroll on route change (SPA navigation keeps the previous scroll position otherwise)
@@ -142,6 +144,10 @@ function AppContent() {
         <Route path="/blog/aapc-ceus/" element={<Blog14 />} />
         <Route path="/medical-coding-franchise-india" element={<Blog15 />} />
         <Route path="/medical-coding-franchise-india/" element={<Blog15 />} />
+        <Route path="/best-medical-coding-course-in-chennai" element={<Blog16 />} />
+        <Route path="/best-medical-coding-course-in-chennai/" element={<Blog16 />} />
+        <Route path="/blog/best-medical-coding-course-in-chennai" element={<Blog16 />} />
+        <Route path="/blog/best-medical-coding-course-in-chennai/" element={<Blog16 />} />
         <Route path="/aapc-ceus" element={<Blog14 />} />
         <Route path="/aapc-ceus/" element={<Blog14 />} />
         <Route path="/contact" element={<Contact />} />
