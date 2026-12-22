@@ -14,7 +14,7 @@ const FranchiseCircleBadge = ({ className = "" }) => {
       <Link
         to="/medical-coding-franchise-india"
         aria-label="Explore ThoughtFlows Medical Coding Franchise Opportunities"
-        title="ThoughtFlows Franchise — Partner With Us"
+        title="ThoughtFlows Franchise Opportunity"
         className="group relative flex items-center justify-center w-24 h-24 rounded-full no-underline focus:outline-none"
       >
         {/* Warm champagne-gold ambient aura */}
@@ -84,8 +84,8 @@ const FranchiseCircleBadge = ({ className = "" }) => {
             Franchise
           </span>
           <span className="w-7 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/80 to-transparent my-1" />
-          <span className="text-[7px] font-semibold tracking-[0.22em] uppercase text-amber-100/80 leading-none">
-            Partner
+          <span className="text-[6px] font-semibold tracking-[0.1em] uppercase text-amber-100/80 leading-none">
+            Opportunity
           </span>
         </motion.div>
       </Link>
