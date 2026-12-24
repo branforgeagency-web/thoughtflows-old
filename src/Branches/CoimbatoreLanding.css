@@ -32,6 +32,19 @@
   text-align: left;
 }
 
+.cbe-lp.city-lp-fonts {
+  font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.cbe-lp.city-lp-fonts h1,
+.cbe-lp.city-lp-fonts h2,
+.cbe-lp.city-lp-fonts h3,
+.cbe-lp.city-lp-fonts h4,
+.cbe-lp.city-lp-fonts .cbe-h2,
+.cbe-lp.city-lp-fonts .cbe-h3,
+.cbe-lp.city-lp-fonts .cbe-cta h3 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
 .cbe-lp *,
 .cbe-lp *::before,
 .cbe-lp *::after { box-sizing: border-box; }
@@ -884,6 +897,22 @@
   font-size: 15px;
   color: rgba(230, 246, 248, 0.8);
   text-align: center;
+}
+
+/* Light-background variant of .cbe-path */
+.cbe-path.cbe-path-light li {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.cbe-path.cbe-path-light .cbe-path-step {
+  color: var(--teal-600);
+}
+.cbe-path.cbe-path-light strong {
+  color: var(--ink);
+}
+.cbe-path.cbe-path-light .cbe-path-desc {
+  color: var(--body);
 }
 
 /* Batch cards */

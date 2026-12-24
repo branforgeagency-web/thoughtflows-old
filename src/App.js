@@ -76,6 +76,8 @@ import Kolhapur from './Branches/Kolhapur';
 import Pune from './Branches/Pune';
 import Theni from './Branches/Theni';
 import CoimbatoreLanding from './Branches/CoimbatoreLanding';
+import ChennaiLanding from './Branches/ChennaiLanding';
+import BangaloreLanding from './Branches/BangaloreLanding';
 import KeralaLanding from './Branches/KeralaLanding';
 import HyderabadLanding from './Branches/HyderabadLanding';
 import MaharashtraLanding from './Branches/MaharashtraLanding';
@@ -167,6 +169,11 @@ function AppContent() {
         <Route path='/home' element={<Navigate to="/" replace />} />
         <Route path='/medical-coding-training-coimbatore' element={<CoimbatoreLanding />} />
         <Route path='/medical-coding-training-coimbatore/' element={<CoimbatoreLanding />} />
+        <Route path='/medical-coding-institute-in-chennai' element={<ChennaiLanding />} />
+        <Route path='/medical-coding-institute-in-chennai/' element={<ChennaiLanding />} />
+        <Route path='/medical-coding-course-bangalore' element={<BangaloreLanding />} />
+        <Route path='/medical-coding-course-bangalore/' element={<BangaloreLanding />} />
+        <Route path='/bengaluru' element={<Navigate to="/medical-coding-course-bangalore" replace />} />
         <Route path='/coimbatore' element={<Navigate to="/medical-coding-training-coimbatore" replace />} />
         <Route path='/coimbatore/' element={<Navigate to="/medical-coding-training-coimbatore" replace />} />
         <Route path='/medical-coding-course-coimbatore' element={<Navigate to="/medical-coding-training-coimbatore" replace />} />

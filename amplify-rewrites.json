@@ -1278,6 +1278,36 @@
     "condition": null
   },
   {
+    "source": "/medical-coding-institute-in-chennai",
+    "target": "/medical-coding-institute-in-chennai/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/medical-coding-institute-in-chennai/",
+    "target": "/medical-coding-institute-in-chennai/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/medical-coding-course-bangalore",
+    "target": "/medical-coding-course-bangalore/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/medical-coding-course-bangalore/",
+    "target": "/medical-coding-course-bangalore/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/bengaluru",
+    "target": "/medical-coding-course-bangalore",
+    "status": "301",
+    "condition": null
+  },
+  {
     "source": "/<*>",
     "target": "/index.html",
     "status": "404-200",

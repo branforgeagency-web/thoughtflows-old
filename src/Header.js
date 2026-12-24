@@ -30,6 +30,8 @@ const DropdownMenu = ({ isBranchPage }) => {
         { name: "Pune", path: "/medical-coding-course-pune" },
         { name: "Kolhapur", path: "/Medical-Coding-Training-Kolhapur" },
       ],
+      Chennai: [{ name: "Chennai", path: "/medical-coding-institute-in-chennai" }],
+      Bangalore: [{ name: "Bangalore", path: "/medical-coding-course-bangalore" }],
       Trichy: [{ name: "Trichy", path: "/Career-Focused-Medical-Coding-Trichy" }],
       Salem: [{ name: "Salem", path: "/Future-Ready-Medical-Coding-Salem" }],
       Theni: [{ name: "Theni", path: "/medical-coding-course-theni" }],
@@ -49,7 +51,7 @@ const DropdownMenu = ({ isBranchPage }) => {
   const [openSubMenu, setOpenSubMenu] = useState(null);
 
   // Branches with no dropdown
-  const noDropdown = ["Trichy", "Salem", "Theni", "Vizag", "Tirupati"];
+  const noDropdown = ["Chennai", "Bangalore", "Trichy", "Salem", "Theni", "Vizag", "Tirupati"];
 
   return (
     <div className="relative inline-block">
@@ -200,7 +202,10 @@ const Header = () => {
       '/Innovative-Medical-Coding-Vizag', '/Medical-Coding-Training-Kolhapur',
       '/kolhapur', '/Advanced-Medical-Coding-Pune', '/pune',
       '/medical-coding-course-pune', '/medical-coding-course-pune/',
-      '/medical-coding-course-theni', '/theni'
+      '/medical-coding-course-theni', '/theni',
+      '/medical-coding-institute-in-chennai', '/medical-coding-institute-in-chennai/',
+      '/medical-coding-course-bangalore', '/medical-coding-course-bangalore/',
+      '/bengaluru'
     ];
     return branchPaths.some((p) => p.toLowerCase() === location.pathname.toLowerCase());
   };
@@ -297,6 +302,8 @@ const Header = () => {
       {
         label: "OTHER LOCATIONS",
         courseMenu: [
+          { label: "Chennai (Online)", path: "/medical-coding-institute-in-chennai" },
+          { label: "Bangalore (Online)", path: "/medical-coding-course-bangalore" },
           { label: "Tirupathi", path: "/Expert-Medical-Coding-Tirupathi" },
           { label: "Trichy", path: "/Career-Focused-Medical-Coding-Trichy" },
           { label: "Salem", path: "/Future-Ready-Medical-Coding-Salem" },
