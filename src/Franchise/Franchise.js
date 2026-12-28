@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -18,13 +18,16 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { PopupContext } from "../context/PopupContext";
+import FranchiseEnquiryModal from "./FranchiseEnquiryModal";
 import heroSupportImg from "../images/franchise/franchise-hero-support.jpg";
+import editorialMainImg from "../images/franchise/franchise-editorial-main.jpg";
+import editorialAcademyImg from "../images/franchise/franchise-editorial-academy.jpg";
 import digitalPresenceImg from "../images/franchise/franchise-digital-presence.jpg";
 import trainerTeamImg from "../images/franchise/franchise-trainer-team.jpg";
 import hrTaImg from "../images/franchise/franchise-hr-ta.jpg";
 import bringToCityImg from "../images/franchise/franchise-bring-to-city.jpg";
 import "../Courses/RCM.css";
+import "./FranchiseHero.css";
 
 const schemaMarkup = {
   "@context": "https://schema.org",
@@ -230,7 +233,7 @@ const SectionImage = ({ src, alt }) => (
 );
 
 const Franchise = () => {
-  const { setIsOpen } = useContext(PopupContext);
+  const [franchiseModalOpen, setFranchiseModalOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -256,38 +259,36 @@ const Franchise = () => {
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 
-      {/* ============ 1. HERO BANNER ============ */}
-      <div className="rcm-top-backdrop">
-        <section className="rcm-banner-wrap">
-          <img
-            src={heroSupportImg}
-            alt="Your City, Your Academy, Our Support: ThoughtFlows Medical Coding Franchise Opportunities"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="rcm-banner-overlay absolute inset-0" />
+      {/* ============ 1. HERO BANNER (Light Editorial) ============ */}
+      <section className="franchise-ed-hero" aria-label="ThoughtFlows Franchise Opportunities">
+        <div className="franchise-ed-glow franchise-ed-glow--tr" aria-hidden="true" />
+        <div className="franchise-ed-glow franchise-ed-glow--bl" aria-hidden="true" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 py-12 md:py-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 text-white">
-            <div className="lg:w-8/12">
-              <div className="text-xs sm:text-sm uppercase tracking-widest text-[#7ee3ec] font-semibold mb-2">
-                THOUGHTFLOWS FRANCHISE ECOSYSTEM · FOFO &amp; FOCO MODELS
-              </div>
+        <div className="franchise-ed-inner">
+          <div className="franchise-ed-top">
+            <div className="franchise-ed-pill">
+              ThoughtFlows Franchise Ecosystem · FOFO &amp; FOCO Models
+            </div>
 
-              <h1 className="rcm-h1 text-3xl sm:text-5xl text-white mb-5">
-                Your City, Your Academy, Our Support: Explore ThoughtFlows Medical Coding Franchise Opportunities
-              </h1>
+            <h1 className="franchise-ed-h1">
+              Your City, <em>Your Academy, Our Support:</em> Explore ThoughtFlows Medical Coding Franchise Opportunities
+            </h1>
+          </div>
 
-              <p className="text-base sm:text-lg text-white/95 leading-relaxed mb-4 max-w-3xl">
+          <div className="franchise-ed-grid">
+            <div className="franchise-ed-copy-col">
+              <p className="franchise-ed-lead">
                 What if you could turn your dream of owning an academy into reality with an established education brand supporting you at every step?
               </p>
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-6 max-w-3xl">
+              <p className="franchise-ed-body">
                 With ThoughtFlows Medical Coding Academy, you can explore franchise opportunities across India and build your own academy backed by an established network of 15 branches, a portfolio of 120+ courses, 35,000+ students who have cleared the CPC examination and 30,000+ students placed in reputed companies.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="franchise-ed-actions">
                 <button
                   type="button"
-                  onClick={() => setIsOpen(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-[#f59e0b] hover:bg-[#d97706] text-[#062447] font-semibold shadow-lg border-0 transition-colors"
+                  onClick={() => setFranchiseModalOpen(true)}
+                  className="franchise-ed-btn-primary"
                 >
                   Enquire About Franchise
                   <ArrowUpRight className="w-4 h-4" />
@@ -296,38 +297,88 @@ const Franchise = () => {
                   href="https://wa.me/919384576852"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold shadow-lg no-underline transition-colors"
+                  className="franchise-ed-btn-whatsapp"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   WhatsApp: +91 93845 76852
                 </a>
               </div>
+
+              <div className="franchise-ed-metrics">
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">15+</span>
+                  <span className="franchise-ed-metric-lbl">Branches</span>
+                </div>
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">120+</span>
+                  <span className="franchise-ed-metric-lbl">Courses</span>
+                </div>
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">35,000+</span>
+                  <span className="franchise-ed-metric-lbl">CPC Cleared</span>
+                </div>
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">30,000+</span>
+                  <span className="franchise-ed-metric-lbl">Placed</span>
+                </div>
+              </div>
             </div>
 
-            <div className="lg:w-4/12 flex lg:justify-end w-full">
-              <div className="w-48 h-48 rounded-full bg-white text-[#097D8A] p-4 flex flex-col items-center justify-center text-center shadow-2xl border-4 border-[#7ee3ec]">
-                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#f59e0b]">
-                  ThoughtFlows
-                </span>
-                <span className="text-3xl font-bold text-[#062447] leading-tight my-1">
-                  15+
-                </span>
-                <span className="text-xs font-semibold text-[#0f172a] leading-tight">
-                  Branches Across India
-                  <br />
-                  120+ Courses · 30,000+ Placed
-                </span>
-                <span className="mt-2 px-3 py-0.5 rounded-full bg-[#097D8A] text-white text-[10px] font-semibold uppercase tracking-wider">
-                  FOFO &amp; FOCO
-                </span>
+            <div className="franchise-ed-media-col">
+              <figure className="franchise-ed-photo-main">
+                <img
+                  src={editorialMainImg}
+                  alt="ThoughtFlows Medical Coding Academy Franchise Partner Entrance"
+                />
+              </figure>
+
+              <div className="franchise-ed-side-stack">
+                <figure className="franchise-ed-photo-small">
+                  <img
+                    src={editorialAcademyImg}
+                    alt="ThoughtFlows Medical Coding Academy Classroom Mentorship"
+                    loading="lazy"
+                  />
+                </figure>
+                <div className="franchise-ed-caption-card">
+                  <div className="franchise-ed-caption-kicker">Tier 1, 2 &amp; 3 Cities</div>
+                  <p className="franchise-ed-caption-text">
+                    Turnkey brand, digital marketing, academic, HR &amp; technology support.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <nav className="franchise-ed-subnav" aria-label="Franchise page sections">
+        <div className="franchise-ed-subnav-inner">
+          <a href="#why-partner" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">01</span>
+            <span className="franchise-ed-subnav-lbl">Why Partner</span>
+          </a>
+          <a href="#established-brand" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">02</span>
+            <span className="franchise-ed-subnav-lbl">Established Brand</span>
+          </a>
+          <a href="#marketing-support" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">03</span>
+            <span className="franchise-ed-subnav-lbl">Marketing &amp; Growth</span>
+          </a>
+          <a href="#franchise-models" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">04</span>
+            <span className="franchise-ed-subnav-lbl">FOFO &amp; FOCO</span>
+          </a>
+          <a href="#how-to-apply" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">05</span>
+            <span className="franchise-ed-subnav-lbl">7-Step Process</span>
+          </a>
+        </div>
+      </nav>
 
       {/* ============ 2. INTRO + HERO SUPPORT IMAGE BELOW PARA ============ */}
-      <section className="rcx-section rcx-wrap">
+      <section id="why-partner" className="rcx-section rcx-wrap">
         <div className="max-w-4xl mx-auto">
           <span className="rcx-kicker">Why Partner With Us</span>
           <h2 className="rcx-h2 mb-5">
@@ -348,7 +399,7 @@ const Franchise = () => {
       </section>
 
       {/* ============ 3. MORE THAN A FRANCHISE + 120+ COURSES ============ */}
-      <section className="rcx-section rcx-band-ice">
+      <section id="established-brand" className="rcx-section rcx-band-ice">
         <div className="rcx-wrap space-y-12">
           <div className="max-w-4xl mx-auto">
             <span className="rcx-kicker">Established Brand</span>
@@ -426,7 +477,7 @@ const Franchise = () => {
       </section>
 
       {/* ============ 5. COMPLETE DIGITAL MARKETING & OUTDOOR SUPPORT ============ */}
-      <section className="rcx-section rcx-band-cream">
+      <section id="marketing-support" className="rcx-section rcx-band-cream">
         <div className="rcx-wrap space-y-12">
           <div className="max-w-4xl mx-auto">
             <span className="rcx-kicker">Lead Generation &amp; Branding</span>
@@ -563,7 +614,7 @@ const Franchise = () => {
       </section>
 
       {/* ============ 9. FOFO OR FOCO MODELS + INVESTMENT & CHALLENGES ============ */}
-      <section className="rcx-section rcx-band-cream">
+      <section id="franchise-models" className="rcx-section rcx-band-cream">
         <div className="rcx-wrap space-y-12">
           <div className="max-w-4xl mx-auto">
             <span className="rcx-kicker">Operating Models</span>
@@ -708,7 +759,7 @@ const Franchise = () => {
       </section>
 
       {/* ============ 11. HOW TO BECOME A FRANCHISE PARTNER + TIMELINE ============ */}
-      <section className="rcx-section rcx-band-ice">
+      <section id="how-to-apply" className="rcx-section rcx-band-ice">
         <div className="rcx-wrap">
           <div className="max-w-4xl mx-auto">
             <span className="rcx-kicker">Onboarding Process</span>
@@ -809,7 +860,7 @@ const Franchise = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-              <button type="button" onClick={() => setIsOpen(true)} className="rcx-btn rcx-btn-amber">
+              <button type="button" onClick={() => setFranchiseModalOpen(true)} className="rcx-btn rcx-btn-amber">
                 Apply for Franchise <ArrowUpRight className="w-4 h-4" />
               </button>
               <a
@@ -834,6 +885,11 @@ const Franchise = () => {
           </div>
         </div>
       </section>
+
+      <FranchiseEnquiryModal
+        isOpen={franchiseModalOpen}
+        onClose={() => setFranchiseModalOpen(false)}
+      />
     </div>
   );
 };

@@ -1,0 +1,484 @@
+dialog.franchise-lux-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  width: min(100%, 640px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  overflow: visible;
+  animation: luxDialogFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+dialog.franchise-lux-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.franchise-lux-dialog::backdrop {
+  background: radial-gradient(circle at 50% 30%, rgba(6, 78, 59, 0.45), rgba(2, 6, 23, 0.82));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.franchise-lux-card {
+  position: relative;
+  width: 100%;
+  max-height: calc(100dvh - 28px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow:
+    0 32px 70px -18px rgba(2, 6, 23, 0.58),
+    0 0 0 1px rgba(15, 118, 110, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: luxCardSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.franchise-lux-card::-webkit-scrollbar {
+  display: none;
+}
+
+.franchise-lux-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+}
+
+.franchise-lux-close:hover {
+  background: #064e3b;
+  border-color: #facc15;
+  color: #fef08a;
+  transform: rotate(90deg) scale(1.05);
+}
+
+.franchise-lux-close:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+.franchise-lux-banner {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  background: #064e3b;
+  overflow: hidden;
+}
+
+.franchise-lux-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.franchise-lux-banner::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #064e3b 0%, #0d9488 30%, #eab308 55%, #facc15 70%, #064e3b 100%);
+}
+
+.franchise-lux-body {
+  padding: 16px 26px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.franchise-lux-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.franchise-lux-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(6, 78, 59, 0.08), rgba(234, 179, 8, 0.14));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #065f46;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.franchise-lux-header h1 {
+  margin: 0 0 5px;
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.franchise-lux-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #475569;
+  font-weight: 500;
+}
+
+.franchise-lux-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.franchise-lux-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.franchise-lux-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.franchise-lux-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.franchise-lux-req {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.franchise-lux-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.franchise-lux-input-icon {
+  position: absolute;
+  left: 13px;
+  color: #0f766e;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.franchise-lux-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px 10px 38px;
+  border-radius: 12px;
+  border: 1.5px solid #d7e2df;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: max(1rem, 0.9rem);
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.franchise-lux-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+  font-size: 0.86rem;
+}
+
+.franchise-lux-input:hover {
+  border-color: #99c2bc;
+}
+
+.franchise-lux-input:focus-visible {
+  outline: none;
+  border-color: #0d9488;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16), 0 4px 12px rgba(6, 78, 59, 0.08);
+}
+
+.franchise-lux-input-wrap:focus-within .franchise-lux-input-icon {
+  color: #064e3b;
+  opacity: 1;
+}
+
+.franchise-lux-input:user-invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.franchise-lux-input:user-valid {
+  border-color: #10b981;
+}
+
+/* Segmented Existing Business Toggle */
+.franchise-lux-business-box {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  background: linear-gradient(135deg, #f3faf8 0%, #fefdf7 100%);
+}
+
+.franchise-lux-business-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.franchise-lux-business-title svg {
+  color: #0f766e;
+}
+
+.franchise-lux-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e2ebe8;
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  gap: 4px;
+}
+
+.franchise-lux-seg-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.franchise-lux-seg-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.franchise-lux-seg-option:has(input:checked) {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+  color: #fef9c3;
+  box-shadow: 0 3px 10px rgba(6, 78, 59, 0.28);
+}
+
+.franchise-lux-seg-option:has(input:focus-visible) {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+.franchise-lux-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Signature Luxury CTA */
+.franchise-lux-submit {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+  align-self: center;
+  margin-top: 2px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  background: linear-gradient(135deg, #052e26 0%, #065f46 48%, #0f766e 100%);
+  color: #fefce8;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 26px -8px rgba(6, 78, 59, 0.55),
+    inset 0 1px 0 rgba(254, 240, 138, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.franchise-lux-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(250, 204, 21, 0.22) 50%, transparent 75%);
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
+}
+
+.franchise-lux-submit:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.franchise-lux-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px -8px rgba(6, 78, 59, 0.65),
+    0 0 0 1px rgba(250, 204, 21, 0.7);
+}
+
+.franchise-lux-submit:focus-visible {
+  outline: 3px solid #eab308;
+  outline-offset: 2px;
+}
+
+.franchise-lux-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.franchise-lux-trust {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.franchise-lux-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f7f5;
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  color: #1e293b;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.franchise-lux-trust-pill svg {
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+/* Luxury Success State */
+.franchise-lux-success {
+  padding: 44px 30px;
+  text-align: center;
+  background: radial-gradient(circle at top, #f0fdf9 0%, #ffffff 70%);
+}
+
+.franchise-lux-success-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+  border: 2px solid #facc15;
+  color: #fef08a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px -8px rgba(6, 78, 59, 0.45);
+}
+
+.franchise-lux-success h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.franchise-lux-success p {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+@keyframes luxDialogFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes luxCardSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 575px) {
+  dialog.franchise-lux-dialog {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .franchise-lux-card {
+    border-radius: 20px;
+    max-height: calc(100dvh - 16px);
+  }
+
+  .franchise-lux-body {
+    padding: 16px 18px 20px;
+  }
+
+  .franchise-lux-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .franchise-lux-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .franchise-lux-submit {
+    max-width: 100%;
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -20,15 +20,18 @@ import {
   FaQuestionCircle,
   FaWhatsapp,
 } from "react-icons/fa";
-import { PopupContext } from "../context/PopupContext";
+import FranchiseEnquiryModal from "../Franchise/FranchiseEnquiryModal";
+import "../Franchise/FranchiseHero.css";
 import heroSupportImg from "../images/franchise/franchise-hero-support.jpg";
+import editorialMainImg from "../images/franchise/franchise-editorial-main.jpg";
+import editorialAcademyImg from "../images/franchise/franchise-editorial-academy.jpg";
 import digitalPresenceImg from "../images/franchise/franchise-digital-presence.jpg";
 import trainerTeamImg from "../images/franchise/franchise-trainer-team.jpg";
 import hrTaImg from "../images/franchise/franchise-hr-ta.jpg";
 import bringToCityImg from "../images/franchise/franchise-bring-to-city.jpg";
 
 export default function Blog15() {
-  const { setIsOpen } = useContext(PopupContext);
+  const [franchiseModalOpen, setFranchiseModalOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
@@ -117,102 +120,121 @@ export default function Blog15() {
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 
-      {/* Hero Header - Mobile */}
-      <div
-        style={{
-          width: "auto",
-          background: "linear-gradient(90deg, #112840 50%, #112840 50%)",
-          height: "auto",
-        }}
-        className="lg:hidden"
-      >
-        <div className="py-8 px-4 text-center">
-          <span className="inline-block bg-teal-500 text-gray-900 font-bold text-xs uppercase px-3 py-1 rounded-full mb-3 tracking-wider">
-            Franchise Opportunities · India
-          </span>
-          <h1
-            style={{
-              color: "white",
-              fontSize: "24px",
-              fontWeight: "bold",
-              lineHeight: "1.35",
-            }}
-          >
-            Your City, Your Academy, Our Support: Explore ThoughtFlows Medical Coding Franchise Opportunities
-          </h1>
-          <div className="flex flex-wrap justify-center items-center gap-4 text-gray-300 text-xs mt-4">
-            <span className="flex items-center gap-1">
-              <FaUserEdit className="text-teal-400" /> ThoughtFlows Medical Coding Academy
-            </span>
-            <span className="flex items-center gap-1">
-              <FaShieldAlt className="text-teal-400" /> FOFO &amp; FOCO Models
-            </span>
-            <span className="flex items-center gap-1">
-              <FaCalendarAlt className="text-teal-400" /> December 18, 2026
-            </span>
+      {/* Hero Header (Light Editorial) */}
+      <section className="franchise-ed-hero" aria-label="ThoughtFlows Franchise Opportunities">
+        <div className="franchise-ed-glow franchise-ed-glow--tr" aria-hidden="true" />
+        <div className="franchise-ed-glow franchise-ed-glow--bl" aria-hidden="true" />
+
+        <div className="franchise-ed-inner">
+          <div className="franchise-ed-top">
+            <div className="franchise-ed-pill">
+              ThoughtFlows Franchise Ecosystem · FOFO &amp; FOCO Models
+            </div>
+
+            <h1 className="franchise-ed-h1">
+              Your City, <em>Your Academy, Our Support:</em> Explore ThoughtFlows Medical Coding Franchise Opportunities
+            </h1>
+          </div>
+
+          <div className="franchise-ed-grid">
+            <div className="franchise-ed-copy-col">
+              <p className="franchise-ed-lead">
+                What if you could turn your dream of owning an academy into reality with an established education brand supporting you at every step?
+              </p>
+              <p className="franchise-ed-body">
+                With ThoughtFlows Medical Coding Academy, you can explore franchise opportunities across India and build your own academy backed by an established network of 15 branches, a portfolio of 120+ courses, 35,000+ students who have cleared the CPC examination and 30,000+ students placed in reputed companies.
+              </p>
+
+              <div className="franchise-ed-actions">
+                <button
+                  type="button"
+                  onClick={() => setFranchiseModalOpen(true)}
+                  className="franchise-ed-btn-primary"
+                >
+                  Enquire About Franchise
+                </button>
+                <a
+                  href="https://wa.me/919384576852"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="franchise-ed-btn-whatsapp"
+                >
+                  <FaWhatsapp /> Chat on WhatsApp
+                </a>
+              </div>
+
+              <div className="franchise-ed-metrics">
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">15+</span>
+                  <span className="franchise-ed-metric-lbl">Branches</span>
+                </div>
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">120+</span>
+                  <span className="franchise-ed-metric-lbl">Courses</span>
+                </div>
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">35,000+</span>
+                  <span className="franchise-ed-metric-lbl">CPC Certified</span>
+                </div>
+                <div className="franchise-ed-metric">
+                  <span className="franchise-ed-metric-val">30,000+</span>
+                  <span className="franchise-ed-metric-lbl">Placed</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="franchise-ed-media-col">
+              <figure className="franchise-ed-photo-main">
+                <img
+                  src={editorialMainImg}
+                  alt="ThoughtFlows Medical Coding Academy Franchise Partner Entrance"
+                />
+              </figure>
+
+              <div className="franchise-ed-side-stack">
+                <figure className="franchise-ed-photo-small">
+                  <img
+                    src={editorialAcademyImg}
+                    alt="ThoughtFlows Medical Coding Academy Classroom Mentorship"
+                    loading="lazy"
+                  />
+                </figure>
+                <div className="franchise-ed-caption-card">
+                  <div className="franchise-ed-caption-kicker">Pan-India · Since 2016</div>
+                  <p className="franchise-ed-caption-text">
+                    Digital &amp; SEO, trainer recruitment, HR &amp; placement desk support.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Hero Header - Desktop */}
-      <div
-        style={{
-          width: "auto",
-          background: "linear-gradient(90deg, #112840 50%, #f0f4f8 50%)",
-          height: "auto",
-          justifyContent: "space-between",
-          alignItems: "center",
-          paddingTop: "135px",
-          paddingBottom: "55px",
-          paddingLeft: "60px",
-          paddingRight: "60px",
-        }}
-        className="hidden lg:flex"
-      >
-        <div style={{ width: "50%", paddingRight: "30px" }}>
-          <span className="inline-block bg-teal-500 text-gray-900 font-bold text-xs uppercase px-3 py-1 rounded-full mb-3 tracking-wider">
-            Franchise Opportunities · India
-          </span>
-          <h1
-            style={{
-              color: "white",
-              fontSize: "30px",
-              fontWeight: "bold",
-              lineHeight: "1.35",
-            }}
-          >
-            Your City, Your Academy, Our Support: Explore ThoughtFlows Medical Coding Franchise Opportunities
-          </h1>
-          <div className="flex flex-wrap items-center gap-6 text-gray-300 text-sm mt-4">
-            <span className="flex items-center gap-2">
-              <FaUserEdit className="text-teal-400" /> By ThoughtFlows Medical Coding Academy
-            </span>
-            <span className="flex items-center gap-2">
-              <FaShieldAlt className="text-teal-400" /> FOFO &amp; FOCO Models
-            </span>
-            <span className="flex items-center gap-2">
-              <FaCalendarAlt className="text-teal-400" /> December 18, 2026
-            </span>
-          </div>
+      <nav className="franchise-ed-subnav" aria-label="Franchise page sections">
+        <div className="franchise-ed-subnav-inner">
+          <a href="#intro" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">01</span>
+            <span className="franchise-ed-subnav-lbl">Why Partner</span>
+          </a>
+          <a href="#established-brand" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">02</span>
+            <span className="franchise-ed-subnav-lbl">Established Brand</span>
+          </a>
+          <a href="#digital-marketing" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">03</span>
+            <span className="franchise-ed-subnav-lbl">Marketing &amp; Growth</span>
+          </a>
+          <a href="#fofo-foco" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">04</span>
+            <span className="franchise-ed-subnav-lbl">FOFO &amp; FOCO</span>
+          </a>
+          <a href="#how-to-apply" className="franchise-ed-subnav-item">
+            <span className="franchise-ed-subnav-idx">05</span>
+            <span className="franchise-ed-subnav-lbl">How to Apply</span>
+          </a>
         </div>
-
-        <div
-          style={{
-            background: "white",
-            width: "44%",
-            padding: "28px",
-            borderRadius: "12px",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-          }}
-        >
-          <p className="text-sm text-gray-700 leading-relaxed">
-            What if you could turn your dream of owning an academy into reality with an established education brand supporting you at every step?
-          </p>
-          <p className="text-sm text-gray-700 leading-relaxed mt-3">
-            With ThoughtFlows Medical Coding Academy, you can explore franchise opportunities across India and build your own academy backed by an established network of 15 branches, a portfolio of 120+ courses, 35,000+ students who have cleared the CPC examination and 30,000+ students placed in reputed companies.
-          </p>
-        </div>
-      </div>
+      </nav>
 
       {/* Main Content Layout */}
       <div className="flex flex-col-reverse lg:flex-row">
@@ -834,7 +856,7 @@ export default function Blog15() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setIsOpen(true)}
+                  onClick={() => setFranchiseModalOpen(true)}
                   className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-sm py-2.5 px-5 rounded-lg border-0 transition-colors"
                 >
                   Enquire About Franchise
@@ -906,6 +928,10 @@ export default function Blog15() {
           </div>
         </div>
       </div>
+      <FranchiseEnquiryModal
+        isOpen={franchiseModalOpen}
+        onClose={() => setFranchiseModalOpen(false)}
+      />
     </div>
   );
 }

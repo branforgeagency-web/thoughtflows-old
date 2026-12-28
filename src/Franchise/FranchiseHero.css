@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap');
+
+.franchise-ed-hero {
+  position: relative;
+  width: 100%;
+  padding: clamp(104px, 12vh, 132px) clamp(18px, 4vw, 48px) clamp(48px, 6vh, 72px);
+  background: linear-gradient(165deg, #ffffff 0%, #f4fafb 55%, #e9f6f8 100%);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.franchise-ed-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.franchise-ed-glow--tr {
+  top: -10%;
+  right: -6%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, rgba(21, 174, 187, 0.16) 0%, rgba(21, 174, 187, 0) 70%);
+}
+
+.franchise-ed-glow--bl {
+  bottom: -14%;
+  left: -8%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0) 70%);
+}
+
+.franchise-ed-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* Top Editorial Header */
+.franchise-ed-top {
+  max-width: 900px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.franchise-ed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(9, 125, 138, 0.22);
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #097d8a;
+  box-shadow: 0 4px 14px rgba(11, 58, 102, 0.06);
+  margin-bottom: 18px;
+}
+
+.franchise-ed-h1 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0a2440;
+  margin: 0;
+}
+
+.franchise-ed-h1 em {
+  font-style: italic;
+  color: #097d8a;
+}
+
+/* Editorial Asymmetric Content Grid */
+.franchise-ed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.franchise-ed-copy-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.franchise-ed-lead {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #0f172a;
+  margin: 0;
+}
+
+.franchise-ed-body {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #3c586e;
+  margin: 0;
+}
+
+.franchise-ed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.franchise-ed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background: #097d8a;
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(9, 125, 138, 0.55);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.franchise-ed-btn-primary:hover {
+  background: #07646f;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(9, 125, 138, 0.65);
+}
+
+.franchise-ed-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(10, 36, 64, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a2440;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.franchise-ed-btn-whatsapp:hover {
+  transform: translateY(-2px);
+  border-color: #25d366;
+  background: #ffffff;
+  color: #0a2440;
+}
+
+.franchise-ed-btn-whatsapp svg {
+  color: #16a34a;
+}
+
+.franchise-ed-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(10, 36, 64, 0.1);
+}
+
+.franchise-ed-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.franchise-ed-metric-val {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0a2440;
+  line-height: 1.1;
+}
+
+.franchise-ed-metric-lbl {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #526a7e;
+  margin-top: 4px;
+}
+
+/* Right Editorial Photo Composition */
+.franchise-ed-media-col {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.franchise-ed-photo-main {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(10, 36, 64, 0.08);
+  box-shadow: 0 24px 54px -18px rgba(10, 36, 64, 0.18);
+  aspect-ratio: 4 / 3;
+}
+
+.franchise-ed-photo-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.franchise-ed-photo-main:hover img {
+  transform: scale(1.03);
+}
+
+.franchise-ed-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.franchise-ed-photo-small {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(10, 36, 64, 0.08);
+  box-shadow: 0 18px 40px -16px rgba(10, 36, 64, 0.15);
+  aspect-ratio: 4 / 3;
+}
+
+.franchise-ed-photo-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.franchise-ed-caption-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(9, 125, 138, 0.18);
+  box-shadow: 0 12px 30px -14px rgba(10, 36, 64, 0.12);
+}
+
+.franchise-ed-caption-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #097d8a;
+  margin-bottom: 4px;
+}
+
+.franchise-ed-caption-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #0a2440;
+  margin: 0;
+}
+
+/* Numbered Sub-Nav Strip (matches AboutBanner.js) */
+.franchise-ed-subnav {
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid rgba(16, 42, 67, 0.08);
+  border-bottom: 1px solid rgba(16, 42, 67, 0.08);
+}
+
+.franchise-ed-subnav-inner {
+  display: flex;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.franchise-ed-subnav-item {
+  flex: 1 1 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px 20px;
+  text-align: center;
+  text-decoration: none;
+  color: #0a2440;
+  transition: background-color 0.25s ease;
+}
+
+.franchise-ed-subnav-item + .franchise-ed-subnav-item {
+  border-left: 1px solid rgba(16, 42, 67, 0.06);
+}
+
+.franchise-ed-subnav-item:hover {
+  background-color: rgba(21, 174, 187, 0.06);
+  color: #097d8a;
+}
+
+.franchise-ed-subnav-idx {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(16, 42, 67, 0.45);
+  margin-bottom: 6px;
+}
+
+.franchise-ed-subnav-lbl {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0a2440;
+}
+
+@media (max-width: 1023px) {
+  .franchise-ed-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .franchise-ed-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .franchise-ed-media-col {
+    grid-template-columns: 1fr;
+  }
+
+  .franchise-ed-subnav-inner {
+    flex-wrap: wrap;
+  }
+
+  .franchise-ed-subnav-item {
+    flex: 1 1 50%;
+    padding: 16px 10px;
+    border-top: 1px solid rgba(16, 42, 67, 0.06);
+  }
+}

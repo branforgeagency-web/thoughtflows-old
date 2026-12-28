@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { mediaUrl } from '../config/media';
 import franchiseBannerImg from '../images/franchise/franchise-hero-support.jpg';
 import chennaiBannerImg from '../images/Blog/best-medical-coding-course-in-chennai/hero-banner.jpg';
+import bangaloreCompaniesBannerImg from '../images/Blog/medical-coding-companies-in-bangalore/bangalore-companies-hero.jpg';
 const blogImage = mediaUrl('images/Blog/blog.jpg');
 const postImage1 = mediaUrl('images/Blog/medical-banner-with-doctor-working-laptop.jpg');
 const postImage2 = mediaUrl('images/Blog/medical-banner-with-doctor-wearing-goggles.jpg');
@@ -162,6 +163,13 @@ function BlogRef1() {
       image: chennaiBannerImg,
       id: "best-medical-coding-course-in-chennai",
       path: "/best-medical-coding-course-in-chennai",
+    },
+    {
+      date: "December 24, 2026",
+      title: "Medical Coding Companies in Bangalore: Salary, Freshers & How to Get Hired (2027)",
+      info: "Explore medical coding companies in Bangalore, fresher salary ranges and how to get hired. Prepare with online training from ThoughtFlows Academy.",
+      image: bangaloreCompaniesBannerImg,
+      id: "medical-coding-companies-in-bangalore",
     },
   ];
 

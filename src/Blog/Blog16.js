@@ -3,12 +3,9 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
-  FaCalendarAlt,
-  FaUserEdit,
   FaCheckCircle,
   FaBookMedical,
   FaGraduationCap,
-  FaShieldAlt,
   FaPhoneAlt,
   FaLaptopMedical,
   FaAward,
@@ -20,6 +17,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { PopupContext } from "../context/PopupContext";
+import CityBlogHero from "./CityBlogHero";
 import heroBannerImg from "../images/Blog/best-medical-coding-course-in-chennai/hero-banner.jpg";
 import whyThoughtflowsImg from "../images/Blog/best-medical-coding-course-in-chennai/why-thoughtflows-chennai.jpg";
 import cpcCpmaTrainersImg from "../images/Blog/best-medical-coding-course-in-chennai/cpc-cpma-trainers.jpg";
@@ -165,105 +163,39 @@ export default function Blog16() {
         <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
       </Helmet>
 
-      {/* Hero Header - Mobile */}
-      <div className="lg:hidden bg-[#112840] text-white px-5 pt-28 pb-8">
-        <span className="inline-block bg-teal-500 text-gray-900 font-bold text-xs uppercase px-3 py-1 rounded-full mb-3 tracking-wider">
-          Chennai Career Guide
-        </span>
-        <h1 className="text-2xl font-bold leading-snug">
-          Best Medical Coding Course in Chennai: How to Choose the Right Academy for Your Career?
-        </h1>
-        <div className="flex flex-wrap items-center gap-4 text-gray-300 text-xs mt-4">
-          <span className="flex items-center gap-1">
-            <FaUserEdit className="text-teal-400" /> ThoughtFlows Medical Coding Academy
-          </span>
-          <span className="flex items-center gap-1">
-            <FaCalendarAlt className="text-teal-400" /> December 21, 2026
-          </span>
-        </div>
-        <div className="bg-white text-gray-700 rounded-xl p-4 mt-5 text-sm leading-relaxed space-y-2">
-          <p>
-            Thinking about a career in medical coding but not sure which school in Chennai to attend? There are many schools offering various courses in medical coding, to prepare you to take the CPC exam, and to assist with job placement. It can be very confusing trying to decide which one is best for you. Each school has different things to offer, but ultimately, you need to find one that will best prepare you for a career in medical coding.
-          </p>
-          <p>
-            Before choosing the <strong>Best Medical Coding course in Chennai</strong>, there is something important you should understand. A good medical coding academy should offer more than classroom lessons. It should help you understand medical concepts, develop practical coding knowledge, prepare for professional certifications and guide you towards employment opportunities.
-          </p>
-        </div>
-      </div>
-
-      {/* Hero Header - Desktop */}
-      <div
-        style={{
-          width: "auto",
-          background: "linear-gradient(90deg, #112840 50%, #f0f4f8 50%)",
-          height: "auto",
-          justifyContent: "space-between",
-          alignItems: "center",
-          paddingTop: "135px",
-          paddingBottom: "55px",
-          paddingLeft: "60px",
-          paddingRight: "60px",
-        }}
-        className="hidden lg:flex"
-      >
-        <div style={{ width: "50%", paddingRight: "30px" }}>
-          <span className="inline-block bg-teal-500 text-gray-900 font-bold text-xs uppercase px-3 py-1 rounded-full mb-3 tracking-wider">
-            Chennai Career Guide
-          </span>
-          <h1
-            style={{
-              color: "white",
-              fontSize: "30px",
-              fontWeight: "bold",
-              lineHeight: "1.35",
-            }}
-          >
-            Best Medical Coding Course in Chennai: How to Choose the Right Academy for Your Career?
-          </h1>
-          <div className="flex flex-wrap items-center gap-6 text-gray-300 text-sm mt-4">
-            <span className="flex items-center gap-2">
-              <FaUserEdit className="text-teal-400" /> By ThoughtFlows Medical Coding Academy
-            </span>
-            <span className="flex items-center gap-2">
-              <FaShieldAlt className="text-teal-400" /> Verified Career Guide
-            </span>
-            <span className="flex items-center gap-2">
-              <FaCalendarAlt className="text-teal-400" /> December 21, 2026
-            </span>
-          </div>
-        </div>
-
-        <div
-          style={{
-            background: "white",
-            width: "44%",
-            padding: "28px",
-            borderRadius: "12px",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-          }}
-        >
-          <p className="text-sm text-gray-700 leading-relaxed">
-            Thinking about a career in medical coding but not sure which school in Chennai to attend? There are many schools offering various courses in medical coding, to prepare you to take the CPC exam, and to assist with job placement. It can be very confusing trying to decide which one is best for you. Each school has different things to offer, but ultimately, you need to find one that will best prepare you for a career in medical coding.
-          </p>
-          <p className="text-sm text-gray-700 leading-relaxed mt-3">
-            Before choosing the <strong>Best Medical Coding course in Chennai</strong>, there is something important you should understand. A good medical coding academy should offer more than classroom lessons. It should help you understand medical concepts, develop practical coding knowledge, prepare for professional certifications and guide you towards employment opportunities.
-          </p>
-        </div>
-      </div>
+      <CityBlogHero
+        theme="chennai"
+        breadcrumb="Chennai career guide"
+        title="Best Medical Coding Course in Chennai:"
+        subtitle="How to Choose the Right Academy for Your Career?"
+        lead="What to check before you join: trainers, CPC preparation, live chart practice, online classes and placement support."
+        byline="By ThoughtFlows Medical Coding Academy, December 21, 2026"
+        photo="images/Interiors/hopes/hopes-photo-06.jpg"
+        photoAlt="Reception at the ThoughtFlows Hopes branch, with a lit wave ceiling and a Tamil welcome on the desk"
+        photoCaption="ThoughtFlows Hopes branch, Coimbatore"
+        ctaLabel="Enquire About Online Batch"
+        onCta={() => setIsOpen(true)}
+        links={[
+          { id: "comparison", label: "Compare academies", hint: "What to look for, point by point" },
+          { id: "online-chennai", label: "Online classes", hint: "How Chennai students can join" },
+          { id: "placement-support", label: "Placement assistance", hint: "Career support after training" },
+        ]}
+      />
 
       {/* Main Content Layout */}
       <div className="flex flex-col-reverse lg:flex-row">
         {/* Left Container - Main Article */}
         <div className="w-full lg:w-3/4 bg-gray-100 p-4 md:p-8">
           <div className="max-w-4xl mx-auto space-y-6">
-            {/* Hero Image */}
-            <div>
-              <img
-                src={heroBannerImg}
-                alt="Best Medical Coding Institute in Chennai: How to Choose the Right Academy for Your Career?"
-                className="w-full rounded-2xl shadow-lg object-cover"
-              />
-            </div>
+            {/* Introduction */}
+            <section className="bg-white p-6 md:p-8 rounded-xl shadow-sm space-y-4">
+              <p className="text-base text-gray-700 leading-relaxed text-justify">
+                Thinking about a career in medical coding but not sure which school in Chennai to attend? There are many schools offering various courses in medical coding, to prepare you to take the CPC exam, and to assist with job placement. It can be very confusing trying to decide which one is best for you. Each school has different things to offer, but ultimately, you need to find one that will best prepare you for a career in medical coding.
+              </p>
+              <p className="text-base text-gray-700 leading-relaxed text-justify">
+                Before choosing the <strong>Best Medical Coding course in Chennai</strong>, there is something important you should understand. A good medical coding academy should offer more than classroom lessons. It should help you understand medical concepts, develop practical coding knowledge, prepare for professional certifications and guide you towards employment opportunities.
+              </p>
+            </section>
 
             {/* Intro Continuation */}
             <section className="bg-white p-6 md:p-8 rounded-xl shadow-sm space-y-4">

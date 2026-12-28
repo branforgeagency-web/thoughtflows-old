@@ -1308,6 +1308,24 @@
     "condition": null
   },
   {
+    "source": "/medical-coding-course-bangalore-online",
+    "target": "/medical-coding-course-bangalore",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/blog/medical-coding-companies-in-bangalore",
+    "target": "/blog/medical-coding-companies-in-bangalore/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/blog/medical-coding-companies-in-bangalore/",
+    "target": "/blog/medical-coding-companies-in-bangalore/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
     "source": "/<*>",
     "target": "/index.html",
     "status": "404-200",

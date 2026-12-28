@@ -1,0 +1,257 @@
+/* Banner for the Chennai and Bangalore blog posts (CityBlogHero.js) */
+.city-hero {
+  --hero-bg: #ffc83d;
+  --hero-ink: #4a1410;
+  --hero-accent: #a3201a;
+  --hero-btn-ink: #fff;
+  background: #fff;
+  color: var(--hero-ink);
+}
+.city-hero--bangalore {
+  --hero-bg: #2a0633;
+  --hero-ink: #fff;
+  --hero-accent: #ff5fb0;
+  --hero-btn-ink: #2a0633;
+}
+
+.city-hero__stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+.city-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 20px 8px;
+}
+
+.city-hero__crumbs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--hero-ink);
+}
+.city-hero .city-hero__crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.city-hero .city-hero__title {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.2rem, 1.35rem + 2.7vw, 3.7rem) !important;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.city-hero .city-hero__subtitle {
+  display: block;
+  margin-top: 14px;
+  font-family: "DM Sans", Arial, Helvetica, sans-serif;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--hero-accent);
+}
+.city-hero__lead {
+  max-width: 54ch;
+  margin: 18px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hero-ink);
+}
+
+.city-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.city-hero .city-hero__cta,
+.city-hero .city-hero__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+.city-hero .city-hero__cta {
+  border: 0;
+  background: var(--hero-accent);
+  color: var(--hero-btn-ink);
+}
+.city-hero .city-hero__cta:hover {
+  background: var(--hero-ink);
+}
+.city-hero.city-hero--bangalore .city-hero__actions .city-hero__whatsapp:hover {
+  color: #2a0633;
+}
+.city-hero .city-hero__whatsapp {
+  border: 2px solid var(--hero-ink);
+  color: var(--hero-ink);
+}
+.city-hero .city-hero__whatsapp:hover {
+  background: #fff;
+}
+.city-hero a:focus-visible,
+.city-hero button:focus-visible {
+  outline: 3px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+.city-hero__byline {
+  margin: 22px 0 0;
+  font-size: 14px;
+  color: var(--hero-ink);
+}
+
+/* Real photo of our academy: under the text on phones, right side on desktop */
+.city-hero__figure {
+  position: relative;
+  margin: 20px 0 0;
+}
+.city-hero .city-hero__photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(300px, 78vw, 560px);
+  object-fit: cover;
+}
+.city-hero--chennai .city-hero__photo {
+  border-top-left-radius: 38vw;
+  object-position: 88% 50%;
+}
+.city-hero--bangalore .city-hero__photo {
+  object-position: 45% 50%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 26%);
+}
+.city-hero__caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(15, 15, 20, 0.78);
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Shortcuts to the sections readers look for most */
+.city-hero__jump {
+  border-bottom: 1px solid #d5e3e5;
+  background: #fff;
+}
+.city-hero__jump ul {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 20px;
+  list-style: none;
+}
+.city-hero__jump li + li {
+  border-top: 1px solid #d5e3e5;
+}
+.city-hero .city-hero__jump a {
+  display: block;
+  padding: 16px 0;
+  color: #2b1230;
+  text-decoration: none;
+}
+.city-hero .city-hero__jump strong {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700 !important;
+}
+.city-hero__jump span {
+  font-size: 0.9375rem;
+  color: #4a666b;
+}
+.city-hero__jump a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 640px) {
+  .city-hero__inner {
+    padding-inline: 32px;
+  }
+  .city-hero__jump ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 32px;
+  }
+  .city-hero__jump li + li {
+    border-top: 0;
+    border-left: 1px solid #d5e3e5;
+  }
+  .city-hero .city-hero__jump a {
+    height: 100%;
+    padding: 20px 24px;
+  }
+  .city-hero .city-hero__jump li:first-child a {
+    padding-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .city-hero__stage {
+    display: flex;
+    align-items: center;
+    min-height: clamp(660px, 48vw, 860px);
+  }
+  .city-hero__inner {
+    width: 100%;
+    padding: 124px 48px 56px;
+  }
+  .city-hero__copy {
+    width: 45%;
+  }
+  .city-hero__figure {
+    position: absolute;
+    inset: 0 0 0 auto;
+    margin: 0;
+  }
+  .city-hero .city-hero__photo {
+    height: 100%;
+  }
+  .city-hero--chennai .city-hero__figure {
+    width: 51%;
+  }
+  .city-hero--chennai .city-hero__photo {
+    border-top-left-radius: 26vw;
+  }
+  .city-hero--bangalore .city-hero__figure {
+    width: 68%;
+  }
+  .city-hero--bangalore .city-hero__photo {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.35) 20%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.35) 20%, #000 42%);
+  }
+  .city-hero__caption {
+    bottom: 20px;
+    left: 24px;
+  }
+  .city-hero--bangalore .city-hero__caption {
+    left: 40%;
+  }
+  .city-hero__jump ul {
+    padding: 0 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-hero .city-hero__cta,
+  .city-hero .city-hero__whatsapp {
+    transition: none;
+  }
+}
