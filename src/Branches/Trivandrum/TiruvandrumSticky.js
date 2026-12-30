@@ -33,7 +33,7 @@ function TiruvandrumSticky() {
             <div className="lux-stack-item">
               <h3>Placement Support &amp; Career Growth</h3>
               <p>
-                With 35,000+ students trained and 25,000+ career placements supported, our dedicated placement team assists with resume building, interview preparation, mock interviews, HR guidance, and job referral support across hospitals, RCM companies, and global healthcare markets.
+                With 40,000+ students trained and 35,000+ career placements supported, our dedicated placement team assists with resume building, interview preparation, mock interviews, HR guidance, and job referral support across hospitals, RCM companies, and global healthcare markets.
               </p>
             </div>
           </div>

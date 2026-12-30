@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 
 const STATS = [
-  { key: "count1", target: 35000, label: "Training" },
-  { key: "count2", target: 30000, label: "Placements" },
+  { key: "count1", target: 40000, label: "Training" },
+  { key: "count2", target: 35000, label: "Placements" },
   { key: "count3", target: 49, label: "Courses" },
   { key: "count4", target: 14, label: "Branch" },
 ];

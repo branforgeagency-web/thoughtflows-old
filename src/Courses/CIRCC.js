@@ -131,7 +131,7 @@ const examPrep = [
 const whyThoughtFlows = [
   { title: "AAPC Approved Provider", desc: "ThoughtFlows is listed on the AAPC website as an approved school to offer coding instruction to the public.", icon: Award },
   { title: "Years of Experience Teaching Medical Coding", desc: "Since 2016, ThoughtFlows has been offering coding classes in many locations to assist coding professionals at all levels of their career.", icon: GraduationCap },
-  { title: "Large Student Body", desc: "To date, over 35,000 students have attended one of ThoughtFlows’ coding classes, and more than 30,000 have found employment in the field of medical coding.", icon: Users },
+  { title: "Large Student Body", desc: "To date, over 40,000 students have attended one of ThoughtFlows’ coding classes, and more than 35,000 have found employment in the field of medical coding.", icon: Users },
   { title: "CIRCC Preparation", desc: "The 45-day CIRCC course of study consists of 12 modules of instruction, along with hands-on coding and practice tests. Certified Interventional Radiology Cardiovascular Coder training at ThoughtFlows helps learners prepare to sit for the CIRCC exam.", icon: ClipboardList },
 ];
 const bentoTints = ["rcx-tint-teal", "rcx-tint-cream", "rcx-tint-sky", "rcx-tint-mint"];

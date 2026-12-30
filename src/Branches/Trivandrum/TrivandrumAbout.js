@@ -13,7 +13,7 @@ function TrivandrumAbout() {
         accent="Trivandrum?"
       >
         <p>
-          ThoughtFlows is committed to helping students build successful careers in the healthcare industry through industry-focused training and career development support. With 35,000+ students trained and 25,000+ career placements and transitions supported, the academy has established itself as a trusted name in Medical Coding education.
+          ThoughtFlows is committed to helping students build successful careers in the healthcare industry through industry-focused training and career development support. With 40,000+ students trained and 35,000+ career placements and transitions supported, the academy has established itself as a trusted name in Medical Coding education.
         </p>
         <p>
           Students benefit from experienced trainers, practical coding sessions, CPC certification guidance, interview preparation, flexible learning options, and placement-focused training. Many students looking for Medical Coding Training in Kerala choose ThoughtFlows because of its structured learning approach, career-focused support, and commitment to student success.

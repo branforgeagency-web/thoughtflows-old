@@ -69,7 +69,7 @@ const Counters = () => {
                                 <span className="tfpr-plus-badge" aria-hidden="true">+</span>
                             </div>
                             <strong className="tfpr-card-num">
-                                {inView && !reduce ? <CountUp start={0} end={30000} separator="," duration={2.4} /> : '30,000'}+
+                                {inView && !reduce ? <CountUp start={0} end={35000} separator="," duration={2.4} /> : '35,000'}+
                             </strong>
                             <span className="tfpr-card-sub">Placements</span>
                             <span className="tfpr-card-foot">
@@ -98,7 +98,7 @@ const Counters = () => {
                                 <span className="tfpr-plus-badge tfpr-plus-badge--coral" aria-hidden="true">+</span>
                             </div>
                             <strong className="tfpr-card-num">
-                                {inView && !reduce ? <CountUp start={0} end={35000} separator="," duration={2.4} /> : '35,000'}+
+                                {inView && !reduce ? <CountUp start={0} end={40000} separator="," duration={2.4} /> : '40,000'}+
                             </strong>
                             <span className="tfpr-card-sub">Students Trained</span>
                             <span className="tfpr-card-foot">

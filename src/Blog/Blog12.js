@@ -1235,7 +1235,7 @@ export default function Blog12() {
                     <FaAward className="text-teal-600" /> Verifiable 10-Year Track Record
                   </h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Over <strong>10+ years of operation</strong>, training more than <strong>35,000+ graduates</strong> with over <strong>30,000+ confirmed placements</strong>. This roughly 6-in-7 placement ratio is the exact metric you should demand from any institute.
+                    Over <strong>10+ years of operation</strong>, training more than <strong>40,000+ graduates</strong> with over <strong>35,000+ confirmed placements</strong>. This roughly 6-in-7 placement ratio is the exact metric you should demand from any institute.
                   </p>
                 </div>
 
@@ -1318,7 +1318,7 @@ export default function Blog12() {
                 The right medical coding course in India is the one that answers every question in the checklist above without hedging or evading. Judge an academy on certified trainer credentials, realistic chart practice, transparent all-inclusive fee documentation, and dedicated placement staffing — not on billboard slogans.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed text-justify mb-6">
-                On those empirical benchmarks, <strong>ThoughtFlows Medical Coding Academy</strong> puts its credentials on the table: 10+ years of operational excellence, over 35,000+ students trained, 30,000+ placed graduates, 11 AAPC credential pathways, 9 specialty tracks, and 14 modern campus branches across Tamil Nadu, Telangana, Kerala, and Maharashtra.
+                On those empirical benchmarks, <strong>ThoughtFlows Medical Coding Academy</strong> puts its credentials on the table: 10+ years of operational excellence, over 40,000+ students trained, 35,000+ placed graduates, 11 AAPC credential pathways, 9 specialty tracks, and 14 modern campus branches across Tamil Nadu, Telangana, Kerala, and Maharashtra.
               </p>
 
               {/* High-Conversion CTA Box */}
@@ -1383,7 +1383,7 @@ export default function Blog12() {
                 ThoughtFlows Medical Coding
               </h4>
               <p className="text-xs text-gray-600 mb-4 leading-relaxed">
-                AAPC Certified Trainers • 14 Branches across India • 30,000+ Placements • 100% Transparent Fee.
+                AAPC Certified Trainers • 14 Branches across India • 35,000+ Placements • 100% Transparent Fee.
               </p>
               <Link
                 to="/cpc"

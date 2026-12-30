@@ -316,5 +316,5 @@ export const galleryStats = [
   { value: "7", label: "Campuses Pictured" },
   { value: "100+", label: "Hands-on Workshops" },
   { value: "50+", label: "Seminars & Events" },
-  { value: "25,000+", label: "Certified Coders" },
+  { value: "40,000+", label: "Certified Coders" },
 ];

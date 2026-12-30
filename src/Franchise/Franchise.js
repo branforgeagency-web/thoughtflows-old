@@ -46,7 +46,7 @@ const schemaMarkup = {
       url: "https://thoughtflows.in/franchise",
       name: "ThoughtFlows Medical Coding Franchise Opportunities | FOFO & FOCO Models",
       description:
-        "Explore ThoughtFlows Medical Coding Academy franchise opportunities across Tier 1, Tier 2 and Tier 3 cities in India. Backed by 15 branches, 120+ courses, 35,000+ CPC successes and 30,000+ placements.",
+        "Explore ThoughtFlows Medical Coding Academy franchise opportunities across Tier 1, Tier 2 and Tier 3 cities in India. Backed by 15 branches, 120+ courses, 40,000+ CPC successes and 35,000+ placements.",
       isPartOf: { "@id": "https://thoughtflows.in/#organization" },
     },
     {
@@ -245,7 +245,7 @@ const Franchise = () => {
         <title>ThoughtFlows Medical Coding Franchise Opportunities | FOFO &amp; FOCO</title>
         <meta
           name="description"
-          content="Explore ThoughtFlows Medical Coding Academy franchise opportunities across India. Backed by 15 branches, 120+ courses, 35,000+ CPC successes and 30,000+ placements."
+          content="Explore ThoughtFlows Medical Coding Academy franchise opportunities across India. Backed by 15 branches, 120+ courses, 40,000+ CPC successes and 35,000+ placements."
         />
         <link rel="canonical" href="https://thoughtflows.in/franchise" />
         <meta property="og:type" content="website" />
@@ -281,7 +281,7 @@ const Franchise = () => {
                 What if you could turn your dream of owning an academy into reality with an established education brand supporting you at every step?
               </p>
               <p className="franchise-ed-body">
-                With ThoughtFlows Medical Coding Academy, you can explore franchise opportunities across India and build your own academy backed by an established network of 15 branches, a portfolio of 120+ courses, 35,000+ students who have cleared the CPC examination and 30,000+ students placed in reputed companies.
+                With ThoughtFlows Medical Coding Academy, you can explore franchise opportunities across India and build your own academy backed by an established network of 15 branches, a portfolio of 120+ courses, 40,000+ students who have cleared the CPC examination and 35,000+ students placed in reputed companies.
               </p>
 
               <div className="franchise-ed-actions">
@@ -314,11 +314,11 @@ const Franchise = () => {
                   <span className="franchise-ed-metric-lbl">Courses</span>
                 </div>
                 <div className="franchise-ed-metric">
-                  <span className="franchise-ed-metric-val">35,000+</span>
+                  <span className="franchise-ed-metric-val">40,000+</span>
                   <span className="franchise-ed-metric-lbl">CPC Cleared</span>
                 </div>
                 <div className="franchise-ed-metric">
-                  <span className="franchise-ed-metric-val">30,000+</span>
+                  <span className="franchise-ed-metric-val">35,000+</span>
                   <span className="franchise-ed-metric-lbl">Placed</span>
                 </div>
               </div>
@@ -843,7 +843,7 @@ const Franchise = () => {
               </p>
               <p>ThoughtFlows brings these elements together through its franchise ecosystem.</p>
               <p>
-                With 15 branches across India, a portfolio of 120+ courses, 35,000+ CPC examination successes and 30,000+ student placements, we offer an opportunity to build your own academy with the backing of an established education network.
+                With 15 branches across India, a portfolio of 120+ courses, 40,000+ CPC examination successes and 35,000+ student placements, we offer an opportunity to build your own academy with the backing of an established education network.
               </p>
               <p>
                 Our vision goes beyond expanding the number of branches. It is about building a wider network of medical coding education institutions supported by a consistent academic and business ecosystem.

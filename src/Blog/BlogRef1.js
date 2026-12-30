@@ -150,7 +150,7 @@ function BlogRef1() {
       date: "December 18, 2026",
       title: "Your City, Your Academy, Our Support: Explore ThoughtFlows Medical Coding Franchise Opportunities",
       Comments: "0",
-      info: "Explore ThoughtFlows Medical Coding Academy FOFO and FOCO franchise opportunities across India—backed by 15 branches, 120+ courses, 35,000+ CPC successes and 30,000+ placements.",
+      info: "Explore ThoughtFlows Medical Coding Academy FOFO and FOCO franchise opportunities across India—backed by 15 branches, 120+ courses, 40,000+ CPC successes and 35,000+ placements.",
       image: franchiseBannerImg,
       id: "medical-coding-franchise-india",
       path: "/medical-coding-franchise-india",

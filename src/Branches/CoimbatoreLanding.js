@@ -242,8 +242,8 @@ const CoimbatoreLanding = () => {
   };
 
   const heroStats = [
-    { num: "35,000+", label: "students trained" },
-    { num: "30,000+", label: "students placed" },
+    { num: "40,000+", label: "students trained" },
+    { num: "35,000+", label: "students placed" },
     { num: "90", label: "courses" },
     { num: "3", label: "branches in Coimbatore" }
   ];
@@ -398,7 +398,7 @@ const CoimbatoreLanding = () => {
               ))}
             </div>
             <p className="cbe-lux-intro-lead" style={{ marginBottom: 14, color: '#334155', lineHeight: 1.7 }}>
-              Located in Saravanampatti, Hopes, and Gandhipuram, we offer in-person medical coding classes in Coimbatore. To date, we have trained over 35,000 students and employed over 30,000 of them. Our classes cover ICD-10-CM, CPT, and HCPCS Level II, and help students prepare for the AAPC CPC Certification Exam. The courses are open to students from life sciences, nursing, pharmacy, and allied health professions. Including this course, we offer a host of other services including free demo classes.
+              Located in Saravanampatti, Hopes, and Gandhipuram, we offer in-person medical coding classes in Coimbatore. To date, we have trained over 40,000 students and employed over 35,000 of them. Our classes cover ICD-10-CM, CPT, and HCPCS Level II, and help students prepare for the AAPC CPC Certification Exam. The courses are open to students from life sciences, nursing, pharmacy, and allied health professions. Including this course, we offer a host of other services including free demo classes.
             </p>
             <p className="cbe-intro-text">
               The three types of candidates who want to do a medical coding course in Coimbatore are as follows. First, graduates of B.Sc. or B.Pharm. who do not have a job linked to their degree. Second, lab technicians and nurses who wish to give up their job which involves rotation of shifts. Third, employees working in a Coimbatore BPO who wishes to earn based on their skill rather than time.
@@ -657,7 +657,7 @@ const CoimbatoreLanding = () => {
               <div className="cbe-media-tag">
                 <span>💼</span>
                 <div>
-                  <small>30,000+ Students Placed</small>
+                  <small>35,000+ Students Placed</small>
                   <strong>Continuous Year-Round Healthcare MNC Recruitment</strong>
                 </div>
               </div>

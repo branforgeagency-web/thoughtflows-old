@@ -345,7 +345,7 @@ export default function Spotlight() {
                 </div>
 
                 <p className="tf-spotlight-note" ref={(el) => (lineRefs.current[2] = el)}>
-                    25,000+ students placed in top healthcare companies across India.
+                    35,000+ students placed in top healthcare companies across India.
                 </p>
             </div>
         </div>

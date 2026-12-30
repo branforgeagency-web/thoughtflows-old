@@ -54,8 +54,8 @@ const BangaloreLanding = () => {
   }, []);
 
   const heroStats = [
-    { num: '35,000+', label: 'Students Trained', icon: Users },
-    { num: '30,000+', label: 'Placement Achievements', icon: Award },
+    { num: '40,000+', label: 'Students Trained', icon: Users },
+    { num: '35,000+', label: 'Placement Achievements', icon: Award },
     { num: '90+', label: 'Courses', icon: BookOpen },
     { num: 'Since 2016', label: 'Proven Track Record', icon: Calendar },
   ];

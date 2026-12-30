@@ -61,8 +61,8 @@ const HopesBanner = () => {
           <div className="cbe-lux-footer-bar">
             <div className="cbe-lux-trust-items">
               <span className="cbe-lux-trust-item"><MapPin size={17} /> Hopes, Coimbatore</span>
-              <span className="cbe-lux-trust-item"><Building2 size={17} /> 35,000+ Students Trained</span>
-              <span className="cbe-lux-trust-item"><ShieldCheck size={17} /> 30,000+ Placements · 49+ Courses</span>
+              <span className="cbe-lux-trust-item"><Building2 size={17} /> 40,000+ Students Trained</span>
+              <span className="cbe-lux-trust-item"><ShieldCheck size={17} /> 35,000+ Placements · 49+ Courses</span>
             </div>
             <Link to="/medical-coding-training-coimbatore" className="cbe-lux-explore-btn">
               Explore All Branches <ArrowRight size={15} />

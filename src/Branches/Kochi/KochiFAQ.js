@@ -74,7 +74,7 @@ const KochiFAQ = () => {
     },
     {
       question: "Does ThoughtFlows provide placement support in Kochi?",
-      answer: "Yes. Students of our medical coding course in Kochi get full placement support, including resume building, interview preparation and dedicated HR guidance. With 30,000+ students already placed, we connect learners with healthcare and RCM companies in Kochi, across Kerala, the rest of India and abroad."
+      answer: "Yes. Students of our medical coding course in Kochi get full placement support, including resume building, interview preparation and dedicated HR guidance. With 35,000+ students already placed, we connect learners with healthcare and RCM companies in Kochi, across Kerala, the rest of India and abroad."
     },
     {
       question: "Are online classes available for students outside Kochi?",

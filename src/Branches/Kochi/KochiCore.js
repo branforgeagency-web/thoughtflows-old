@@ -5,8 +5,8 @@ import { LuxSection, LuxSplit, LuxHead, LuxValues } from "../common/LuxSections"
 
 function KochiCore() {
   const stats = [
-    { value: "35,000+", label: "Students Certified" },
-    { value: "30,000+", label: "Students Placed" },
+    { value: "40,000+", label: "Students Certified" },
+    { value: "35,000+", label: "Students Placed" },
     { value: "14", label: "Branches Across India" },
   ];
 
@@ -16,7 +16,7 @@ function KochiCore() {
     { icon: ClipboardCheck, title: "Complete CPC Exam Preparation", text: "Structured CPC exam coaching that covers every section of the exam, with tips and strategies to help you clear it with confidence." },
     { icon: Timer, title: "Mock Exams", text: "Regular mock exams under real exam conditions to test your readiness and improve your score before the actual CPC exam." },
     { icon: Users, title: "Dedicated HR Support", text: "Our HR team guides you with resume building, interview preparation and career counselling, so you're confident when facing recruiters." },
-    { icon: Globe2, title: "Placement Support in India & Worldwide", text: "With 30,000+ students already placed, we connect you with healthcare and RCM companies in Kochi, across Kerala, India and worldwide." },
+    { icon: Globe2, title: "Placement Support in India & Worldwide", text: "With 35,000+ students already placed, we connect you with healthcare and RCM companies in Kochi, across Kerala, India and worldwide." },
     { icon: Building2, title: "Trusted Across 14 Branches", text: "Study at a national academy with 14 branches across India, now serving students in Kochi and throughout Kerala." },
   ];
 
@@ -37,7 +37,7 @@ function KochiCore() {
           eyebrow="Why ThoughtFlows"
           title="Why Students Choose ThoughtFlows as Their Medical Coding Institute in"
           accent="Kochi"
-          intro="ThoughtFlows has trained and certified over 35,000 students in medical coding and placed over 30,000 of them. We have 14 branches across India, and through our Kochi branch, we bring the same proven training and placement system to students across Ernakulam and Kerala."
+          intro="ThoughtFlows has trained and certified over 40,000 students in medical coding and placed over 35,000 of them. We have 14 branches across India, and through our Kochi branch, we bring the same proven training and placement system to students across Ernakulam and Kerala."
         />
         <div
           style={{

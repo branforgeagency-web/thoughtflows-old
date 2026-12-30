@@ -137,7 +137,7 @@ const schemaMarkup = {
           name: "Do you provide placement support after the revenue cycle management course?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. ThoughtFlows offers resume building, mock interviews and placement assistance. Over 30,000 of our students have been placed.",
+            text: "Yes. ThoughtFlows offers resume building, mock interviews and placement assistance. Over 35,000 of our students have been placed.",
           },
         },
         {
@@ -294,8 +294,8 @@ const comparisonRows = [
 
 const whyThoughtFlows = [
   {
-    title: "Trusted by 35,000+ students",
-    desc: "ThoughtFlows has trained more than 35,000 students and placed over 30,000 in healthcare jobs.",
+    title: "Trusted by 40,000+ students",
+    desc: "ThoughtFlows has trained more than 40,000 students and placed over 35,000 in healthcare jobs.",
     icon: Users,
   },
   {
@@ -582,7 +582,7 @@ const faqItems = [
   },
   {
     q: "Do you provide placement support after the revenue cycle management course?",
-    a: "Yes. ThoughtFlows offers resume building, mock interviews and placement assistance. Over 30,000 of our students have been placed.",
+    a: "Yes. ThoughtFlows offers resume building, mock interviews and placement assistance. Over 35,000 of our students have been placed.",
   },
   {
     q: "Is there a certificate after the revenue cycle management course?",
@@ -827,12 +827,12 @@ const RCM = () => {
                   ThoughtFlows
                 </span>
                 <span className="text-3xl font-bold text-[#062447] leading-tight my-1">
-                  30,000+
+                  35,000+
                 </span>
                 <span className="text-xs font-semibold text-[#0f172a] leading-tight">
                   Students Placed
                   <br />
-                  35,000+ Trained
+                  40,000+ Trained
                 </span>
                 <span className="mt-2 px-3 py-0.5 rounded-full bg-[#097D8A] text-white text-[10px] font-semibold uppercase tracking-wider">
                   Placement Support
@@ -1118,7 +1118,7 @@ const RCM = () => {
               return (
                 <div key={idx} className={`rcx-bento-tile ${bentoTints[idx % bentoTints.length]} ${idx === 0 ? "rcx-bento-hero" : ""} ${bentoPhotos[idx] ? "rcx-bento-photo" : ""}`}>
                   {bentoPhotos[idx] && <img className="rcx-bento-img" src={bentoPhotos[idx]} alt="" aria-hidden="true" />}
-                  {idx === 0 && <span className="rcx-bento-big">35,000+</span>}
+                  {idx === 0 && <span className="rcx-bento-big">40,000+</span>}
                   <span className="rcx-squircle"><Icon /></span>
                   <h3 className="rcx-h3">{item.title}</h3>
                   <p>{item.desc}</p>
@@ -1269,7 +1269,7 @@ const RCM = () => {
           <span className="rcx-kicker">Placement support</span>
           <h2 className="rcx-h2">From classroom to your first payslip</h2>
           <p className="rcx-lead">
-            ThoughtFlows has placed more than 30,000 students. Once you join our revenue
+            ThoughtFlows has placed more than 35,000 students. Once you join our revenue
             cycle management course, our placement team works with you from your first mock
             interview until you join your first company.
           </p>

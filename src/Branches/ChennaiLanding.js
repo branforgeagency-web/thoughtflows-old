@@ -55,8 +55,8 @@ const ChennaiLanding = () => {
   }, []);
 
   const heroStats = [
-    { num: '35,000+', label: 'Students Certified', icon: Users },
-    { num: '30,000+', label: 'Students Placed', icon: Award },
+    { num: '40,000+', label: 'Students Certified', icon: Users },
+    { num: '35,000+', label: 'Students Placed', icon: Award },
     { num: '14', label: 'Branches Across India', icon: Layers },
     { num: '100% Live', label: 'Online Interactive Classes', icon: Monitor },
   ];
@@ -171,7 +171,7 @@ const ChennaiLanding = () => {
     },
     {
       check: 'Proven results',
-      thoughtflows: '35,000+ students certified and 30,000+ placed',
+      thoughtflows: '40,000+ students certified and 35,000+ placed',
       why: 'Numbers show what a course actually delivers',
     },
     {
@@ -215,7 +215,7 @@ const ChennaiLanding = () => {
     {
       icon: '🌐',
       title: 'Placement reach beyond one city',
-      text: 'With 30,000+ students placed, our connections cover employers in Chennai, across India and abroad.',
+      text: 'With 35,000+ students placed, our connections cover employers in Chennai, across India and abroad.',
     },
     {
       icon: '🤝',
@@ -287,7 +287,7 @@ const ChennaiLanding = () => {
     },
     {
       q: 'Which is the best medical coding institute in Chennai for online training?',
-      a: 'Look for AAPC-certified trainers, live instruction, real chart practice, and CPC practice exams. ThoughtFlows has 14 locations in India and has certified over 35,000 students, of which over 30,000 have been placed.',
+      a: 'Look for AAPC-certified trainers, live instruction, real chart practice, and CPC practice exams. ThoughtFlows has 14 locations in India and has certified over 40,000 students, of which over 35,000 have been placed.',
     },
     {
       q: 'What will I learn in your medical coding training in Chennai?',
@@ -402,7 +402,7 @@ const ChennaiLanding = () => {
             <span className="tfa-hero-rule" aria-hidden="true" />
 
             <p style={{ color: '#334155', fontSize: '15.5px', lineHeight: 1.7, marginBottom: '22px' }}>
-              Looking for a medical coding institute in Chennai that fits your schedule? ThoughtFlows Medical Coding Academy provides live online medical coding classes to students in Chennai and throughout Tamil Nadu. You attend class in real time with AAPC certified instructors to work on actual patient records to prepare for the CPC exam. With over 35,000 students certified and 30,000 of those placed, ThoughtFlows has a proven track record to get you the training you need to succeed in medical coding.
+              Looking for a medical coding institute in Chennai that fits your schedule? ThoughtFlows Medical Coding Academy provides live online medical coding classes to students in Chennai and throughout Tamil Nadu. You attend class in real time with AAPC certified instructors to work on actual patient records to prepare for the CPC exam. With over 40,000 students certified and 35,000 of those placed, ThoughtFlows has a proven track record to get you the training you need to succeed in medical coding.
             </p>
 
             <div className="tfa-hero-actions">
@@ -623,7 +623,7 @@ const ChennaiLanding = () => {
             center
             eyebrow="Proven Track Record"
             title="Why Chennai Students Choose ThoughtFlows as Their Medical Coding Institute"
-            desc="ThoughtFlows has certified over 35,000 students in medical coding and placed over 30,000 of them. With 14 branches across India, we bring the same proven training and placement system to Chennai students through live online classes."
+            desc="ThoughtFlows has certified over 40,000 students in medical coding and placed over 35,000 of them. With 14 branches across India, we bring the same proven training and placement system to Chennai students through live online classes."
           />
           <div
             style={{
@@ -634,8 +634,8 @@ const ChennaiLanding = () => {
             }}
           >
             {[
-              { value: '35,000+', label: 'Students Certified' },
-              { value: '30,000+', label: 'Students Placed' },
+              { value: '40,000+', label: 'Students Certified' },
+              { value: '35,000+', label: 'Students Placed' },
               { value: '14', label: 'Branches Across India' },
             ].map((stat, idx) => (
               <div

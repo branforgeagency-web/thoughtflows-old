@@ -15,7 +15,7 @@ function PuneOnline2() {
 
           <h2 style={{ marginTop: "50px", marginBottom: "25px" }}>Proven Results in Pune’s Healthcare Tech Sector</h2>
           <p>
-            Over 35,000+ candidates have trained with ThoughtFlows across India. Our graduates work in senior coding, auditing, and RCM management roles at market-leading organizations across Pune, Mumbai, Bangalore, and Hyderabad.
+            Over 40,000+ candidates have trained with ThoughtFlows across India. Our graduates work in senior coding, auditing, and RCM management roles at market-leading organizations across Pune, Mumbai, Bangalore, and Hyderabad.
           </p>
 
           <h2 style={{ marginTop: "50px", marginBottom: "25px" }}>Transparent Pricing & Dedicated Career Support</h2>

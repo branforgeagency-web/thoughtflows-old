@@ -13,8 +13,8 @@ import "../CoimbatoreBanner.css";
  * campus: [{ img, label, alt, to? }]   (to = internal route or #anchor, optional)
  */
 const DEFAULT_TRUST = [
-  { icon: Users, text: "35,000+ Students Trained" },
-  { icon: Award, text: "30,000+ Placements" },
+  { icon: Users, text: "40,000+ Students Trained" },
+  { icon: Award, text: "35,000+ Placements" },
   { icon: BookOpen, text: "49+ Courses" },
 ];
 

@@ -161,12 +161,12 @@ const ameerpetSchema = {
         {
           "@type": "Question",
           "name": "Does ThoughtFlows Ameerpet provide placement support?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. ThoughtFlows provides placement and HR support. Over 30,000 students have been placed across our branches." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. ThoughtFlows provides placement and HR support. Over 35,000 students have been placed across our branches." }
         },
         {
           "@type": "Question",
           "name": "Does the course prepare me for the CPC exam?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Training includes CPC exam preparation, mock exams and live chart coding practice. More than 35,000 ThoughtFlows students have cleared their exams." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Training includes CPC exam preparation, mock exams and live chart coding practice. More than 40,000 ThoughtFlows students have cleared their exams." }
         }
       ]
     }

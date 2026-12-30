@@ -24,7 +24,7 @@ const GandhipuramWhy = () => {
           </p>
           <p style={{ marginTop: 10, fontWeight: 500, color: "#0f172a" }}>
             With over nine years of experience in training medical coders, the ThoughtFlows team has trained
-            more than 35,000 students and placed more than 30,000 students in jobs.
+            more than 40,000 students and placed more than 35,000 students in jobs.
           </p>
         </Reveal>
 

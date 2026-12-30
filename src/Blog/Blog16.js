@@ -546,13 +546,13 @@ export default function Blog16() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-teal-50 border border-teal-200 rounded-xl p-4">
-                  <div className="text-2xl font-bold text-teal-800">35,000+</div>
+                  <div className="text-2xl font-bold text-teal-800">40,000+</div>
                   <div className="text-sm text-gray-700 mt-1">
                     Students who have cleared the CPC examination.
                   </div>
                 </div>
                 <div className="bg-teal-50 border border-teal-200 rounded-xl p-4">
-                  <div className="text-2xl font-bold text-teal-800">30,000+</div>
+                  <div className="text-2xl font-bold text-teal-800">35,000+</div>
                   <div className="text-sm text-gray-700 mt-1">
                     Students placed in reputed companies.
                   </div>

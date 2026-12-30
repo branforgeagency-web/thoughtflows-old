@@ -360,7 +360,7 @@ const careerOpportunities = [
 const thoughtFlowsAdvantages = [
   {
     title: "A proven track record.",
-    desc: "More than 35,000 professionals trained and over 30,000 placed in healthcare roles.",
+    desc: "More than 40,000 professionals trained and over 35,000 placed in healthcare roles.",
     icon: Users,
   },
   {
@@ -582,7 +582,7 @@ const RCMSaudiArabia = () => {
               </div>
 
               <p className="text-xs sm:text-sm text-[#7ee3ec] font-medium tracking-wide m-0">
-                35,000+ professionals trained · 30,000+ placed · 15 centres in India · Live online classes for Saudi Arabia
+                40,000+ professionals trained · 35,000+ placed · 15 centres in India · Live online classes for Saudi Arabia
               </p>
             </div>
 
@@ -592,12 +592,12 @@ const RCMSaudiArabia = () => {
                   ThoughtFlows
                 </span>
                 <span className="text-3xl font-bold text-[#062447] leading-tight my-1">
-                  30,000+
+                  35,000+
                 </span>
                 <span className="text-xs font-semibold text-[#0f172a] leading-tight">
                   Professionals Placed
                   <br />
-                  35,000+ Trained
+                  40,000+ Trained
                 </span>
                 <span className="mt-2 px-3 py-0.5 rounded-full bg-[#097D8A] text-white text-[10px] font-semibold uppercase tracking-wider">
                   AST Friendly Batches
@@ -778,7 +778,7 @@ const RCMSaudiArabia = () => {
                   className={`rcx-bento-tile ${bentoTints[idx % bentoTints.length]} ${idx === 0 ? "rcx-bento-hero" : ""} ${bentoPhotos[idx] ? "rcx-bento-photo" : ""}`}
                 >
                   {bentoPhotos[idx] && <img className="rcx-bento-img" src={bentoPhotos[idx]} alt="" aria-hidden="true" />}
-                  {idx === 0 && <span className="rcx-bento-big">35,000+</span>}
+                  {idx === 0 && <span className="rcx-bento-big">40,000+</span>}
                   <span className="rcx-squircle"><Icon /></span>
                   <h3 className="rcx-h3">{item.title}</h3>
                   <p>{item.desc}</p>

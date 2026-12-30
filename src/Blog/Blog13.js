@@ -1076,8 +1076,8 @@ export default function Blog13() {
                   },
                   {
                     icon: <FaUsers className="text-teal-600" />,
-                    title: "35,000+ Students Trained",
-                    desc: "The academy reports having trained more than 35,000 students across several states.",
+                    title: "40,000+ Students Trained",
+                    desc: "The academy reports having trained more than 40,000 students across several states.",
                   },
                   {
                     icon: <FaBookMedical className="text-teal-600" />,
@@ -1097,7 +1097,7 @@ export default function Blog13() {
                   {
                     icon: <FaHandshake className="text-teal-600" />,
                     title: "Career Support",
-                    desc: "The academy reports more than 30,000 student placements over its years of operation.",
+                    desc: "The academy reports more than 35,000 student placements over its years of operation.",
                   },
                 ].map((item, i) => (
                   <div
