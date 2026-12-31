@@ -1,0 +1,171 @@
+/* =========================================================================
+   NEW YEAR 2027 — animated gold-foil greeting (homepage hero only)
+   Timeline: line written in 0.4s–2.0s, digits rise 1.0s–2.7s,
+   then the foil shine and glints repeat every 7s.
+   ========================================================================= */
+
+.cinematic-hero-wrapper .tf-ny {
+  position: absolute;
+  inset: 0;
+  z-index: 5; /* above the video overlay (2), below the offer tag (6) */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cinematic-hero-wrapper .tf-ny-dust {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(100%, 860px);
+  height: min(72%, 620px);
+}
+
+.cinematic-hero-wrapper .tf-ny-text {
+  position: absolute;
+  left: clamp(24px, 5.5vw, 68px);
+  bottom: clamp(28px, 6vh, 64px);
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  text-align: left;
+}
+
+/* Warm light breathing behind the metal */
+.cinematic-hero-wrapper .tf-ny-halo {
+  position: absolute;
+  inset: -22% -30% -30% -30%;
+  background: radial-gradient(50% 50% at 50% 56%, rgba(236, 186, 98, 0.34) 0%, rgba(214, 152, 66, 0.13) 48%, rgba(214, 152, 66, 0) 100%);
+  opacity: 0;
+  animation:
+    tf-ny-fade 2.4s ease-out 1.2s forwards,
+    tf-ny-breathe 7s ease-in-out 3.6s infinite;
+}
+
+/* ---------- "Happy New Year": written in by a sweep of light ---------- */
+.cinematic-hero-wrapper .tf-ny-line {
+  position: relative;
+  display: block;
+  width: max-content;
+  padding: 0.1em 0.2em 0.1em 0.08em;
+  margin: 0 0 0 -0.08em;
+  font-size: clamp(27px, 3.3vw, 50px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #f9f1e0;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5);
+  -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 40%, transparent 60%, transparent 100%);
+  mask-image: linear-gradient(100deg, #000 0%, #000 40%, transparent 60%, transparent 100%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  animation:
+    tf-ny-write 2s cubic-bezier(0.4, 0, 0.3, 1) 0.4s both,
+    tf-ny-ignite 2.4s ease-out 0.4s both;
+}
+
+/* ---------- 2027 ---------- */
+.cinematic-hero-wrapper .tf-ny-year {
+  position: relative;
+  display: flex;
+  width: max-content;
+  margin-left: -0.03em;
+  font-size: clamp(92px, 14.5vw, 216px);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+  line-height: 0.98;
+  perspective: 900px;
+}
+
+.cinematic-hero-wrapper .tf-ny-digit {
+  display: block;
+  margin-right: -0.095em;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.42));
+  animation: tf-ny-rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) calc(1s + var(--i) * 0.16s) both;
+}
+
+.cinematic-hero-wrapper .tf-ny-foil {
+  display: block;
+  padding: 0 0.08em 0.06em 0;
+  color: #dcbc7c;
+  background:
+    linear-gradient(105deg, rgba(255, 253, 244, 0) 36%, rgba(255, 253, 244, 0.55) 45%, #fffdf4 50%, rgba(255, 253, 244, 0.55) 55%, rgba(255, 253, 244, 0) 64%) 150% 0 / 320% 100% no-repeat,
+    linear-gradient(172deg, #f8e9c3 0%, #dcb873 17%, #a97c39 27%, #ecd29a 36%, #b98c48 50%, #f8e9c3 62%, #dcb873 74%, #a97c39 84%, #ecd29a 100%) 0 0 / 100% 210%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tf-ny-foil 7s linear calc(1.9s + var(--i) * 0.2s) infinite both;
+}
+
+/* ---------- Lens glints where the shine catches an edge ---------- */
+.cinematic-hero-wrapper .tf-ny-glint {
+  position: absolute;
+  width: 0.62em;
+  height: 0.62em;
+  margin: -0.31em 0 0 -0.31em;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(closest-side, rgba(255, 252, 240, 0.95) 0%, rgba(255, 226, 160, 0.4) 14%, rgba(255, 214, 134, 0) 42%),
+    radial-gradient(50% 1.6% at 50% 50%, #fffaf0 0%, rgba(255, 232, 178, 0.55) 45%, rgba(255, 232, 178, 0) 100%),
+    radial-gradient(1.6% 50% at 50% 50%, #fffaf0 0%, rgba(255, 232, 178, 0.55) 45%, rgba(255, 232, 178, 0) 100%);
+  animation: tf-ny-glint 7s ease-in-out infinite both;
+}
+
+.cinematic-hero-wrapper .tf-ny-glint--1 { left: 13%; top: 17%; animation-delay: 2.5s; }
+.cinematic-hero-wrapper .tf-ny-glint--2 { left: 45%; top: 80%; width: 0.44em; height: 0.44em; margin: -0.22em 0 0 -0.22em; animation-delay: 3s; }
+.cinematic-hero-wrapper .tf-ny-glint--3 { left: 97%; top: 19%; width: 0.74em; height: 0.74em; margin: -0.37em 0 0 -0.37em; animation-delay: 3.5s; }
+
+/* Deeper grade over the video; heaviest behind the lettering */
+.cinematic-hero-wrapper .hero-gradient-overlay--night {
+  background:
+    radial-gradient(90% 85% at 0% 100%, rgba(3, 15, 18, 0.88) 0%, rgba(3, 15, 18, 0.50) 48%, rgba(3, 15, 18, 0) 80%),
+    linear-gradient(180deg, rgba(3, 15, 18, 0.66) 0%, rgba(3, 15, 18, 0.20) 36%, rgba(3, 15, 18, 0.24) 66%, rgba(3, 15, 18, 0.78) 100%);
+}
+
+.cinematic-hero-wrapper .tf-ny.is-paused * { animation-play-state: paused; }
+
+/* ---------- Keyframes ---------- */
+@keyframes tf-ny-write {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to   { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+@keyframes tf-ny-ignite {
+  0%, 35% { color: #ffe3a3; text-shadow: 0 0 26px rgba(255, 205, 116, 0.95), 0 1px 18px rgba(0, 0, 0, 0.5); }
+  100%    { color: #f9f1e0; text-shadow: 0 0 0 rgba(255, 205, 116, 0), 0 1px 18px rgba(0, 0, 0, 0.5); }
+}
+@keyframes tf-ny-rise {
+  from { opacity: 0; transform: translateY(46%) rotateX(-62deg); }
+  to   { opacity: 1; transform: none; }
+}
+/* the shine crosses in the first quarter; the metal's own tones roll all the way through */
+@keyframes tf-ny-foil {
+  0%   { background-position: 125% 0, 0 0; }
+  24%  { background-position: -25% 0, 0 45%; }
+  62%  { background-position: -25% 0, 0 100%; }
+  100% { background-position: -25% 0, 0 0; }
+}
+@keyframes tf-ny-glint {
+  0%, 16%, 100% { opacity: 0; transform: scale(0.2) rotate(-12deg); }
+  6%            { opacity: 1; transform: scale(1) rotate(6deg); }
+}
+@keyframes tf-ny-fade { to { opacity: 0.85; } }
+@keyframes tf-ny-breathe {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 0.45; }
+}
+
+/* ---------- Smaller screens ---------- */
+/* The navbar sits above the hero and pushes it down, so lift the greeting to
+   stay on the first screen and above the tagline */
+@media (max-width: 1023.98px) {
+  .cinematic-hero-wrapper .tf-ny-text { bottom: 116px; }
+}
+@media (max-height: 480px) {
+  .cinematic-hero-wrapper .tf-ny-year { font-size: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero-wrapper .tf-ny * { animation: none; }
+  .cinematic-hero-wrapper .tf-ny-line { -webkit-mask-image: none; mask-image: none; }
+  .cinematic-hero-wrapper .tf-ny-halo { opacity: 0.7; }
+}

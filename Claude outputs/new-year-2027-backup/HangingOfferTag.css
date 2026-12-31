@@ -1,7 +1,6 @@
 /* =========================================================================
-   Draggable hanging ₹2K offer tag (homepage hero). See HangingOfferTag.jsx.
-   The card's look comes from the .tf-xmas-offer__* rules in
-   ChristmasHeroDecor.css.
+   Draggable hanging ₹2,027 New Year 2027 offer tag (homepage hero).
+   See HangingOfferTag.jsx.
    ========================================================================= */
 .cinematic-hero-wrapper .tfo {
   --tfo-len: 100px;                  /* string length at rest */
@@ -10,7 +9,7 @@
   top: 0;
   width: 0;
   height: 0;
-  z-index: 6;                        /* above the decoration (3), below the footer row (10) */
+  z-index: 6;                        /* above the fireworks (3), below the footer row (10) */
   font-size: clamp(10px, 0.95vw, 14px);
 }
 
@@ -24,10 +23,10 @@
 
 .cinematic-hero-wrapper .tfo-rope path {
   fill: none;
-  stroke: #e7bf5c;
+  stroke: #f1d27a;
   stroke-width: 2;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 3px rgba(255, 215, 120, 0.7));
+  filter: drop-shadow(0 0 4px rgba(255, 215, 120, 0.75));
 }
 
 .cinematic-hero-wrapper .tfo-card {
@@ -47,13 +46,13 @@
   will-change: transform;
   user-select: none;
   -webkit-user-select: none;
-  filter: drop-shadow(0 0 14px rgba(255, 200, 100, 0.35));
+  filter: drop-shadow(0 0 16px rgba(255, 205, 100, 0.4));
   transition: filter 0.2s ease;
 }
 
 .cinematic-hero-wrapper .tfo-card.is-grabbed {
   cursor: grabbing;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 20px rgba(255, 210, 110, 0.6));
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(255, 215, 110, 0.7));
 }
 
 .cinematic-hero-wrapper .tfo-card:focus-visible {
@@ -61,13 +60,100 @@
   filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(255, 215, 120, 0.9));
 }
 
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__card {
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__card {
+  position: relative;
   display: block;
   margin-top: 0;
+  width: 10.4em;
+  padding: 1.4em 0.6em 0.8em;
+  text-align: center;
+  color: #fff;
+  line-height: 1.1;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255, 224, 130, 0.22), transparent 55%),
+    linear-gradient(160deg, #1b2244 0%, #0d1126 55%, #1f1638 100%);
+  border: 2px solid #f1d27a;
+  border-radius: 0.8em 0.8em 1em 1em;
+  clip-path: polygon(20% 0, 80% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+  box-shadow: 0 0.6em 1.4em rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 215, 120, 0.14);
 }
 
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__card > span {
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__card > span {
   pointer-events: none;
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__hole {
+  position: absolute;
+  top: 0.4em;
+  left: 50%;
+  width: 0.7em;
+  height: 0.7em;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #f1d27a;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__label {
+  display: block;
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffe39a;
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__amount {
+  display: block;
+  font-size: 2em;
+  margin: 0.08em 0;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 215, 120, 0.65);
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__sub {
+  display: block;
+  font-size: 0.68em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffe9a8;
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__refer {
+  display: block;
+  margin: 0.45em 0 0.45em;
+  padding: 0.3em 0.3em;
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  background: linear-gradient(90deg, #8c6218 0%, #b8860b 100%);
+  border: 1px solid rgba(255, 224, 130, 0.4);
+  border-radius: 0.5em;
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__refer b {
+  color: #fff6d6;
+  font-weight: 900;
+}
+
+.cinematic-hero-wrapper .tfo-card .tf-ny-offer__foot {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 auto;
+  white-space: normal;
+  font-size: 0.56em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  padding: 0.25em 0.7em;
+  border-radius: 2em;
+  background: #f1d27a;
+  color: #161b33;
 }
 
 /* "Drag me!" hint bubble */
@@ -81,11 +167,11 @@
   font-size: 0.85em;
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: #7a0f0f;
+  color: #161b33;
   background: #fff6dc;
   border: 1.5px solid #f1d27a;
   border-radius: 2em;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: translateX(-6px) scale(0.9);
   transition: opacity 0.35s ease, transform 0.35s ease;
@@ -152,40 +238,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cinematic-hero-wrapper .tfo-hint.is-on { animation: none; }
-}
-
-/* ---- Christmas offer content: ₹2,000 spot discount + refer & earn ₹750 ---- */
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__card { width: 10.4em; }
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__amount { font-size: 2em; margin: 0.08em 0; }
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__sub {
-  display: block;
-  font-size: 0.68em;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #ffe9a8;
-}
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__refer {
-  display: block;
-  margin: 0.45em 0 0.45em;
-  padding: 0.3em 0.3em;
-  font-size: 0.6em;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
-  background: #17663a;
-  border-radius: 0.5em;
-}
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__refer b { color: #ffe39a; font-weight: 900; }
-/* keep the "Join by Month End" pill inside the card */
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__card { text-align: center; }
-.cinematic-hero-wrapper .tfo-card .tf-xmas-offer__foot {
-  display: block;
-  box-sizing: border-box;
-  max-width: 100%;
-  margin: 0 auto;
-  white-space: normal;
-  font-size: 0.56em;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
 }

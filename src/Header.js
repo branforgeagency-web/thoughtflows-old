@@ -7,8 +7,7 @@ import "./App.css";
 import SideMenuBar from "./Home/SideMenuBar";
 import { CoursesMegaMenu, MobileCoursesAccordion } from "./components/CoursesMegaMenu";
 import { mediaUrl } from './config/media';
-const logo = mediaUrl("images/image2.png"); // Original logo (restored)
-// import logo from "./images/ThoughtFlow Christmas Version 4 Revised Collection.png"; // Christmas logo (temporarily removed)
+const logo = mediaUrl("images/image2.png"); // Original logo
 
 const DropdownMenu = ({ isBranchPage }) => {
   const menuItems = {

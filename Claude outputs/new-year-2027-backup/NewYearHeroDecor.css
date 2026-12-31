@@ -1,0 +1,171 @@
+/* =========================================================================
+   NEW YEAR 2027 CELEBRATION THEME — HOMEPAGE HERO ONLY
+   Scoped under .cinematic-hero-wrapper .tf-ny so nothing leaks to other
+   sections or pages.
+   ========================================================================= */
+
+.cinematic-hero-wrapper .tf-ny {
+  --tf-ny-top: 0px;
+  --tf-ny-gold: #ffd875;
+  --tf-ny-sparkle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0 -50 C4 -12 12 -4 50 0 C12 4 4 12 0 50 C-4 12 -12 4 -50 0 C-12 -4 -4 -12 0 -50Z' fill='%23ffe699'/></svg>");
+  position: absolute;
+  inset: 0;
+  z-index: 3; /* above video + dark overlay (2), below offer tag (6) and footer row (10) */
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.cinematic-hero-wrapper .tf-ny * {
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .cinematic-hero-wrapper .tf-ny {
+    --tf-ny-top: 82px;
+  }
+}
+
+/* ---------- Festive Midnight & Champagne-Gold Atmosphere ---------- */
+.cinematic-hero-wrapper .tf-ny-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 60% at 50% 34%, rgba(255, 208, 102, 0.08) 0%, rgba(12, 16, 36, 0.25) 55%, rgba(6, 7, 14, 0.42) 100%),
+    linear-gradient(180deg, rgba(10, 14, 34, 0.35) 0%, rgba(10, 14, 34, 0) 48%);
+}
+
+.cinematic-hero-wrapper .tf-ny-glow {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: opacity;
+  animation: tf-ny-glow 5.5s ease-in-out infinite alternate;
+}
+
+.cinematic-hero-wrapper .tf-ny-glow--left,
+.cinematic-hero-wrapper .tf-ny-glow--right {
+  top: calc(var(--tf-ny-top) - 10vw);
+  width: 44vw;
+  height: 44vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle, rgba(255, 204, 92, 0.24) 0%, rgba(255, 168, 64, 0.1) 42%, rgba(255, 168, 64, 0) 72%);
+}
+
+.cinematic-hero-wrapper .tf-ny-glow--left {
+  left: -12vw;
+}
+
+.cinematic-hero-wrapper .tf-ny-glow--right {
+  right: -12vw;
+  animation-delay: -2.75s;
+}
+
+.cinematic-hero-wrapper .tf-ny-horizon-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(255, 194, 88, 0.14) 0%, rgba(255, 140, 60, 0.04) 55%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Twinkling Golden Stars ---------- */
+.cinematic-hero-wrapper .tf-ny-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.cinematic-hero-wrapper .tf-ny-sparkle {
+  position: absolute;
+  background: var(--tf-ny-sparkle) center / contain no-repeat;
+  filter: drop-shadow(0 0 5px rgba(255, 218, 120, 0.95));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: tf-ny-twinkle var(--tfny-dur, 3s) ease-in-out var(--tfny-delay, 0s) infinite;
+}
+
+/* ---------- Fireworks Canvas ---------- */
+.cinematic-hero-wrapper .tf-ny-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Pause / Play Motion Control ---------- */
+.cinematic-hero-wrapper .tf-ny-toggle {
+  position: absolute;
+  left: clamp(20px, 4vw, 48px);
+  bottom: max(clamp(18px, 3vw, 32px), env(safe-area-inset-bottom));
+  z-index: 11;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 216, 117, 0.38);
+  background: rgba(10, 12, 22, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 232, 168, 0.9);
+  font-family: var(--tf-cinematic-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cinematic-hero-wrapper .tf-ny-toggle:hover,
+.cinematic-hero-wrapper .tf-ny-toggle:focus-visible {
+  background: rgba(255, 216, 117, 0.16);
+  border-color: rgba(255, 216, 117, 0.78);
+  color: #ffffff;
+  outline: none;
+}
+
+@media (max-width: 575.98px) {
+  .cinematic-hero-wrapper .tf-ny-sparkle:nth-child(n + 14) {
+    display: none;
+  }
+
+  .cinematic-hero-wrapper .tf-ny-toggle {
+    font-size: 10px;
+    padding: 5px 10px;
+    left: 14px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Pause CSS animations when hero is offscreen or paused */
+.cinematic-hero-wrapper .tf-ny.is-paused,
+.cinematic-hero-wrapper .tf-ny.is-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero-wrapper .tf-ny * {
+    animation: none !important;
+  }
+
+  .cinematic-hero-wrapper .tf-ny-sparkle {
+    opacity: 0.7;
+  }
+
+  .cinematic-hero-wrapper .tf-ny-toggle {
+    display: none;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes tf-ny-glow {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+@keyframes tf-ny-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.25) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1) rotate(45deg); }
+}

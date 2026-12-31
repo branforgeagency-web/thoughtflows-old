@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './CinematicHero.css';
 import { mediaUrl } from '../config/media';
-import ChristmasHeroDecor from './ChristmasHeroDecor';
 const homevideo = mediaUrl('images/hero-video.mp4');
 
 const MAX_RELOAD_ATTEMPTS = 3;
@@ -205,9 +204,6 @@ const CinematicHero = () => {
 
         {/* Dark Gradient Overlay */}
         <div className="hero-gradient-overlay" aria-hidden="true" />
-
-        {/* Christmas / winter decoration layer (hero only, decorative) */}
-        <ChristmasHeroDecor />
 
         {/* Bottom Minimal Footer Row */}
         <div className="hero-footer-row">

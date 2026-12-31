@@ -3,14 +3,14 @@ import { PopupContext } from '../context/PopupContext';
 import './HangingOfferTag.css';
 
 /* =========================================================================
-   Christmas & New Year ₹2K offer tag — a little drag-and-drop "game".
+   New Year 2027 ₹2,027 offer tag — a little drag-and-drop "game".
    The tag hangs on an elastic string from the top-left of the hero.
    Visitors can grab it, drag it anywhere in the hero and fling it; when
    they let go it swings back on the string and settles (simple physics).
    A quick tap / Enter opens the enquiry popup.
 
-   Rendered by ChristmasHeroDecor (outside its aria-hidden layer so the
-   button stays accessible). Turning off SHOW_CHRISTMAS_DECOR removes it.
+   Rendered by NewYearHeroDecor (outside its aria-hidden layer so the
+   button stays accessible). Turning off SHOW_NEWYEAR_DECOR removes it.
    ========================================================================= */
 
 const GRAVITY = 1800;      // px/s²
@@ -22,7 +22,7 @@ const MAX_THROW = 4200;    // px/s
 const TAP_MOVE = 6;        // px — below this a press counts as a tap
 const TAP_TIME = 350;      // ms
 
-const HINT_KEY = 'tf-xmas-tag-played';
+const HINT_KEY = 'tf-ny-tag-played';
 
 const HangingOfferTag = () => {
   const popup = useContext(PopupContext);
@@ -31,7 +31,6 @@ const HangingOfferTag = () => {
   const wrapRef = useRef(null);
   const cardRef = useRef(null);
   const ropeRef = useRef(null);
-  const burstRef = useRef(null);
   const [showHint, setShowHint] = useState(false);
 
   // all simulation state lives in a ref (no React re-render per frame)
@@ -99,7 +98,7 @@ const HangingOfferTag = () => {
       if (!s.dragging) {
         let ax = 0;
         let ay = GRAVITY;
-        if (!s.reduced) {                         // gentle winter breeze
+        if (!s.reduced) {                         // gentle festive breeze
           ax += Math.sin(s.t * 1.3) * 55 + Math.sin(s.t * 0.55 + 1) * 30;
         }
         const d = Math.hypot(p.x, p.y) || 0.0001;
@@ -207,24 +206,6 @@ const HangingOfferTag = () => {
       s.lastMove = { x: q.x, y: q.y, t: now };
     };
 
-    const burst = (speed) => {
-      const host2 = burstRef.current;
-      if (!host2 || s.reduced) return;
-      const n = Math.min(12, 4 + Math.round(speed / 400));
-      for (let i = 0; i < n; i += 1) {
-        const sp = document.createElement('span');
-        sp.className = 'tfo-spark';
-        const a = Math.random() * Math.PI * 2;
-        const r = 30 + Math.random() * 50;
-        sp.style.left = `${s.p.x}px`;
-        sp.style.top = `${s.p.y + card.offsetHeight / 2}px`;
-        sp.style.setProperty('--dx', `${Math.cos(a) * r}px`);
-        sp.style.setProperty('--dy', `${Math.sin(a) * r}px`);
-        sp.addEventListener('animationend', () => sp.remove());
-        host2.appendChild(sp);
-      }
-    };
-
     const onUp = (e) => {
       if (!s.dragging) return;
       s.dragging = false;
@@ -244,7 +225,6 @@ const HangingOfferTag = () => {
       // a throw
       const sp = Math.hypot(s.v.x, s.v.y);
       if (sp > MAX_THROW) { s.v.x *= MAX_THROW / sp; s.v.y *= MAX_THROW / sp; }
-      if (sp > 900) burst(sp);
     };
 
     card.addEventListener('pointerdown', onDown);
@@ -288,24 +268,23 @@ const HangingOfferTag = () => {
       <svg className="tfo-rope" width="1" height="1" aria-hidden="true" focusable="false">
         <path ref={ropeRef} d="M0 0 L0 100" />
       </svg>
-      <div className="tfo-burst" ref={burstRef} aria-hidden="true" />
       <button
         type="button"
         ref={cardRef}
         className="tfo-card"
-        aria-label="Christmas and New Year offer: spot discount of 2,027 rupees on all courses, refer a friend and earn 750 rupees. Join within this month end. Open the enquiry form."
+        aria-label="New Year 2027 offer: spot discount of 2,027 rupees on all courses, refer a friend and earn 750 rupees. Join by month end. Open the enquiry form."
         onKeyDown={onKey}
       >
-        <span className="tf-xmas-offer__card">
-          <span className="tf-xmas-offer__hole" />
-          <span className="tf-xmas-offer__label">Christmas &amp;<br />New Year Offer</span>
-          <span className="tf-xmas-offer__sub">Spot Discount</span>
-          <span className="tf-xmas-offer__amount">₹2,027</span>
-          <span className="tf-xmas-offer__sub">on All Courses</span>
-          <span className="tf-xmas-offer__refer">Refer a Friend &amp; Earn <b>₹750</b></span>
-          <span className="tf-xmas-offer__foot">Join by Month End</span>
+        <span className="tf-ny-offer__card">
+          <span className="tf-ny-offer__hole" />
+          <span className="tf-ny-offer__label">New Year 2027<br />Offer</span>
+          <span className="tf-ny-offer__sub">Spot Discount</span>
+          <span className="tf-ny-offer__amount">₹2,027</span>
+          <span className="tf-ny-offer__sub">on All Courses</span>
+          <span className="tf-ny-offer__refer">Refer a Friend &amp; Earn <b>₹750</b></span>
+          <span className="tf-ny-offer__foot">Join by Month End</span>
         </span>
-        <span className={`tfo-hint${showHint ? ' is-on' : ''}`} aria-hidden="true">Drag me! 🎄</span>
+        <span className={`tfo-hint${showHint ? ' is-on' : ''}`} aria-hidden="true">Drag me</span>
       </button>
     </div>
   );

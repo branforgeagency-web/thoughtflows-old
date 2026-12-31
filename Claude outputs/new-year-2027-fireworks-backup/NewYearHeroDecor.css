@@ -1,0 +1,84 @@
+/* =========================================================================
+   NEW YEAR 2027 — MIDNIGHT FIREWORKS (homepage hero only)
+   The show itself is drawn on the canvas by newYearFireworks.js.
+   ========================================================================= */
+
+.cinematic-hero-wrapper .tf-ny {
+  position: absolute;
+  inset: 0;
+  z-index: 3; /* above the video and its dark overlay (2), below the offer tag (6) */
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.cinematic-hero-wrapper .tf-ny-canvas,
+.cinematic-hero-wrapper .tf-ny-still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cinematic-hero-wrapper .tf-ny-canvas {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.cinematic-hero-wrapper .tf-ny.is-live .tf-ny-canvas {
+  opacity: 1;
+}
+
+.cinematic-hero-wrapper .tf-ny-still {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Midnight grade over the hero video, so the fireworks read as light in the dark */
+.cinematic-hero-wrapper .hero-gradient-overlay--night {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 20, 0.78) 0%,
+    rgba(5, 8, 20, 0.62) 45%,
+    rgba(5, 8, 20, 0.50) 72%,
+    rgba(5, 8, 20, 0.74) 100%
+  );
+}
+
+/* ---------- Pause / play ---------- */
+.cinematic-hero-wrapper .tf-ny-toggle {
+  position: absolute;
+  left: clamp(14px, 4vw, 48px);
+  bottom: max(clamp(14px, 2.6vw, 26px), env(safe-area-inset-bottom));
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(8, 12, 24, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cinematic-hero-wrapper .tf-ny-toggle svg {
+  fill: currentColor;
+}
+
+.cinematic-hero-wrapper .tf-ny-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+}
+
+.cinematic-hero-wrapper .tf-ny-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero-wrapper .tf-ny-canvas { transition: none; }
+}
