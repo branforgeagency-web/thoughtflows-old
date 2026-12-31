@@ -198,7 +198,7 @@
 
 /* ---------- Tablet and mobile (fixed badge) ---------- */
 @media (max-width: 1023.98px) {
-  .tf-fr, .tf-fr:hover { width: 132px; }
+  .tf-fr, .tf-fr:hover { width: 132px; margin-top: 8px; } /* clear of the 74px sticky header */
   .tf-fr-float { height: 54px; }
   .tf-fr-pool { border-radius: 12px; }
   .tf-fr-rim { border-radius: 12px; }
